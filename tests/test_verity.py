@@ -3590,6 +3590,119 @@ class TestLegalComplianceAndRegexGuards(unittest.TestCase):
             self.assertEqual(u_banned["status"], "BANNED")
             self.assertGreaterEqual(u_banned["penalty_points"], 10)
 
+    def test_password_auth_admin_panel_profiles_and_bookmarks(self):
+        import tempfile
+        import threading
+        import urllib.error
+        import urllib.request
+        import community_db as cdb
+        import server as verity_server
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_path = os.path.join(tmpdir, "auth_admin.db")
+            old_adm_pwd = os.environ.get("VERITY_ADMIN_PASSWORD")
+            old_adm_tok = os.environ.pop("VERITY_ADMIN_TOKEN", None)
+            os.environ["VERITY_ADMIN_PASSWORD"] = "SuperTajneHaslo2026!"
+            os.environ["VERITY_QUIET_SERVER"] = "1"
+            try:
+                cdb.init_db(tmpdir, db_path=db_path, seed_demo=False)
+                self.assertTrue(cdb.has_configured_admin(tmpdir, db_path=db_path))
+
+                # 1. Rejestracja z hasłem (PBKDF2) + ochrona przed przejęciem bez hasła
+                reg = cdb.register_account(tmpdir, "@Kasia_PL", "Haslo1234", email="kasia@example.com", bio="Czytelniczka z Krakowa", db_path=db_path)
+                self.assertTrue(reg["user"]["has_password"])
+                self.assertEqual(reg["user"]["role"], "USER")
+                self.assertEqual(reg["user"]["bio"], "Czytelniczka z Krakowa")
+
+                # Próba wejścia na konto chronione hasłem bez hasła -> PermissionError
+                with self.assertRaises(PermissionError):
+                    cdb.login_or_register(tmpdir, "@Kasia_PL", db_path=db_path)
+                # Złe hasło -> PermissionError
+                with self.assertRaises(PermissionError):
+                    cdb.login_with_password(tmpdir, "@Kasia_PL", "ZleHaslo", db_path=db_path)
+                # Poprawne hasło -> OK
+                ok_login = cdb.login_with_password(tmpdir, "@Kasia_PL", "Haslo1234", db_path=db_path)
+                self.assertEqual(ok_login["user"]["handle"], "@Kasia_PL")
+
+                # Zmiana hasła i profilu
+                cdb.change_password(tmpdir, ok_login["user"], "NoweHaslo99", current_password="Haslo1234", db_path=db_path)
+                self.assertEqual(cdb.login_with_password(tmpdir, "@Kasia_PL", "NoweHaslo99", db_path=db_path)["user"]["handle"], "@Kasia_PL")
+                upd = cdb.update_user_profile(tmpdir, ok_login["user"], bio="Analityczka gospodarcza", db_path=db_path)
+                self.assertEqual(upd["bio"], "Analityczka gospodarcza")
+
+                # 2. Zakładki, profil publiczny i usuwanie własnych treści
+                bm1 = cdb.toggle_bookmark(tmpdir, ok_login["user"], 501, seo_url="/Polska/test", title="Testowy tytuł", db_path=db_path)
+                self.assertTrue(bm1["saved"])
+                self.assertEqual(len(bm1["bookmarks"]), 1)
+                c1 = cdb.create_comment(tmpdir, ok_login["user"], 501, "Merytoryczny komentarz do testu.", db_path=db_path)
+                prof = cdb.get_public_profile(tmpdir, "@Kasia_PL", db_path=db_path)
+                self.assertEqual(prof["stats"]["comments"], 1)
+                self.assertNotIn("email", prof)
+
+                # Inny zwykły użytkownik NIE może usunąć komentarza @Kasia_PL
+                other = cdb.register_account(tmpdir, "@Marek_PL", "Marek1234", db_path=db_path)["user"]
+                with self.assertRaises(PermissionError):
+                    cdb.delete_own_content(tmpdir, other, "comment", c1["id"], db_path=db_path)
+                # Autor może usunąć własny komentarz
+                cdb.delete_own_content(tmpdir, ok_login["user"], "comment", c1["id"], db_path=db_path)
+                self.assertEqual(len(cdb.list_comments(tmpdir, 501, db_path=db_path)), 0)
+
+                # 3. Role-based /api/admin/* przez prawdziwy serwer HTTP
+                srv = verity_server.create_server(directory=tmpdir, host="127.0.0.1", port=0, rebuild_seo_on_write=False, db_path=db_path)
+                t = threading.Thread(target=srv.serve_forever, daemon=True)
+                t.start()
+                base = f"http://127.0.0.1:{srv.server_address[1]}"
+
+                def req_json(path, method="GET", body=None, headers=None):
+                    hdrs = dict(headers or {})
+                    raw = None
+                    if body is not None:
+                        raw = json.dumps(body).encode("utf-8")
+                        hdrs["Content-Type"] = "application/json"
+                    r = urllib.request.Request(base + path, data=raw, method=method, headers=hdrs)
+                    try:
+                        with urllib.request.urlopen(r, timeout=5) as resp:
+                            return resp.status, json.loads(resp.read().decode("utf-8"))
+                    except urllib.error.HTTPError as he:
+                        return he.code, json.loads(he.read().decode("utf-8"))
+
+                try:
+                    # Zwykły user dostaje 401 na /api/admin/overview
+                    st_unauth, _ = req_json("/api/admin/overview", headers={"X-Session-Token": ok_login["token"]})
+                    self.assertEqual(st_unauth, 401)
+
+                    # Zalogowanie @Admin hasłem z VERITY_ADMIN_PASSWORD odblokowuje /api/admin/*
+                    st_adm, d_adm = req_json("/api/auth/login", method="POST", body={"handle": "@Admin", "password": "SuperTajneHaslo2026!"})
+                    self.assertEqual(st_adm, 200)
+                    self.assertEqual(d_adm["user"]["role"], "ADMIN")
+                    adm_hdr = {"X-Session-Token": d_adm["token"]}
+
+                    st_ov, d_ov = req_json("/api/admin/overview", headers=adm_hdr)
+                    self.assertEqual(st_ov, 200)
+                    self.assertGreaterEqual(d_ov["overview"]["users_total"], 3)
+
+                    # Awansowanie @Kasia_PL na MODERATOR + wyciszenie i przywrócenie @Marek_PL
+                    st_upd, d_upd = req_json("/api/admin/users/update", method="POST", body={"account_handle": "@Kasia_PL", "role": "MODERATOR", "is_trusted": True}, headers=adm_hdr)
+                    self.assertEqual(st_upd, 200)
+                    self.assertEqual(d_upd["user"]["role"], "MODERATOR")
+                    self.assertTrue(d_upd["user"]["is_trusted"])
+
+                    # Przywrócenie ukrytego komentarza przez admina
+                    st_h, d_h = req_json("/api/admin/content/toggle-hide", method="POST", body={"target_type": "comment", "target_id": c1["id"], "is_hidden": False}, headers=adm_hdr)
+                    self.assertEqual(st_h, 200)
+                    self.assertFalse(d_h["is_hidden"])
+                    self.assertEqual(len(cdb.list_comments(tmpdir, 501, db_path=db_path)), 1)
+                finally:
+                    srv.shutdown()
+                    srv.server_close()
+            finally:
+                if old_adm_pwd is None:
+                    os.environ.pop("VERITY_ADMIN_PASSWORD", None)
+                else:
+                    os.environ["VERITY_ADMIN_PASSWORD"] = old_adm_pwd
+                if old_adm_tok is not None:
+                    os.environ["VERITY_ADMIN_TOKEN"] = old_adm_tok
+
 
 if __name__ == "__main__":
     unittest.main()

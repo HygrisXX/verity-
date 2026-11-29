@@ -5,11 +5,15 @@
   const SESSION_KEY = 'verity_session_token';
   const GUEST_KEY = 'verity_guest_id';
   const LAYOUT_KEY = 'verity_feed_layout_mode';
+  const BOOKMARKS_KEY = 'verity_local_bookmarks_v1';
 
   const state = {
     backendAvailable: false,
     probed: false,
     user: null,
+    isAdmin: false,
+    authTab: 'login',
+    bookmarks: [],
     token: '',
     guestId: '',
     guestCooldownSec: 90,
@@ -196,43 +200,147 @@
     document.body.appendChild(modal);
   }
 
+  function loadLocalBookmarks() {
+    try {
+      const raw = localStorage.getItem(BOOKMARKS_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveLocalBookmarks(arr) {
+    try { localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(arr || [])); } catch {}
+  }
+
+  function currentBookmarks() {
+    return (state.backendAvailable && state.user) ? state.bookmarks : loadLocalBookmarks();
+  }
+
+  function setAuthTab(tab) {
+    state.authTab = tab === 'register' ? 'register' : 'login';
+    renderAuthModalBody();
+  }
+
   function renderAuthModalBody() {
     const body = document.getElementById('verityAuthBody');
+    const headTitle = document.querySelector('#verityAuthModal .verity-modal-head h2');
     if (!body) return;
+
+    const bms = currentBookmarks();
+    const bmHtml = bms.length
+      ? `<div class="auth-bookmarks-list">${bms.slice(0, 6).map(b => {
+          const href = b.seo_url ? (rootBase() + String(b.seo_url).replace(/^\/+/, '') + '/') : '#';
+          return `<a class="auth-bm-item" href="${esc(href)}">★ ${esc(b.title || ('Artykuł #' + b.article_id))}</a>`;
+        }).join('')}</div>`
+      : '<p class="mod-desc">Brak zapisanych artykułów — kliknij „☆ Zapisz” przy dowolnym opracowaniu.</p>';
+
     if (!state.backendAvailable) {
+      if (headTitle) headTitle.textContent = 'Konto VERITY';
       body.innerHTML = `
-        <p class="mod-desc">Jesteś w trybie statycznym (tylko do odczytu). Konta użytkowników, czat live oraz głosy działają przy aktywnym serwerze VERITY.</p>
-        <div style="margin-top:0.9rem;display:flex;justify-content:flex-end">
+        <p class="mod-desc">Jesteś w trybie statycznym (tylko do odczytu). Konta z hasłem, czat live, panel administratora oraz komentarze działają przy aktywnym serwerze <code>server.py</code>.</p>
+        <div class="auth-section-block">
+          <div class="queue-label">Zapisane artykuły lokalnie (${bms.length})</div>
+          ${bmHtml}
+        </div>
+        <div style="margin-top:0.9rem;display:flex;justify-content:space-between;gap:0.5rem">
+          <a class="btn-outline" style="text-decoration:none" href="${esc(rootBase())}admin/">Panel /admin</a>
           <button type="button" class="btn-outline" onclick="window.VERITY_COMMUNITY.closeAuthModal()">Zamknij</button>
         </div>
       `;
       return;
     }
+
     if (state.user) {
+      if (headTitle) headTitle.textContent = `Profil ${state.user.handle}`;
+      const role = (state.user.role || 'USER').toUpperCase();
+      const showAdminLink = state.isAdmin || role === 'ADMIN' || role === 'MODERATOR';
       body.innerHTML = `
         <div class="auth-profile-box">
-          <div class="auth-profile-row"><span>Nick:</span><strong>${esc(state.user.handle)}</strong></div>
+          <div class="auth-profile-row"><span>Nick:</span><strong>${esc(state.user.handle)} <span class="mod-tier-badge ${role === 'ADMIN' ? 'low' : (role === 'MODERATOR' ? 'mid' : 'ok')}">${esc(role)}</span></strong></div>
           <div class="auth-profile-row"><span>Staż konta:</span><strong>${Number(state.user.age_days || 0)} dni</strong></div>
           <div class="auth-profile-row"><span>Status:</span><strong>${esc(state.user.status || 'ACTIVE')}</strong></div>
           <div class="auth-profile-row"><span>Punkty taryfikatora (§1.1–§2.3):</span><strong>${Number(state.user.penalty_points || 0)} / 10 pkt</strong></div>
+          <div class="auth-profile-row"><span>Zabezpieczenie hasłem:</span><strong>${state.user.has_password ? 'Tak (PBKDF2)' : 'Brak — ustaw poniżej'}</strong></div>
         </div>
-        <p class="mod-desc" style="margin-top:0.75rem">Masz pełny dostęp do czatu live (z linkami), 2. kolumny <em>Swobodna Aktywność Ludzi</em>, komentarzy chronologicznych bez +/- oraz głosowania <code>▲ Podbij temat</code>.</p>
-        <div style="margin-top:1rem;display:flex;justify-content:space-between;gap:0.5rem">
-          <a class="btn-outline" style="text-decoration:none" href="${esc(rootBase())}moderacja/">Zobacz /moderacja</a>
+
+        <form id="verityProfileForm" onsubmit="return window.VERITY_COMMUNITY.submitProfileUpdate(event)" class="auth-form-stack" style="margin-top:0.75rem">
+          <label class="queue-label" for="authBioInput">Krótki opis profilu (bio):</label>
+          <input id="authBioInput" type="text" class="text-input" maxlength="240" value="${esc(state.user.bio || '')}" placeholder="Np. Analityk rynku energii z Gdańska" />
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+            <span id="authProfileMsg" class="corr-msg"></span>
+            <button type="submit" class="btn-outline">Zapisz opis</button>
+          </div>
+        </form>
+
+        <details class="auth-details">
+          <summary>${state.user.has_password ? 'Zmień hasło' : 'Ustaw hasło do konta'}</summary>
+          <form id="verityPwdForm" onsubmit="return window.VERITY_COMMUNITY.submitPasswordChange(event)" class="auth-form-stack" style="margin-top:0.5rem">
+            ${state.user.has_password ? '<input id="authCurPwd" type="password" class="text-input" placeholder="Obecne hasło" required />' : ''}
+            <input id="authNewPwd" type="password" class="text-input" placeholder="Nowe hasło (min. 6 znaków)" required minlength="6" />
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem">
+              <span id="authPwdMsg" class="corr-msg"></span>
+              <button type="submit" class="btn-outline">Zapisz hasło</button>
+            </div>
+          </form>
+        </details>
+
+        <div class="auth-section-block">
+          <div class="queue-label">Zapisane artykuły (${bms.length})</div>
+          ${bmHtml}
+        </div>
+
+        <div style="margin-top:1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.45rem">
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
+            ${showAdminLink ? `<a class="btn-primary" style="text-decoration:none" href="${esc(rootBase())}admin/">Panel /admin</a>` : ''}
+            <a class="btn-outline" style="text-decoration:none" href="${esc(rootBase())}moderacja/">/moderacja</a>
+          </div>
           <button type="button" id="authLogoutBtn" class="btn-outline" onclick="window.VERITY_COMMUNITY.logout()">Wyloguj się</button>
         </div>
       `;
       return;
     }
 
+    if (headTitle) headTitle.textContent = state.authTab === 'register' ? 'Rejestracja konta VERITY' : 'Logowanie do VERITY';
+    const tabsHtml = `
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab-btn${state.authTab === 'login' ? ' active' : ''}" onclick="window.VERITY_COMMUNITY.setAuthTab('login')">Logowanie</button>
+        <button type="button" class="auth-tab-btn${state.authTab === 'register' ? ' active' : ''}" onclick="window.VERITY_COMMUNITY.setAuthTab('register')">Rejestracja z hasłem</button>
+      </div>
+    `;
+
+    if (state.authTab === 'register') {
+      body.innerHTML = `
+        ${tabsHtml}
+        <form id="verityRegisterForm" onsubmit="return window.VERITY_COMMUNITY.submitRegister(event)" class="auth-form-stack">
+          <label class="queue-label" for="regHandleInput">Twój @Nick (3–24 znaki):</label>
+          <input id="regHandleInput" type="text" class="text-input" placeholder="np. @Czytelnik_PL" required minlength="3" maxlength="24" />
+          <label class="queue-label" for="regPasswordInput">Hasło (min. 6 znaków):</label>
+          <input id="regPasswordInput" type="password" class="text-input" placeholder="Minimum 6 znaków" required minlength="6" maxlength="128" />
+          <label class="queue-label" for="regEmailInput">E-mail (opcjonalnie):</label>
+          <input id="regEmailInput" type="email" class="text-input" placeholder="opcjonalnie@domena.pl" />
+          <div id="authFormError" class="corr-msg"></div>
+          <div style="display:flex;justify-content:flex-end;gap:0.5rem;margin-top:0.35rem">
+            <button type="button" class="btn-outline" onclick="window.VERITY_COMMUNITY.closeAuthModal()">Anuluj</button>
+            <button type="submit" id="regSubmitBtn" class="btn-primary">Utwórz konto</button>
+          </div>
+        </form>
+      `;
+      return;
+    }
+
     body.innerHTML = `
-      <p class="mod-desc" style="margin-bottom:0.85rem">
-        <strong>Model hybrydowy VERITY:</strong> jako gość czytasz wszystko i piszesz na czacie live w trybie slow-mode (bez linków). Utworzenie konta jednym kliknięciem odblokowuje pełny czat, wpisy w 2. kolumnie, komentarze chronologiczne oraz głosowanie <code>▲ Podbij temat</code>.
+      ${tabsHtml}
+      <p class="mod-desc" style="margin-bottom:0.75rem">
+        Zaloguj się kontem z hasłem albo wejdź szybko samym <code>@Nick</code>, aby odblokować pełny czat, wpisy w 2. kolumnie, komentarze, zakładki i głosowanie <code>▲ Podbij temat</code>.
       </p>
       <form id="verityLoginForm" onsubmit="return window.VERITY_COMMUNITY.submitLogin(event)" class="auth-form-stack">
-        <label class="queue-label" for="authHandleInput">Wybierz swój @Nick (3–24 znaki):</label>
-        <input id="authHandleInput" type="text" class="text-input" placeholder="np. @Czytelnik_PL" required minlength="3" maxlength="24" />
-        <label class="queue-label" for="authDemoAgeSelect">Symulacja stażu konta (tryb testowy):</label>
+        <label class="queue-label" for="authHandleInput">Twój @Nick (3–24 znaki):</label>
+        <input id="authHandleInput" type="text" class="text-input" placeholder="np. @Czytelnik_PL lub @Admin" required minlength="3" maxlength="24" />
+        <label class="queue-label" for="authPasswordInput">Hasło (wymagane dla kont z hasłem):</label>
+        <input id="authPasswordInput" type="password" class="text-input" placeholder="Zostaw puste dla szybkiego wejścia" />
+        <label class="queue-label" for="authDemoAgeSelect">Symulacja stażu (dla szybkiego konta testowego):</label>
         <select id="authDemoAgeSelect" class="text-input">
           <option value="0">Świeże konto (0 dni stażu)</option>
           <option value="60">Stały czytelnik (60 dni stażu)</option>
@@ -241,7 +349,7 @@
         <div id="authFormError" class="corr-msg"></div>
         <div style="display:flex;justify-content:flex-end;gap:0.5rem;margin-top:0.35rem">
           <button type="button" class="btn-outline" onclick="window.VERITY_COMMUNITY.closeAuthModal()">Anuluj</button>
-          <button type="submit" id="authSubmitBtn" class="btn-primary">Wejdź w 1 klik</button>
+          <button type="submit" id="authSubmitBtn" class="btn-primary">Zaloguj / Wejdź</button>
         </div>
       </form>
     `;
@@ -251,22 +359,23 @@
     ensureShellOverlays();
     renderAuthModalBody();
     document.getElementById('verityAuthModal')?.classList.remove('hidden');
-    setTimeout(() => document.getElementById('authHandleInput')?.focus(), 50);
+    setTimeout(() => document.getElementById(state.authTab === 'register' ? 'regHandleInput' : 'authHandleInput')?.focus(), 50);
   }
 
   function closeAuthModal() {
     document.getElementById('verityAuthModal')?.classList.add('hidden');
   }
 
-  async function submitLogin(ev) {
+  async function submitRegister(ev) {
     if (ev && ev.preventDefault) ev.preventDefault();
-    const handle = (document.getElementById('authHandleInput')?.value || '').trim();
-    const demoAge = parseInt(document.getElementById('authDemoAgeSelect')?.value || '0', 10) || 0;
+    const handle = (document.getElementById('regHandleInput')?.value || '').trim();
+    const password = (document.getElementById('regPasswordInput')?.value || '').trim();
+    const email = (document.getElementById('regEmailInput')?.value || '').trim();
     const errEl = document.getElementById('authFormError');
-    const res = await apiPost('api/auth/login', { handle, demo_age_days: demoAge });
+    const res = await apiPost('api/auth/register', { handle, password, email });
     if (!res.ok) {
       if (errEl) {
-        errEl.textContent = res.error || 'Nie udało się utworzyć sesji.';
+        errEl.textContent = res.error || 'Nie udało się utworzyć konta.';
         errEl.style.color = 'var(--danger)';
       }
       return false;
@@ -280,9 +389,128 @@
     return false;
   }
 
+  async function submitLogin(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    const handle = (document.getElementById('authHandleInput')?.value || '').trim();
+    const password = (document.getElementById('authPasswordInput')?.value || '').trim();
+    const demoAge = parseInt(document.getElementById('authDemoAgeSelect')?.value || '0', 10) || 0;
+    const errEl = document.getElementById('authFormError');
+    const res = await apiPost('api/auth/login', { handle, password, demo_age_days: demoAge });
+    if (!res.ok) {
+      if (errEl) {
+        errEl.textContent = res.error || 'Nie udało się zalogować.';
+        errEl.style.color = 'var(--danger)';
+      }
+      return false;
+    }
+    state.user = res.user;
+    state.token = res.token || '';
+    try { localStorage.setItem(SESSION_KEY, state.token); } catch {}
+    updateAuthPill();
+    closeAuthModal();
+    await refreshForCurrentContext();
+    return false;
+  }
+
+  async function submitProfileUpdate(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    const bio = (document.getElementById('authBioInput')?.value || '').trim();
+    const msgEl = document.getElementById('authProfileMsg');
+    const res = await apiPost('api/auth/profile', { bio });
+    if (res.ok && res.user) {
+      state.user = res.user;
+      if (msgEl) { msgEl.textContent = 'Zapisano opis.'; msgEl.style.color = 'var(--success)'; }
+    } else if (msgEl) {
+      msgEl.textContent = res.error || 'Błąd zapisu.'; msgEl.style.color = 'var(--danger)';
+    }
+    return false;
+  }
+
+  async function submitPasswordChange(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    const current_password = (document.getElementById('authCurPwd')?.value || '').trim();
+    const new_password = (document.getElementById('authNewPwd')?.value || '').trim();
+    const msgEl = document.getElementById('authPwdMsg');
+    const res = await apiPost('api/auth/change-password', { current_password, new_password });
+    if (res.ok && res.user) {
+      state.user = res.user;
+      renderAuthModalBody();
+    } else if (msgEl) {
+      msgEl.textContent = res.error || 'Błąd zmiany hasła.'; msgEl.style.color = 'var(--danger)';
+    }
+    return false;
+  }
+
+  async function openUserProfile(handle) {
+    if (!state.backendAvailable || !handle) return;
+    ensureShellOverlays();
+    const body = document.getElementById('verityAuthBody');
+    const headTitle = document.querySelector('#verityAuthModal .verity-modal-head h2');
+    if (headTitle) headTitle.textContent = `Profil ${handle}`;
+    if (body) body.innerHTML = '<p class="mod-desc">Ładowanie profilu…</p>';
+    document.getElementById('verityAuthModal')?.classList.remove('hidden');
+    const res = await apiGet(`api/users/profile?handle=${encodeURIComponent(handle)}`);
+    if (!res || !res.ok || !res.profile) {
+      if (body) body.innerHTML = '<p class="mod-desc">Nie znaleziono profilu użytkownika.</p>';
+      return;
+    }
+    const p = res.profile;
+    const role = (p.role || 'USER').toUpperCase();
+    const recent = (p.recent_posts || []).map(x => `<div class="auth-bm-item"><strong>${esc(x.path)}</strong>: ${esc(x.text.slice(0, 90))}</div>`).join('')
+      || (p.recent_comments || []).map(x => `<div class="auth-bm-item">#${Number(x.seq_num)}: ${esc(x.text.slice(0, 90))}</div>`).join('')
+      || '<p class="mod-desc">Brak ostatnich wpisów.</p>';
+    if (body) {
+      body.innerHTML = `
+        <div class="auth-profile-box">
+          <div class="auth-profile-row"><span>Nick:</span><strong>${esc(p.handle)} <span class="mod-tier-badge ${role === 'ADMIN' ? 'low' : (role === 'MODERATOR' ? 'mid' : 'ok')}">${esc(role)}</span></strong></div>
+          <div class="auth-profile-row"><span>Staż:</span><strong>${Number(p.age_days || 0)} dni</strong></div>
+          <div class="auth-profile-row"><span>Aktywność:</span><strong>${Number((p.stats || {}).comments || 0)} komentarzy · ${Number((p.stats || {}).posts || 0)} wpisów</strong></div>
+          <div class="auth-profile-row"><span>Kartoteka (§):</span><strong>${Number(p.penalty_points || 0)} / 10 pkt</strong></div>
+          ${p.bio ? `<p class="mod-desc" style="margin-top:0.35rem">${esc(p.bio)}</p>` : ''}
+        </div>
+        <div class="auth-section-block">
+          <div class="queue-label">Ostatnia aktywność</div>
+          <div class="auth-bookmarks-list">${recent}</div>
+        </div>
+        <div style="margin-top:0.85rem;display:flex;justify-content:flex-end">
+          <button type="button" class="btn-outline" onclick="window.VERITY_COMMUNITY.closeAuthModal()">Zamknij</button>
+        </div>
+      `;
+    }
+  }
+
+  async function toggleBookmark(articleId) {
+    const title = (document.querySelector('h1.article-title')?.textContent || document.title || '').trim();
+    const seoUrl = location.pathname.replace(/\/$/, '');
+    if (state.backendAvailable && state.user) {
+      const res = await apiPost('api/bookmarks/toggle', { article_id: articleId, seo_url: seoUrl, title });
+      if (res.ok && Array.isArray(res.bookmarks)) {
+        state.bookmarks = res.bookmarks;
+        mountArticleCommunity();
+      }
+      return;
+    }
+    const list = loadLocalBookmarks();
+    const idx = list.findIndex(b => Number(b.article_id) === Number(articleId));
+    if (idx >= 0) list.splice(idx, 1);
+    else list.unshift({ article_id: Number(articleId), seo_url: seoUrl, title, created_at: new Date().toISOString() });
+    saveLocalBookmarks(list.slice(0, 60));
+    mountArticleCommunity();
+  }
+
+  async function deleteOwnItem(targetType, targetId) {
+    if (!state.backendAvailable || !state.user) return;
+    const res = await apiPost('api/content/delete', { target_type: targetType, target_id: targetId });
+    if (res.ok) {
+      await refreshForCurrentContext();
+    }
+  }
+
   async function logout() {
     await apiPost('api/auth/logout', {});
     state.user = null;
+    state.isAdmin = false;
+    state.bookmarks = [];
     state.token = '';
     try { localStorage.removeItem(SESSION_KEY); } catch {}
     updateAuthPill();
@@ -556,21 +784,29 @@
 
   function renderCommunityColumnHtml() {
     const curPath = state.currentPath || '/Polska';
+    const myHandle = (state.user && state.user.handle || '').toLowerCase();
+    const isStaff = state.user && (state.user.role === 'ADMIN' || state.user.role === 'MODERATOR');
     const postsHtml = state.posts.length
-      ? state.posts.map(p => `
+      ? state.posts.map(p => {
+        const canDel = state.backendAvailable && state.user && (isStaff || (p.author_handle || '').toLowerCase() === myHandle);
+        return `
         <article class="comm-post-card" data-post-id="${p.id}">
           <div class="comm-post-head">
-            <span class="comm-post-path">${esc(p.path)} · <strong>${esc(p.author_handle)}</strong></span>
+            <span class="comm-post-path">${esc(p.path)} · <button type="button" class="comm-handle-btn" onclick="window.VERITY_COMMUNITY.openUserProfile(${JSON.stringify(p.author_handle).replace(/"/g, '&quot;')})">${esc(p.author_handle)}</button></span>
             <span class="comm-post-type">${esc(p.post_type)}</span>
           </div>
           <p class="comm-post-text">${esc(p.text)}</p>
           ${p.link_url ? `<a class="comm-post-link" href="${esc(p.link_url)}" target="_blank" rel="noopener noreferrer">${esc(p.link_url)} ↗</a>` : ''}
           <div class="comm-post-foot">
             <span>${esc(formatTime(p.created_at))}</span>
-            ${state.backendAvailable ? `<button type="button" class="comm-report-btn" onclick="window.VERITY_COMMUNITY.reportItem('post', ${p.id})">Zgłoś (§)</button>` : ''}
+            <span style="display:inline-flex;gap:0.65rem">
+              ${canDel ? `<button type="button" class="comm-report-btn" onclick="window.VERITY_COMMUNITY.deleteOwnItem('post', ${p.id})">Usuń</button>` : ''}
+              ${state.backendAvailable ? `<button type="button" class="comm-report-btn" onclick="window.VERITY_COMMUNITY.reportItem('post', ${p.id})">Zgłoś (§)</button>` : ''}
+            </span>
           </div>
         </article>
-      `).join('')
+      `;
+      }).join('')
       : `<div class="chat-empty">Brak wpisów użytkowników w ścieżce <strong>${esc(curPath)}</strong>.</div>`;
 
     const composerHtml = !state.backendAvailable
@@ -760,6 +996,10 @@
 
     const vs = state.voteSummary || { display_score: 0, total_voters: 0, user_voted: false };
     const votedCls = vs.user_voted ? ' is-voted' : '';
+    const bms = currentBookmarks();
+    const isSaved = bms.some(b => Number(b.article_id) === Number(state.currentArticleId));
+    const myHandle = (state.user && state.user.handle || '').toLowerCase();
+    const isStaff = state.user && (state.user.role === 'ADMIN' || state.user.role === 'MODERATOR');
     const disabledNote = !state.backendAvailable
       ? '<span class="comm-vote-note">Tryb statyczny — głosowanie i komentarze działają przy aktywnym backendzie VERITY.</span>'
       : '<span class="comm-vote-note">Każdy zalogowany użytkownik = 1 głos (cichy filtr Anty-Discord w tle)</span>';
@@ -767,22 +1007,26 @@
     const commentsListHtml = !state.backendAvailable
       ? '<div class="chat-empty">Dyskusja i komentarze chronologiczne (bez ocen +/-) są dostępne przy aktywnym serwerze VERITY.</div>'
       : (state.comments.length
-        ? state.comments.map(c => `
+        ? state.comments.map(c => {
+          const canDel = state.user && (isStaff || (c.author_handle || '').toLowerCase() === myHandle);
+          return `
           <div class="comm-comment-card" data-comment-id="${c.id}">
             <div class="comm-comment-head">
               <div>
-                <strong>${esc(c.author_handle)}</strong>
+                <button type="button" class="comm-handle-btn" onclick="window.VERITY_COMMUNITY.openUserProfile(${JSON.stringify(c.author_handle).replace(/"/g, '&quot;')})">${esc(c.author_handle)}</button>
                 <span class="comm-comment-meta">• #${Number(c.seq_num)} • ${esc(formatTime(c.created_at))}</span>
               </div>
               <div class="comm-comment-actions">
                 <button type="button" onclick="window.VERITY_COMMUNITY.setReplyTarget(${c.id}, ${Number(c.seq_num)}, ${JSON.stringify(c.author_handle).replace(/"/g, '&quot;')}, ${JSON.stringify(c.text).replace(/"/g, '&quot;')})">Odpowiedz / Cytuj</button>
+                ${canDel ? `<button type="button" onclick="window.VERITY_COMMUNITY.deleteOwnItem('comment', ${c.id})">Usuń</button>` : ''}
                 <button type="button" class="is-danger" onclick="window.VERITY_COMMUNITY.reportItem('comment', ${c.id})">Zgłoś (§)</button>
               </div>
             </div>
             ${c.quote_author ? `<div class="comm-quote-box"><strong>${esc(c.quote_author)} (#${Number(c.reply_to_seq || 0)}):</strong> „${esc(c.quote_excerpt)}”</div>` : ''}
             <p class="comm-comment-body">${esc(c.text)}</p>
           </div>
-        `).join('')
+        `;
+        }).join('')
         : '<div class="chat-empty">Brak komentarzy — rozpocznij rzeczową dyskusję chronologiczną poniżej.</div>');
 
     let composerHtml = '';
@@ -804,7 +1048,7 @@
       } else {
         composerHtml = `
           <div class="comm-login-prompt">
-            <span>Aby dodać komentarz lub podbić temat, utwórz konto w 1 kliknięcie.</span>
+            <span>Aby dodać komentarz lub podbić temat, zaloguj się lub utwórz konto.</span>
             <button type="button" class="btn-primary" onclick="window.VERITY_COMMUNITY.openAuthModal()">Zaloguj / Utwórz konto</button>
           </div>
         `;
@@ -813,10 +1057,15 @@
 
     mount.innerHTML = `
       <div class="comm-vote-bar">
-        <button type="button" id="upvoteTopicBtn" class="comm-vote-btn${votedCls}" onclick="window.VERITY_COMMUNITY.toggleVote(${state.currentArticleId})" ${state.backendAvailable ? '' : 'disabled'}>
-          <span>▲ Podbij ważny temat</span>
-          <span id="upvoteTopicCount" class="comm-vote-count">${Number(vs.display_score || 0)}</span>
-        </button>
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap">
+          <button type="button" id="upvoteTopicBtn" class="comm-vote-btn${votedCls}" onclick="window.VERITY_COMMUNITY.toggleVote(${state.currentArticleId})" ${state.backendAvailable ? '' : 'disabled'}>
+            <span>▲ Podbij ważny temat</span>
+            <span id="upvoteTopicCount" class="comm-vote-count">${Number(vs.display_score || 0)}</span>
+          </button>
+          <button type="button" id="bookmarkArticleBtn" class="comm-vote-btn${isSaved ? ' is-voted' : ''}" onclick="window.VERITY_COMMUNITY.toggleBookmark(${state.currentArticleId})">
+            <span>${isSaved ? '★ Zapisano' : '☆ Zapisz'}</span>
+          </button>
+        </div>
         ${disabledNote}
       </div>
       <div class="comm-comments-box">
@@ -926,6 +1175,8 @@
     if (boot && boot.ok) {
       state.backendAvailable = true;
       state.user = boot.user || null;
+      state.isAdmin = Boolean(boot.is_admin);
+      state.bookmarks = Array.isArray(boot.bookmarks) ? boot.bookmarks : [];
       state.guestCooldownSec = Number(boot.guest_cooldown_sec || 90);
       state.posts = Array.isArray(boot.posts) ? boot.posts : [];
       state.comments = Array.isArray(boot.comments) ? boot.comments : [];
@@ -961,7 +1212,14 @@
     submitChat,
     openAuthModal,
     closeAuthModal,
+    setAuthTab,
+    submitRegister,
     submitLogin,
+    submitProfileUpdate,
+    submitPasswordChange,
+    openUserProfile,
+    toggleBookmark,
+    deleteOwnItem,
     logout,
     setLayoutMode,
     submitCommunityPost,

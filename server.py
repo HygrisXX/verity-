@@ -74,16 +74,19 @@ class VerityRequestHandler(http.server.SimpleHTTPRequestHandler):
             return {}
 
     def _check_admin_auth(self) -> bool:
-        expected = os.environ.get("VERITY_ADMIN_TOKEN", "").strip()
-        if not expected:
+        user = self._current_user()
+        if user and user.get("status") == "ACTIVE" and (user.get("role") or "").upper() in {"ADMIN", "MODERATOR"}:
             return True
-        header_tok = (self.headers.get("X-Admin-Token") or "").strip()
-        auth_hdr = (self.headers.get("Authorization") or "").strip()
-        if auth_hdr.lower().startswith("bearer "):
-            bearer_tok = auth_hdr[7:].strip()
-        else:
-            bearer_tok = ""
-        return header_tok == expected or bearer_tok == expected
+        expected = os.environ.get("VERITY_ADMIN_TOKEN", "").strip()
+        if expected:
+            header_tok = (self.headers.get("X-Admin-Token") or "").strip()
+            auth_hdr = (self.headers.get("Authorization") or "").strip()
+            bearer_tok = auth_hdr[7:].strip() if auth_hdr.lower().startswith("bearer ") else ""
+            return header_tok == expected or bearer_tok == expected
+        # Gdy skonfigurowano konto ADMIN z hasłem, wymagaj zalogowania jako ADMIN/MODERATOR
+        if cdb.has_configured_admin(self.directory, db_path=self.db_path):
+            return False
+        return True
 
     def _extract_session_token(self) -> str:
         hdr = (self.headers.get("X-Session-Token") or "").strip()
@@ -210,6 +213,7 @@ class VerityRequestHandler(http.server.SimpleHTTPRequestHandler):
                 {
                     "ok": True,
                     "user": user,
+                    "is_admin": self._check_admin_auth(),
                     "guest_cooldown_sec": cdb._cooldown_value("VERITY_GUEST_CHAT_COOLDOWN", cdb.GUEST_CHAT_COOLDOWN_DEFAULT, None),
                 },
             )
@@ -227,12 +231,15 @@ class VerityRequestHandler(http.server.SimpleHTTPRequestHandler):
             comments = cdb.list_comments(base_dir, article_id=article_id, db_path=self.db_path) if article_id else []
             vote_summary = cdb.get_vote_summary(base_dir, article_id=article_id, user=user, db_path=self.db_path) if article_id else None
             mod_log = cdb.list_moderation_log(base_dir, limit=25, db_path=self.db_path)
+            bookmarks = cdb.list_bookmarks(base_dir, user=user, db_path=self.db_path) if user else []
 
             self._send_json(
                 200,
                 {
                     "ok": True,
                     "user": user,
+                    "is_admin": self._check_admin_auth(),
+                    "bookmarks": bookmarks,
                     "guest_cooldown_sec": cdb._cooldown_value("VERITY_GUEST_CHAT_COOLDOWN", cdb.GUEST_CHAT_COOLDOWN_DEFAULT, None),
                     "user_cooldown_sec": cdb._cooldown_value("VERITY_USER_CHAT_COOLDOWN", cdb.USER_CHAT_COOLDOWN_DEFAULT, None),
                     "chat_room": cdb.normalize_room(room),
@@ -244,6 +251,20 @@ class VerityRequestHandler(http.server.SimpleHTTPRequestHandler):
                     "tariff": list(cdb.PENALTY_TARIFF.values()),
                 },
             )
+            return
+
+        if req_path == "/api/users/profile":
+            handle = (qs.get("handle") or [""])[0].strip()
+            prof = cdb.get_public_profile(base_dir, handle, db_path=self.db_path)
+            if not prof:
+                self._send_json(404, {"ok": False, "error": "Nie znaleziono użytkownika."})
+                return
+            self._send_json(200, {"ok": True, "profile": prof})
+            return
+
+        if req_path == "/api/bookmarks":
+            user = self._current_user()
+            self._send_json(200, {"ok": True, "bookmarks": cdb.list_bookmarks(base_dir, user, db_path=self.db_path)})
             return
 
         if req_path == "/api/chat/messages":
@@ -296,6 +317,34 @@ class VerityRequestHandler(http.server.SimpleHTTPRequestHandler):
             self._send_json(200, {"ok": True, "tariff": list(cdb.PENALTY_TARIFF.values())})
             return
 
+        if req_path == "/api/admin/overview":
+            if not self._check_admin_auth():
+                self._send_json(401, {"ok": False, "error": "Wymagana autoryzacja administratora (konto ADMIN/MODERATOR lub X-Admin-Token)."})
+                return
+            with _STATE_LOCK:
+                st = uln.load_editorial_state(base_dir)
+                p_arts, p_corrs = self._count_pending(base_dir, st)
+            ov = cdb.get_admin_overview(base_dir, db_path=self.db_path)
+            ov["pending_articles"] = p_arts
+            ov["pending_corrections"] = p_corrs
+            self._send_json(200, {"ok": True, "overview": ov, "user": self._current_user()})
+            return
+
+        if req_path == "/api/admin/users":
+            if not self._check_admin_auth():
+                self._send_json(401, {"ok": False, "error": "Wymagana autoryzacja administratora."})
+                return
+            q = (qs.get("q") or [""])[0]
+            self._send_json(200, {"ok": True, "users": cdb.list_all_users(base_dir, query=q, db_path=self.db_path)})
+            return
+
+        if req_path == "/api/admin/content":
+            if not self._check_admin_auth():
+                self._send_json(401, {"ok": False, "error": "Wymagana autoryzacja administratora."})
+                return
+            self._send_json(200, {"ok": True, "content": cdb.list_recent_content(base_dir, db_path=self.db_path)})
+            return
+
         if req_path == "/api/admin/reports":
             if not self._check_admin_auth():
                 self._send_json(401, {"ok": False, "error": "Wymagana autoryzacja administratora (X-Admin-Token)."})
@@ -312,6 +361,24 @@ class VerityRequestHandler(http.server.SimpleHTTPRequestHandler):
         base_dir = self.directory
         data = self._read_json_body()
 
+        if req_path == "/api/auth/register":
+            try:
+                res = cdb.register_account(
+                    base_dir,
+                    raw_handle=str(data.get("handle") or ""),
+                    password=str(data.get("password") or ""),
+                    email=str(data.get("email") or ""),
+                    bio=str(data.get("bio") or ""),
+                    db_path=self.db_path,
+                )
+                cookie_val = f"verity_session={res['token']}; Path=/; Max-Age=2592000; HttpOnly; SameSite=Lax"
+                self._send_json(200, res, extra_headers=[("Set-Cookie", cookie_val)])
+            except PermissionError as err:
+                self._send_json(403, {"ok": False, "error": str(err)})
+            except ValueError as err:
+                self._send_json(400, {"ok": False, "error": str(err)})
+            return
+
         if req_path == "/api/auth/login":
             try:
                 res = cdb.login_or_register(
@@ -319,10 +386,45 @@ class VerityRequestHandler(http.server.SimpleHTTPRequestHandler):
                     raw_handle=str(data.get("handle") or ""),
                     demo_age_days=int(data.get("demo_age_days") or 0),
                     is_trusted=bool(data.get("is_trusted")),
+                    password=str(data.get("password") or ""),
                     db_path=self.db_path,
                 )
                 cookie_val = f"verity_session={res['token']}; Path=/; Max-Age=2592000; HttpOnly; SameSite=Lax"
                 self._send_json(200, res, extra_headers=[("Set-Cookie", cookie_val)])
+            except PermissionError as err:
+                self._send_json(403, {"ok": False, "error": str(err)})
+            except ValueError as err:
+                self._send_json(400, {"ok": False, "error": str(err)})
+            return
+
+        if req_path == "/api/auth/profile":
+            user = self._current_user()
+            try:
+                updated = cdb.update_user_profile(
+                    base_dir,
+                    user,
+                    bio=data.get("bio") if "bio" in data else None,
+                    email=data.get("email") if "email" in data else None,
+                    db_path=self.db_path,
+                )
+                self._send_json(200, {"ok": True, "user": updated})
+            except PermissionError as err:
+                self._send_json(403, {"ok": False, "error": str(err)})
+            except ValueError as err:
+                self._send_json(400, {"ok": False, "error": str(err)})
+            return
+
+        if req_path == "/api/auth/change-password":
+            user = self._current_user()
+            try:
+                updated = cdb.change_password(
+                    base_dir,
+                    user,
+                    new_password=str(data.get("new_password") or ""),
+                    current_password=str(data.get("current_password") or ""),
+                    db_path=self.db_path,
+                )
+                self._send_json(200, {"ok": True, "user": updated})
             except PermissionError as err:
                 self._send_json(403, {"ok": False, "error": str(err)})
             except ValueError as err:
@@ -337,6 +439,41 @@ class VerityRequestHandler(http.server.SimpleHTTPRequestHandler):
                 {"ok": True, "user": None},
                 extra_headers=[("Set-Cookie", "verity_session=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax")],
             )
+            return
+
+        if req_path == "/api/bookmarks/toggle":
+            user = self._current_user()
+            try:
+                res = cdb.toggle_bookmark(
+                    base_dir,
+                    user=user,
+                    article_id=int(data.get("article_id") or 0),
+                    seo_url=str(data.get("seo_url") or ""),
+                    title=str(data.get("title") or ""),
+                    db_path=self.db_path,
+                )
+                self._send_json(200, {"ok": True, **res})
+            except PermissionError as err:
+                self._send_json(403, {"ok": False, "error": str(err)})
+            except ValueError as err:
+                self._send_json(400, {"ok": False, "error": str(err)})
+            return
+
+        if req_path == "/api/content/delete":
+            user = self._current_user()
+            try:
+                res = cdb.delete_own_content(
+                    base_dir,
+                    user=user,
+                    target_type=str(data.get("target_type") or ""),
+                    target_id=int(data.get("target_id") or 0),
+                    db_path=self.db_path,
+                )
+                self._send_json(200, res)
+            except PermissionError as err:
+                self._send_json(403, {"ok": False, "error": str(err)})
+            except ValueError as err:
+                self._send_json(400, {"ok": False, "error": str(err)})
             return
 
         if req_path == "/api/chat/send":
@@ -476,6 +613,31 @@ class VerityRequestHandler(http.server.SimpleHTTPRequestHandler):
                         db_path=self.db_path,
                     )
                     self._send_json(200, {"ok": True, "entry": entry})
+                    return
+
+                if req_path == "/api/admin/users/update":
+                    updated_u = cdb.admin_update_user(
+                        base_dir,
+                        account_handle=str(data.get("account_handle") or ""),
+                        role=data.get("role") if "role" in data else None,
+                        status=data.get("status") if "status" in data else None,
+                        is_trusted=bool(data["is_trusted"]) if "is_trusted" in data else None,
+                        reset_points=bool(data.get("reset_points")),
+                        mute_hours=int(data.get("mute_hours") or 24),
+                        db_path=self.db_path,
+                    )
+                    self._send_json(200, {"ok": True, "user": updated_u})
+                    return
+
+                if req_path == "/api/admin/content/toggle-hide":
+                    res = cdb.admin_toggle_content_hidden(
+                        base_dir,
+                        target_type=str(data.get("target_type") or ""),
+                        target_id=int(data.get("target_id") or 0),
+                        is_hidden=bool(data.get("is_hidden", True)),
+                        db_path=self.db_path,
+                    )
+                    self._send_json(200, res)
                     return
 
                 with _STATE_LOCK:

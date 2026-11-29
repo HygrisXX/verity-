@@ -1554,6 +1554,26 @@ def _render_moderation_ssr(rel_root: str) -> str:
     </div>"""
 
 
+def _render_admin_ssr(rel_root: str) -> str:
+    home_href = html.escape(_rel_href(rel_root, "/Polska"), quote=True)
+    mod_href = html.escape(_rel_href(rel_root, "/moderacja"), quote=True)
+    return f"""<div class="moderation-page admin-page">
+      <a class="back-link" href="{home_href}" onclick="return selectPathLink(event, '/Polska')">← Wróć do wydania głównego VERITY</a>
+      <div class="feed-heading">
+        <div>
+          <span class="feed-crumb">/admin</span>
+          <h1>Panel Administratora VERITY</h1>
+        </div>
+        <div class="feed-heading-meta">
+          <a class="jump-pill" href="{mod_href}" onclick="return fixFileHref(event)">Publiczny rejestr /moderacja →</a>
+        </div>
+      </div>
+      <div id="adminAppRoot" class="admin-app-root">
+        <div class="mod-card"><p class="mod-desc">Ładowanie Panelu Administratora…</p></div>
+      </div>
+    </div>"""
+
+
 def _load_cameras(base_dir: str) -> list:
     cam_path = os.path.join(base_dir, "cameras.json")
     if not os.path.exists(cam_path):
@@ -2729,6 +2749,7 @@ def _page_shell(
         <a href="{html.escape(rel_root, quote=True)}kamery/" onclick="return fixFileHref(event)">Kamery na żywo (/kamery)</a>
         <a href="{html.escape(rel_root, quote=True)}ranking/" onclick="return fixFileHref(event)">Ranking redakcji (/ranking)</a>
         <a href="{html.escape(rel_root, quote=True)}moderacja/" onclick="return fixFileHref(event)">Rejestr moderacji (/moderacja)</a>
+        <a href="{html.escape(rel_root, quote=True)}admin/" onclick="return fixFileHref(event)">Panel administratora (/admin)</a>
         <a href="{html.escape(rel_root, quote=True)}metodologia/" onclick="return fixFileHref(event)">Metodologia</a>
         <a href="{html.escape(rel_root, quote=True)}o-nas/" onclick="return fixFileHref(event)">O nas</a>
         <a href="{html.escape(rel_root, quote=True)}polityka-prywatnosci/" onclick="return fixFileHref(event)">Prywatność i cookies</a>
@@ -2748,6 +2769,7 @@ def _page_shell(
   <script src="{html.escape(rel_root, quote=True)}weather.js?v={html.escape(_asset_hash(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'weather.js')), quote=True)}" defer></script>
   {f'<script src="{html.escape(rel_root, quote=True)}cameras.js?v={html.escape(_asset_hash(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cameras.js")), quote=True)}" defer></script>' if active_path == "/kamery" else ""}
   {f'<script src="{html.escape(rel_root, quote=True)}ranking.js?v={html.escape(_asset_hash(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ranking.js")), quote=True)}" defer></script>' if active_path == "/ranking" else ""}
+  {f'<script src="{html.escape(rel_root, quote=True)}admin.js?v={html.escape(_asset_hash(os.path.join(os.path.dirname(os.path.abspath(__file__)), "admin.js")), quote=True)}" defer></script>' if active_path == "/admin" else ""}
 </body>
 </html>
 """
@@ -3063,6 +3085,26 @@ def build_all_seo_artifacts(base_dir: str, articles: list, site_base_url: str = 
         pending_count=pending_badge_total,
     )
     _write_file(os.path.join(base_dir, "moderacja", "index.html"), mod_html)
+
+    # 3b2. Panel Administratora (/admin/ — noindex, nofollow)
+    admin_html = _page_shell(
+        title="Panel Administratora — VERITY",
+        description="Panel zarządzania społecznością, rolami użytkowników, zgłoszeniami AutoModa i rejestrem moderacji VERITY.",
+        canonical_url=f"{site_base_url}/admin/",
+        og_type="website",
+        og_image="",
+        json_ld_obj={"@context": "https://schema.org", "@type": "WebPage", "name": "Panel Administratora — VERITY", "url": f"{site_base_url}/admin/"},
+        rel_root="../",
+        active_path="/admin",
+        ssr_main_html=_render_admin_ssr("../"),
+        init_script_vars=f'window.VERITY_BASE="../";window.VERITY_INITIAL_PATH="/admin";window.VERITY_STATIC_PAGE=true;window.VERITY_CANONICAL_ORIGIN={json.dumps(site_base_url)};',
+        robots_content="noindex, nofollow",
+        css_ver=css_ver,
+        js_ver=js_ver,
+        comm_ver=comm_ver,
+        pending_count=pending_badge_total,
+    )
+    _write_file(os.path.join(base_dir, "admin", "index.html"), admin_html)
 
     # 3c. Strona Kamer Online (/kamery/)
     cameras_list = _load_cameras(base_dir)

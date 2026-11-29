@@ -15,6 +15,8 @@ from __future__ import annotations
 
 import contextlib
 import datetime as dt
+import hashlib
+import hmac
 import math
 import os
 import re
@@ -27,6 +29,7 @@ import urllib.parse
 import auto_moderator as _am
 
 DB_FILENAME = "verity_community.db"
+PBKDF2_ITERATIONS = 200_000
 
 MUTE_THRESHOLD_POINTS = 6
 BAN_THRESHOLD_POINTS = 10
@@ -141,12 +144,77 @@ def sanitize_handle(raw_handle: str) -> str:
     return "@" + clean
 
 
+def hash_password(password: str, *, iterations: int = PBKDF2_ITERATIONS) -> str:
+    pwd = (password or "").strip()
+    if len(pwd) < 6:
+        raise ValueError("Hasło musi mieć co najmniej 6 znaków.")
+    if len(pwd) > 128:
+        raise ValueError("Hasło może mieć maksymalnie 128 znaków.")
+    salt = secrets.token_bytes(16)
+    dk = hashlib.pbkdf2_hmac("sha256", pwd.encode("utf-8"), salt, int(iterations))
+    return f"pbkdf2_sha256${int(iterations)}${salt.hex()}${dk.hex()}"
+
+
+def verify_password(password: str, stored_hash: str) -> bool:
+    if not password or not stored_hash:
+        return False
+    parts = str(stored_hash).split("$")
+    if len(parts) != 4 or parts[0] != "pbkdf2_sha256":
+        return False
+    try:
+        iters = int(parts[1])
+        salt = bytes.fromhex(parts[2])
+        expected = bytes.fromhex(parts[3])
+    except Exception:
+        return False
+    dk = hashlib.pbkdf2_hmac("sha256", str(password).encode("utf-8"), salt, iters)
+    return hmac.compare_digest(dk, expected)
+
+
 def _connect(path: str) -> sqlite3.Connection:
     conn = sqlite3.connect(path, timeout=15.0, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("PRAGMA foreign_keys=ON")
     return conn
+
+
+def _ensure_user_columns(conn: sqlite3.Connection) -> None:
+    cols = {r["name"] for r in conn.execute("PRAGMA table_info(users)").fetchall()}
+    if "password_hash" not in cols:
+        conn.execute("ALTER TABLE users ADD COLUMN password_hash TEXT NOT NULL DEFAULT ''")
+    if "email" not in cols:
+        conn.execute("ALTER TABLE users ADD COLUMN email TEXT NOT NULL DEFAULT ''")
+    if "bio" not in cols:
+        conn.execute("ALTER TABLE users ADD COLUMN bio TEXT NOT NULL DEFAULT ''")
+
+
+def _bootstrap_admin_from_env(conn: sqlite3.Connection) -> None:
+    env_pwd = (os.environ.get("VERITY_ADMIN_PASSWORD") or "").strip()
+    if not env_pwd or len(env_pwd) < 6:
+        return
+    raw_handle = (os.environ.get("VERITY_ADMIN_HANDLE") or "@Admin").strip()
+    try:
+        handle = sanitize_handle(raw_handle)
+    except ValueError:
+        handle = "@Admin"
+    row = conn.execute("SELECT * FROM users WHERE handle = ?", (handle,)).fetchone()
+    if row:
+        if row["role"] != "ADMIN" or not row["password_hash"]:
+            pwd_h = row["password_hash"] or hash_password(env_pwd)
+            conn.execute(
+                "UPDATE users SET role = 'ADMIN', is_trusted = 1, password_hash = ? WHERE id = ?",
+                (pwd_h, row["id"]),
+            )
+    else:
+        uid = "u_admin_" + secrets.token_hex(4)
+        conn.execute(
+            """
+            INSERT INTO users (id, handle, display_handle, created_at, penalty_points, status, muted_until, is_trusted, role, password_hash, email, bio)
+            VALUES (?, ?, ?, ?, 0, 'ACTIVE', '', 1, 'ADMIN', ?, '', 'Administrator portalu VERITY')
+            """,
+            (uid, handle, handle, _now_iso(), hash_password(env_pwd)),
+        )
 
 
 def init_db(base_dir: str, db_path: str | None = None, seed_demo: bool = True) -> str:
@@ -165,7 +233,10 @@ def init_db(base_dir: str, db_path: str | None = None, seed_demo: bool = True) -
                     status TEXT NOT NULL DEFAULT 'ACTIVE',
                     muted_until TEXT NOT NULL DEFAULT '',
                     is_trusted INTEGER NOT NULL DEFAULT 0,
-                    role TEXT NOT NULL DEFAULT 'USER'
+                    role TEXT NOT NULL DEFAULT 'USER',
+                    password_hash TEXT NOT NULL DEFAULT '',
+                    email TEXT NOT NULL DEFAULT '',
+                    bio TEXT NOT NULL DEFAULT ''
                 );
 
                 CREATE TABLE IF NOT EXISTS sessions (
@@ -233,6 +304,17 @@ def init_db(base_dir: str, db_path: str | None = None, seed_demo: bool = True) -
                 );
                 CREATE INDEX IF NOT EXISTS idx_votes_article ON votes(article_id);
 
+                CREATE TABLE IF NOT EXISTS bookmarks (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                    article_id INTEGER NOT NULL,
+                    seo_url TEXT NOT NULL DEFAULT '',
+                    title TEXT NOT NULL DEFAULT '',
+                    created_at TEXT NOT NULL,
+                    UNIQUE(user_id, article_id)
+                );
+                CREATE INDEX IF NOT EXISTS idx_bookmarks_user ON bookmarks(user_id, id DESC);
+
                 CREATE TABLE IF NOT EXISTS reports (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     target_type TEXT NOT NULL,
@@ -267,6 +349,7 @@ def init_db(base_dir: str, db_path: str | None = None, seed_demo: bool = True) -
                 );
                 """
             )
+            _ensure_user_columns(conn)
             seeded_row = conn.execute("SELECT value FROM db_meta WHERE key = 'demo_seeded'").fetchone()
             if seeded_row is None:
                 if seed_demo:
@@ -274,6 +357,7 @@ def init_db(base_dir: str, db_path: str | None = None, seed_demo: bool = True) -
                     conn.execute("INSERT OR REPLACE INTO db_meta (key, value) VALUES ('demo_seeded', '1')")
                 else:
                     conn.execute("INSERT OR REPLACE INTO db_meta (key, value) VALUES ('demo_seeded', '0')")
+            _bootstrap_admin_from_env(conn)
             conn.commit()
     return resolved
 
@@ -427,10 +511,13 @@ def _refresh_mute_expiry(conn: sqlite3.Connection, row: sqlite3.Row) -> sqlite3.
     return row
 
 
-def _user_public_dict(row: sqlite3.Row) -> dict:
+def _user_public_dict(row: sqlite3.Row, *, include_private: bool = False) -> dict:
     created_dt = _parse_iso(row["created_at"]) or _now_utc()
     age_days = max(0, (_now_utc() - created_dt).days)
-    return {
+    keys = row.keys()
+    pwd_hash = (row["password_hash"] if "password_hash" in keys else "") or ""
+    bio = (row["bio"] if "bio" in keys else "") or ""
+    out = {
         "id": row["id"],
         "handle": row["display_handle"],
         "created_at": row["created_at"],
@@ -439,7 +526,13 @@ def _user_public_dict(row: sqlite3.Row) -> dict:
         "status": row["status"],
         "muted_until": row["muted_until"] or "",
         "is_trusted": bool(row["is_trusted"]),
+        "role": (row["role"] or "USER").upper(),
+        "bio": bio,
+        "has_password": bool(pwd_hash),
     }
+    if include_private:
+        out["email"] = (row["email"] if "email" in keys else "") or ""
+    return out
 
 
 def _check_user_can_participate(conn: sqlite3.Connection, user_id: str) -> sqlite3.Row:
@@ -547,18 +640,100 @@ def _queue_auto_flag_report(
     )
 
 
-def login_or_register(
+def _issue_session(conn: sqlite3.Connection, user_row: sqlite3.Row) -> dict:
+    now_dt = _now_utc().replace(microsecond=0)
+    token = secrets.token_urlsafe(24)
+    expires = (now_dt + dt.timedelta(days=30)).isoformat()
+    conn.execute(
+        "INSERT INTO sessions (token, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)",
+        (token, user_row["id"], now_dt.isoformat(), expires),
+    )
+    return {"ok": True, "token": token, "user": _user_public_dict(user_row, include_private=True)}
+
+
+def register_account(
     base_dir: str,
     raw_handle: str,
-    demo_age_days: int = 0,
+    password: str,
+    email: str = "",
+    bio: str = "",
+    role: str = "USER",
     is_trusted: bool = False,
     db_path: str | None = None,
 ) -> dict:
     resolved = init_db(base_dir, db_path)
     handle = sanitize_handle(raw_handle)
+    pwd_hash = hash_password(password)
+    clean_email = (email or "").strip()[:120]
+    if clean_email and not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", clean_email):
+        raise ValueError("Podaj poprawny adres e-mail (lub zostaw pole puste).")
+    clean_bio = re.sub(r"\s+", " ", (bio or "").strip())[:240]
+    clean_role = (role or "USER").upper()
+    if clean_role not in {"USER", "MODERATOR", "ADMIN"}:
+        clean_role = "USER"
+
+    now_iso = _now_iso()
+    with contextlib.closing(_connect(resolved)) as conn:
+        existing = conn.execute("SELECT id FROM users WHERE handle = ?", (handle,)).fetchone()
+        if existing:
+            raise ValueError(f"Konto {handle} jest już zajęte. Zaloguj się lub wybierz inny @Nick.")
+        user_id = "u_" + secrets.token_hex(6)
+        conn.execute(
+            """
+            INSERT INTO users (id, handle, display_handle, created_at, penalty_points, status, muted_until, is_trusted, role, password_hash, email, bio)
+            VALUES (?, ?, ?, ?, 0, 'ACTIVE', '', ?, ?, ?, ?, ?)
+            """,
+            (user_id, handle, handle, now_iso, 1 if is_trusted else 0, clean_role, pwd_hash, clean_email, clean_bio),
+        )
+        row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+        res = _issue_session(conn, row)
+        conn.commit()
+        return res
+
+
+def login_with_password(
+    base_dir: str,
+    raw_handle: str,
+    password: str,
+    db_path: str | None = None,
+) -> dict:
+    resolved = init_db(base_dir, db_path)
+    handle = sanitize_handle(raw_handle)
+    pwd = (password or "").strip()
+    if not pwd:
+        raise ValueError("Podaj hasło do konta.")
+    with contextlib.closing(_connect(resolved)) as conn:
+        row = conn.execute("SELECT * FROM users WHERE handle = ?", (handle,)).fetchone()
+        if not row:
+            raise PermissionError("Nieprawidłowy @Nick lub hasło.")
+        row = _refresh_mute_expiry(conn, row)
+        if row["status"] == "BANNED":
+            raise PermissionError(f"Konto {row['display_handle']} zostało trwale zablokowane za naruszenia taryfikatora.")
+        stored_hash = (row["password_hash"] or "").strip()
+        if not stored_hash:
+            raise PermissionError("To konto nie ma jeszcze ustawionego hasła. Użyj szybkiego wejścia lub zarejestruj nowe konto z hasłem.")
+        if not verify_password(pwd, stored_hash):
+            raise PermissionError("Nieprawidłowy @Nick lub hasło.")
+        res = _issue_session(conn, row)
+        conn.commit()
+        return res
+
+
+def login_or_register(
+    base_dir: str,
+    raw_handle: str,
+    demo_age_days: int = 0,
+    is_trusted: bool = False,
+    password: str = "",
+    db_path: str | None = None,
+) -> dict:
+    if (password or "").strip():
+        return login_with_password(base_dir, raw_handle, password, db_path=db_path)
+
+    resolved = init_db(base_dir, db_path)
+    handle = sanitize_handle(raw_handle)
     age_days = max(0, min(3650, int(demo_age_days or 0)))
     created_dt = (_now_utc() - dt.timedelta(days=age_days)).replace(microsecond=0)
-    now_dt = _now_utc().replace(microsecond=0)
 
     with contextlib.closing(_connect(resolved)) as conn:
         row = conn.execute("SELECT * FROM users WHERE handle = ?", (handle,)).fetchone()
@@ -566,7 +741,8 @@ def login_or_register(
             row = _refresh_mute_expiry(conn, row)
             if row["status"] == "BANNED":
                 raise PermissionError(f"Konto {row['display_handle']} zostało trwale zablokowane za naruszenia taryfikatora.")
-            user_id = row["id"]
+            if (row["password_hash"] or "").strip():
+                raise PermissionError("To konto jest chronione hasłem. Podaj hasło, aby się zalogować.")
         else:
             user_id = "u_" + secrets.token_hex(6)
             conn.execute(
@@ -578,14 +754,57 @@ def login_or_register(
             )
             row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
 
-        token = secrets.token_urlsafe(24)
-        expires = (now_dt + dt.timedelta(days=30)).isoformat()
-        conn.execute(
-            "INSERT INTO sessions (token, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)",
-            (token, user_id, now_dt.isoformat(), expires),
-        )
+        res = _issue_session(conn, row)
         conn.commit()
-        return {"ok": True, "token": token, "user": _user_public_dict(row)}
+        return res
+
+
+def change_password(
+    base_dir: str,
+    user: dict | None,
+    new_password: str,
+    current_password: str = "",
+    db_path: str | None = None,
+) -> dict:
+    if not user:
+        raise PermissionError("Wymagane zalogowanie.")
+    resolved = init_db(base_dir, db_path)
+    new_hash = hash_password(new_password)
+    with contextlib.closing(_connect(resolved)) as conn:
+        row = conn.execute("SELECT * FROM users WHERE id = ?", (user["id"],)).fetchone()
+        if not row:
+            raise PermissionError("Konto nie istnieje.")
+        if (row["password_hash"] or "").strip() and not verify_password(current_password, row["password_hash"]):
+            raise PermissionError("Obecne hasło jest nieprawidłowe.")
+        conn.execute("UPDATE users SET password_hash = ? WHERE id = ?", (new_hash, row["id"]))
+        row = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
+        conn.commit()
+        return _user_public_dict(row, include_private=True)
+
+
+def update_user_profile(
+    base_dir: str,
+    user: dict | None,
+    *,
+    bio: str | None = None,
+    email: str | None = None,
+    db_path: str | None = None,
+) -> dict:
+    if not user:
+        raise PermissionError("Wymagane zalogowanie.")
+    resolved = init_db(base_dir, db_path)
+    with contextlib.closing(_connect(resolved)) as conn:
+        row = conn.execute("SELECT * FROM users WHERE id = ?", (user["id"],)).fetchone()
+        if not row:
+            raise PermissionError("Konto nie istnieje.")
+        new_bio = row["bio"] if bio is None else re.sub(r"\s+", " ", str(bio).strip())[:240]
+        new_email = row["email"] if email is None else str(email).strip()[:120]
+        if new_email and not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", new_email):
+            raise ValueError("Podaj poprawny adres e-mail (lub zostaw pole puste).")
+        conn.execute("UPDATE users SET bio = ?, email = ? WHERE id = ?", (new_bio, new_email, row["id"]))
+        row = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
+        conn.commit()
+        return _user_public_dict(row, include_private=True)
 
 
 def get_user_by_token(base_dir: str, token: str | None, db_path: str | None = None) -> dict | None:
@@ -612,7 +831,7 @@ def get_user_by_token(base_dir: str, token: str | None, db_path: str | None = No
         user_row = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
         user_row = _refresh_mute_expiry(conn, user_row)
         conn.commit()
-        return _user_public_dict(user_row)
+        return _user_public_dict(user_row, include_private=True)
 
 
 def logout_token(base_dir: str, token: str | None, db_path: str | None = None) -> None:
@@ -1205,3 +1424,268 @@ def list_moderation_log(base_dir: str, limit: int = 50, db_path: str | None = No
             (safe_limit,),
         ).fetchall()
     return [dict(r) for r in rows]
+
+
+# ==================== PROFILE, ZAKŁADKI I USUWANIE WŁASNYCH TREŚCI ====================
+
+def get_public_profile(base_dir: str, raw_handle: str, db_path: str | None = None) -> dict | None:
+    resolved = init_db(base_dir, db_path)
+    try:
+        handle = sanitize_handle(raw_handle)
+    except ValueError:
+        return None
+    with contextlib.closing(_connect(resolved)) as conn:
+        row = conn.execute("SELECT * FROM users WHERE handle = ?", (handle,)).fetchone()
+        if not row:
+            return None
+        row = _refresh_mute_expiry(conn, row)
+        uid = row["id"]
+        c_cnt = int(conn.execute("SELECT COUNT(*) FROM comments WHERE user_id = ? AND is_hidden = 0", (uid,)).fetchone()[0])
+        p_cnt = int(conn.execute("SELECT COUNT(*) FROM community_posts WHERE user_id = ? AND is_hidden = 0", (uid,)).fetchone()[0])
+        recent_posts = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT id, path, post_type, text, created_at FROM community_posts WHERE user_id = ? AND is_hidden = 0 ORDER BY id DESC LIMIT 5",
+                (uid,),
+            ).fetchall()
+        ]
+        recent_comments = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT id, article_id, seq_num, text, created_at FROM comments WHERE user_id = ? AND is_hidden = 0 ORDER BY id DESC LIMIT 5",
+                (uid,),
+            ).fetchall()
+        ]
+        prof = _user_public_dict(row, include_private=False)
+        prof["stats"] = {"comments": c_cnt, "posts": p_cnt}
+        prof["recent_posts"] = recent_posts
+        prof["recent_comments"] = recent_comments
+        return prof
+
+
+def list_bookmarks(base_dir: str, user: dict | None, db_path: str | None = None) -> list[dict]:
+    if not user:
+        return []
+    resolved = init_db(base_dir, db_path)
+    with contextlib.closing(_connect(resolved)) as conn:
+        rows = conn.execute(
+            "SELECT article_id, seo_url, title, created_at FROM bookmarks WHERE user_id = ? ORDER BY id DESC LIMIT 100",
+            (user["id"],),
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def toggle_bookmark(
+    base_dir: str,
+    user: dict | None,
+    article_id: int,
+    seo_url: str = "",
+    title: str = "",
+    db_path: str | None = None,
+) -> dict:
+    if not user:
+        raise PermissionError("Zapisywanie artykułów na koncie wymaga zalogowania.")
+    resolved = init_db(base_dir, db_path)
+    aid = int(article_id)
+    if aid <= 0:
+        raise ValueError("Wymagane poprawne article_id.")
+    with contextlib.closing(_connect(resolved)) as conn:
+        existing = conn.execute(
+            "SELECT id FROM bookmarks WHERE user_id = ? AND article_id = ?",
+            (user["id"], aid),
+        ).fetchone()
+        if existing:
+            conn.execute("DELETE FROM bookmarks WHERE id = ?", (existing["id"],))
+            saved = False
+        else:
+            conn.execute(
+                "INSERT INTO bookmarks (user_id, article_id, seo_url, title, created_at) VALUES (?, ?, ?, ?, ?)",
+                (user["id"], aid, str(seo_url or "")[:240], str(title or "")[:240], _now_iso()),
+            )
+            saved = True
+        conn.commit()
+    return {"saved": saved, "article_id": aid, "bookmarks": list_bookmarks(base_dir, user, db_path=db_path)}
+
+
+def delete_own_content(
+    base_dir: str,
+    user: dict | None,
+    target_type: str,
+    target_id: int,
+    db_path: str | None = None,
+) -> dict:
+    if not user:
+        raise PermissionError("Wymagane zalogowanie.")
+    t_type = (target_type or "").strip().lower()
+    if t_type not in {"comment", "post"}:
+        raise ValueError("Nieobsługiwany typ treści (comment/post).")
+    tbl = "comments" if t_type == "comment" else "community_posts"
+    resolved = init_db(base_dir, db_path)
+    with contextlib.closing(_connect(resolved)) as conn:
+        row = conn.execute(f"SELECT id, user_id FROM {tbl} WHERE id = ?", (int(target_id),)).fetchone()
+        if not row:
+            raise ValueError("Treść nie istnieje.")
+        is_staff = (user.get("role") or "USER").upper() in {"ADMIN", "MODERATOR"}
+        if row["user_id"] != user["id"] and not is_staff:
+            raise PermissionError("Możesz usunąć wyłącznie własną treść.")
+        conn.execute(f"UPDATE {tbl} SET is_hidden = 1 WHERE id = ?", (int(target_id),))
+        conn.commit()
+    return {"ok": True, "deleted": True, "target_type": t_type, "target_id": int(target_id)}
+
+
+# ==================== PANEL ADMINISTRATORA (/admin/) ====================
+
+def has_configured_admin(base_dir: str, db_path: str | None = None) -> bool:
+    resolved = init_db(base_dir, db_path)
+    with contextlib.closing(_connect(resolved)) as conn:
+        row = conn.execute(
+            "SELECT 1 FROM users WHERE role = 'ADMIN' AND password_hash != '' LIMIT 1"
+        ).fetchone()
+    return bool(row)
+
+
+def get_admin_overview(base_dir: str, db_path: str | None = None) -> dict:
+    resolved = init_db(base_dir, db_path)
+    with contextlib.closing(_connect(resolved)) as conn:
+        users_total = int(conn.execute("SELECT COUNT(*) FROM users").fetchone()[0])
+        users_muted = int(conn.execute("SELECT COUNT(*) FROM users WHERE status = 'MUTED'").fetchone()[0])
+        users_banned = int(conn.execute("SELECT COUNT(*) FROM users WHERE status = 'BANNED'").fetchone()[0])
+        reports_pending = int(conn.execute("SELECT COUNT(*) FROM reports WHERE status = 'PENDING'").fetchone()[0])
+        reports_automod = int(
+            conn.execute("SELECT COUNT(*) FROM reports WHERE status = 'PENDING' AND reporter_handle = 'AutoMod VERITY'").fetchone()[0]
+        )
+        comments_total = int(conn.execute("SELECT COUNT(*) FROM comments WHERE is_hidden = 0").fetchone()[0])
+        posts_total = int(conn.execute("SELECT COUNT(*) FROM community_posts WHERE is_hidden = 0").fetchone()[0])
+        chat_total = int(conn.execute("SELECT COUNT(*) FROM chat_messages WHERE is_hidden = 0").fetchone()[0])
+        log_total = int(conn.execute("SELECT COUNT(*) FROM moderation_log").fetchone()[0])
+    return {
+        "users_total": users_total,
+        "users_muted": users_muted,
+        "users_banned": users_banned,
+        "reports_pending": reports_pending,
+        "reports_automod": reports_automod,
+        "comments_total": comments_total,
+        "posts_total": posts_total,
+        "chat_total": chat_total,
+        "log_total": log_total,
+    }
+
+
+def list_all_users(base_dir: str, query: str = "", limit: int = 100, db_path: str | None = None) -> list[dict]:
+    resolved = init_db(base_dir, db_path)
+    safe_limit = max(1, min(300, int(limit)))
+    q = (query or "").strip()
+    with contextlib.closing(_connect(resolved)) as conn:
+        if q:
+            rows = conn.execute(
+                "SELECT * FROM users WHERE handle LIKE ? OR email LIKE ? ORDER BY created_at DESC LIMIT ?",
+                (f"%{q}%", f"%{q}%", safe_limit),
+            ).fetchall()
+        else:
+            rows = conn.execute(
+                "SELECT * FROM users ORDER BY CASE role WHEN 'ADMIN' THEN 0 WHEN 'MODERATOR' THEN 1 ELSE 2 END, created_at DESC LIMIT ?",
+                (safe_limit,),
+            ).fetchall()
+        out = []
+        for r in rows:
+            r = _refresh_mute_expiry(conn, r)
+            out.append(_user_public_dict(r, include_private=True))
+        conn.commit()
+    return out
+
+
+def admin_update_user(
+    base_dir: str,
+    *,
+    account_handle: str,
+    role: str | None = None,
+    status: str | None = None,
+    is_trusted: bool | None = None,
+    reset_points: bool = False,
+    mute_hours: int = 24,
+    db_path: str | None = None,
+) -> dict:
+    resolved = init_db(base_dir, db_path)
+    clean_handle = sanitize_handle(account_handle)
+    with contextlib.closing(_connect(resolved)) as conn:
+        row = conn.execute("SELECT * FROM users WHERE handle = ?", (clean_handle,)).fetchone()
+        if not row:
+            raise ValueError(f"Użytkownik {clean_handle} nie istnieje.")
+        new_role = row["role"]
+        if role is not None:
+            r_up = str(role).strip().upper()
+            if r_up not in {"USER", "MODERATOR", "ADMIN"}:
+                raise ValueError("Dozwolone role: USER, MODERATOR, ADMIN.")
+            new_role = r_up
+        new_status = row["status"]
+        new_muted = row["muted_until"] or ""
+        if status is not None:
+            s_up = str(status).strip().upper()
+            if s_up not in {"ACTIVE", "MUTED", "BANNED"}:
+                raise ValueError("Dozwolone statusy: ACTIVE, MUTED, BANNED.")
+            new_status = s_up
+            if s_up == "MUTED":
+                hrs = max(1, min(720, int(mute_hours or 24)))
+                new_muted = (_now_utc().replace(microsecond=0) + dt.timedelta(hours=hrs)).isoformat()
+            else:
+                new_muted = ""
+        new_pts = 0 if reset_points else int(row["penalty_points"] or 0)
+        new_trusted = int(row["is_trusted"] or 0) if is_trusted is None else (1 if is_trusted else 0)
+        conn.execute(
+            "UPDATE users SET role = ?, status = ?, muted_until = ?, penalty_points = ?, is_trusted = ? WHERE id = ?",
+            (new_role, new_status, new_muted, new_pts, new_trusted, row["id"]),
+        )
+        updated = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
+        conn.commit()
+        return _user_public_dict(updated, include_private=True)
+
+
+def list_recent_content(base_dir: str, limit: int = 30, db_path: str | None = None) -> dict:
+    resolved = init_db(base_dir, db_path)
+    lim = max(1, min(100, int(limit)))
+    with contextlib.closing(_connect(resolved)) as conn:
+        comments = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT id, article_id, seq_num, author_handle, text, created_at, is_hidden FROM comments ORDER BY id DESC LIMIT ?",
+                (lim,),
+            ).fetchall()
+        ]
+        posts = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT id, path, author_handle, post_type, text, created_at, is_hidden FROM community_posts ORDER BY id DESC LIMIT ?",
+                (lim,),
+            ).fetchall()
+        ]
+        chat = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT id, room, author_handle, author_kind, text, created_at, is_hidden FROM chat_messages ORDER BY id DESC LIMIT ?",
+                (lim,),
+            ).fetchall()
+        ]
+    return {"comments": comments, "posts": posts, "chat": chat}
+
+
+def admin_toggle_content_hidden(
+    base_dir: str,
+    *,
+    target_type: str,
+    target_id: int,
+    is_hidden: bool,
+    db_path: str | None = None,
+) -> dict:
+    t_type = (target_type or "").strip().lower()
+    if t_type not in {"comment", "post", "chat"}:
+        raise ValueError("Nieobsługiwany typ treści (comment/post/chat).")
+    tbl = {"comment": "comments", "post": "community_posts", "chat": "chat_messages"}[t_type]
+    resolved = init_db(base_dir, db_path)
+    with contextlib.closing(_connect(resolved)) as conn:
+        row = conn.execute(f"SELECT id FROM {tbl} WHERE id = ?", (int(target_id),)).fetchone()
+        if not row:
+            raise ValueError("Treść nie istnieje.")
+        conn.execute(f"UPDATE {tbl} SET is_hidden = ? WHERE id = ?", (1 if is_hidden else 0, int(target_id)))
+        conn.commit()
+    return {"ok": True, "target_type": t_type, "target_id": int(target_id), "is_hidden": bool(is_hidden)}
+
