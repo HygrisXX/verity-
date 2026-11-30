@@ -1,5 +1,5 @@
 {
-  "updated_iso": "2026-11-30T20:44:45+00:00",
+  "updated_iso": "2026-11-30T21:52:08+00:00",
   "currencies": {
     "effective_date": "2026-11-30",
     "table_no": "232/A/NBP/2026",
@@ -152,8 +152,8 @@
       "name": "S&P 500",
       "market": "USA",
       "unit": "pkt",
-      "price": 7363.1,
-      "change_pct": 0.9,
+      "price": 7344.73,
+      "change_pct": 0.65,
       "history": [
         7175.83,
         6910.39,
@@ -161,7 +161,7 @@
         7201.09,
         7182.78,
         7297.49,
-        7363.1
+        7344.73
       ]
     },
     {
@@ -169,8 +169,8 @@
       "name": "NASDAQ",
       "market": "USA",
       "unit": "pkt",
-      "price": 24505.52,
-      "change_pct": 1.56,
+      "price": 24479.21,
+      "change_pct": 1.45,
       "history": [
         23879.2,
         22617.73,
@@ -178,7 +178,7 @@
         23733.54,
         23585.8,
         24129.5,
-        24505.52
+        24479.21
       ]
     },
     {
@@ -343,8 +343,8 @@
       "name": "Złoto",
       "market": "COMEX",
       "unit": "USD/oz",
-      "price": 3653.0,
-      "change_pct": 0.37,
+      "price": 3652.6,
+      "change_pct": 0.36,
       "history": [
         3685.5,
         3515.4,
@@ -352,7 +352,7 @@
         3561.9,
         3535.8,
         3639.6,
-        3653.0
+        3652.6
       ]
     },
     {
@@ -360,8 +360,8 @@
       "name": "Ropa Brent",
       "market": "ICE",
       "unit": "USD/bbl",
-      "price": 88.33,
-      "change_pct": -7.45,
+      "price": 88.16,
+      "change_pct": -7.63,
       "history": [
         91.98,
         92.57,
@@ -369,7 +369,7 @@
         91.4,
         94.61,
         95.44,
-        88.33
+        88.16
       ]
     },
     {
@@ -377,8 +377,8 @@
       "name": "Srebro",
       "market": "COMEX",
       "unit": "USD/oz",
-      "price": 43.19,
-      "change_pct": 0.03,
+      "price": 43.22,
+      "change_pct": 0.12,
       "history": [
         44.32,
         41.03,
@@ -386,7 +386,7 @@
         40.76,
         40.05,
         43.17,
-        43.19
+        43.22
       ]
     }
   ],
@@ -394,16 +394,16 @@
     {
       "symbol": "BTC",
       "name": "Bitcoin",
-      "price_usd": 58145.0,
-      "price_pln": 238426.0,
-      "change_pct": -3.43
+      "price_usd": 58855.0,
+      "price_pln": 241366.0,
+      "change_pct": -1.02
     },
     {
       "symbol": "ETH",
       "name": "Ethereum",
-      "price_usd": 1626.45,
-      "price_pln": 6669.33,
-      "change_pct": -2.22
+      "price_usd": 1642.84,
+      "price_pln": 6737.33,
+      "change_pct": 0.03
     }
   ],
   "weather": {
@@ -414,14 +414,14 @@
         "voivodeship": "Mazowieckie",
         "lat": 52.23,
         "lon": 21.01,
-        "temp_c": -5.5,
+        "temp_c": -6.0,
         "wind_kmh": 7.2,
-        "pressure_hpa": 1037.9,
-        "humidity_pct": 76,
+        "pressure_hpa": 1037.7,
+        "humidity_pct": 78,
         "precip_mm": 0.0,
         "condition_key": "frost",
         "condition": "Mróz",
-        "measured_at": "2026-11-30 20:00",
+        "measured_at": "2026-11-30 21:00",
         "source": "IMGW-PIB"
       },
       {
@@ -429,14 +429,14 @@
         "voivodeship": "Małopolskie",
         "lat": 50.06,
         "lon": 19.94,
-        "temp_c": -8.1,
+        "temp_c": -9.4,
         "wind_kmh": 3.6,
-        "pressure_hpa": 1038.5,
-        "humidity_pct": 83,
+        "pressure_hpa": 1038.6,
+        "humidity_pct": 87,
         "precip_mm": 0.0,
         "condition_key": "frost",
         "condition": "Mróz",
-        "measured_at": "2026-11-30 20:00",
+        "measured_at": "2026-11-30 21:00",
         "source": "IMGW-PIB"
       },
       {
@@ -444,14 +444,14 @@
         "voivodeship": "Dolnośląskie",
         "lat": 51.11,
         "lon": 17.04,
-        "temp_c": -2.2,
+        "temp_c": -1.2,
         "wind_kmh": 3.6,
-        "pressure_hpa": 1034.9,
+        "pressure_hpa": 1034.7,
         "humidity_pct": 87,
         "precip_mm": 0.0,
-        "condition_key": "frost",
-        "condition": "Mróz",
-        "measured_at": "2026-11-30 20:00",
+        "condition_key": "partly",
+        "condition": "Zachmurzenie umiarkowane",
+        "measured_at": "2026-11-30 21:00",
         "source": "IMGW-PIB"
       },
       {
@@ -459,14 +459,14 @@
         "voivodeship": "Wielkopolskie",
         "lat": 52.41,
         "lon": 16.93,
-        "temp_c": 0.3,
-        "wind_kmh": 7.2,
-        "pressure_hpa": 1033.9,
-        "humidity_pct": 78,
+        "temp_c": -1.0,
+        "wind_kmh": 10.8,
+        "pressure_hpa": 1033.5,
+        "humidity_pct": 83,
         "precip_mm": 0.0,
         "condition_key": "partly",
         "condition": "Zachmurzenie umiarkowane",
-        "measured_at": "2026-11-30 20:00",
+        "measured_at": "2026-11-30 21:00",
         "source": "IMGW-PIB"
       },
       {
@@ -474,14 +474,14 @@
         "voivodeship": "Pomorskie",
         "lat": 54.35,
         "lon": 18.65,
-        "temp_c": -2.8,
-        "wind_kmh": 18.0,
-        "pressure_hpa": 1033.2,
-        "humidity_pct": 83,
+        "temp_c": -3.4,
+        "wind_kmh": 14.4,
+        "pressure_hpa": 1033.8,
+        "humidity_pct": 85,
         "precip_mm": 0.0,
         "condition_key": "frost",
         "condition": "Mróz",
-        "measured_at": "2026-11-30 20:00",
+        "measured_at": "2026-11-30 21:00",
         "source": "IMGW-PIB"
       },
       {
@@ -489,14 +489,14 @@
         "voivodeship": "Łódzkie",
         "lat": 51.76,
         "lon": 19.46,
-        "temp_c": -5.0,
+        "temp_c": -5.4,
         "wind_kmh": 7.2,
         "pressure_hpa": 1037.1,
         "humidity_pct": 76,
         "precip_mm": 0.0,
         "condition_key": "frost",
         "condition": "Mróz",
-        "measured_at": "2026-11-30 20:00",
+        "measured_at": "2026-11-30 21:00",
         "source": "IMGW-PIB"
       },
       {
@@ -504,14 +504,14 @@
         "voivodeship": "Śląskie",
         "lat": 50.26,
         "lon": 19.03,
-        "temp_c": -7.1,
-        "wind_kmh": 3.6,
-        "pressure_hpa": 1038.3,
-        "humidity_pct": 86,
+        "temp_c": -9.1,
+        "wind_kmh": 0.0,
+        "pressure_hpa": 1038.7,
+        "humidity_pct": 90,
         "precip_mm": 0.0,
         "condition_key": "frost",
         "condition": "Mróz",
-        "measured_at": "2026-11-30 20:00",
+        "measured_at": "2026-11-30 21:00",
         "source": "IMGW-PIB"
       },
       {
@@ -520,13 +520,13 @@
         "lat": 53.43,
         "lon": 14.55,
         "temp_c": 1.2,
-        "wind_kmh": 7.2,
-        "pressure_hpa": 1031.5,
-        "humidity_pct": 77,
+        "wind_kmh": 10.8,
+        "pressure_hpa": 1031.3,
+        "humidity_pct": 78,
         "precip_mm": 0.0,
         "condition_key": "partly",
         "condition": "Zachmurzenie umiarkowane",
-        "measured_at": "2026-11-30 20:00",
+        "measured_at": "2026-11-30 21:00",
         "source": "IMGW-PIB"
       },
       {
@@ -534,14 +534,14 @@
         "voivodeship": "Lubelskie",
         "lat": 51.25,
         "lon": 22.57,
-        "temp_c": -5.9,
-        "wind_kmh": 10.8,
+        "temp_c": -6.3,
+        "wind_kmh": 7.2,
         "pressure_hpa": 1039.1,
-        "humidity_pct": 81,
+        "humidity_pct": 82,
         "precip_mm": 0.0,
         "condition_key": "frost",
         "condition": "Mróz",
-        "measured_at": "2026-11-30 20:00",
+        "measured_at": "2026-11-30 21:00",
         "source": "IMGW-PIB"
       },
       {
@@ -549,14 +549,14 @@
         "voivodeship": "Podlaskie",
         "lat": 53.13,
         "lon": 23.16,
-        "temp_c": -5.4,
-        "wind_kmh": 7.2,
+        "temp_c": -5.6,
+        "wind_kmh": 3.6,
         "pressure_hpa": 1038.5,
-        "humidity_pct": 83,
+        "humidity_pct": 82,
         "precip_mm": 0.0,
         "condition_key": "frost",
         "condition": "Mróz",
-        "measured_at": "2026-11-30 20:00",
+        "measured_at": "2026-11-30 21:00",
         "source": "IMGW-PIB"
       },
       {
@@ -564,14 +564,14 @@
         "voivodeship": "Podkarpackie",
         "lat": 50.04,
         "lon": 22.0,
-        "temp_c": -7.4,
+        "temp_c": -7.1,
         "wind_kmh": 7.2,
-        "pressure_hpa": 1039.0,
+        "pressure_hpa": 1039.3,
         "humidity_pct": 83,
         "precip_mm": 0.0,
         "condition_key": "frost",
         "condition": "Mróz",
-        "measured_at": "2026-11-30 20:00",
+        "measured_at": "2026-11-30 21:00",
         "source": "IMGW-PIB"
       },
       {
@@ -579,14 +579,14 @@
         "voivodeship": "Świętokrzyskie",
         "lat": 50.87,
         "lon": 20.63,
-        "temp_c": -7.4,
+        "temp_c": -8.2,
         "wind_kmh": 3.6,
-        "pressure_hpa": 1038.8,
-        "humidity_pct": 88,
+        "pressure_hpa": 1039.0,
+        "humidity_pct": 87,
         "precip_mm": 0.0,
         "condition_key": "frost",
         "condition": "Mróz",
-        "measured_at": "2026-11-30 20:00",
+        "measured_at": "2026-11-30 21:00",
         "source": "IMGW-PIB"
       },
       {
@@ -594,14 +594,14 @@
         "voivodeship": "Warmińsko-Mazurskie",
         "lat": 53.78,
         "lon": 20.49,
-        "temp_c": -4.8,
-        "wind_kmh": 7.2,
-        "pressure_hpa": 1035.9,
-        "humidity_pct": 77,
+        "temp_c": -4.6,
+        "wind_kmh": 10.8,
+        "pressure_hpa": 1035.4,
+        "humidity_pct": 76,
         "precip_mm": 0.0,
         "condition_key": "frost",
         "condition": "Mróz",
-        "measured_at": "2026-11-30 20:00",
+        "measured_at": "2026-11-30 21:00",
         "source": "IMGW-PIB"
       },
       {
@@ -609,14 +609,14 @@
         "voivodeship": "Opolskie",
         "lat": 50.67,
         "lon": 17.92,
-        "temp_c": -2.1,
+        "temp_c": -3.0,
         "wind_kmh": 10.8,
-        "pressure_hpa": 1036.0,
-        "humidity_pct": 73,
+        "pressure_hpa": 1036.1,
+        "humidity_pct": 76,
         "precip_mm": 0.0,
         "condition_key": "frost",
         "condition": "Mróz",
-        "measured_at": "2026-11-30 20:00",
+        "measured_at": "2026-11-30 21:00",
         "source": "IMGW-PIB"
       },
       {
@@ -624,14 +624,14 @@
         "voivodeship": "Kujawsko-Pomorskie",
         "lat": 53.01,
         "lon": 18.6,
-        "temp_c": -3.4,
+        "temp_c": -3.6,
         "wind_kmh": 7.2,
-        "pressure_hpa": 1035.0,
+        "pressure_hpa": 1034.8,
         "humidity_pct": 82,
         "precip_mm": 0.0,
         "condition_key": "frost",
         "condition": "Mróz",
-        "measured_at": "2026-11-30 20:00",
+        "measured_at": "2026-11-30 21:00",
         "source": "IMGW-PIB"
       },
       {
@@ -639,14 +639,14 @@
         "voivodeship": "Lubuskie",
         "lat": 51.94,
         "lon": 15.51,
-        "temp_c": -2.3,
+        "temp_c": -2.8,
         "wind_kmh": 7.2,
         "pressure_hpa": 1033.5,
         "humidity_pct": 89,
         "precip_mm": 0.0,
         "condition_key": "frost",
         "condition": "Mróz",
-        "measured_at": "2026-11-30 20:00",
+        "measured_at": "2026-11-30 21:00",
         "source": "IMGW-PIB"
       },
       {
@@ -654,10 +654,10 @@
         "voivodeship": "Norwegia",
         "lat": 59.91,
         "lon": 10.75,
-        "temp_c": 5.7,
-        "wind_kmh": 30.2,
-        "pressure_hpa": 1015.4,
-        "humidity_pct": 94,
+        "temp_c": 6.3,
+        "wind_kmh": 31.7,
+        "pressure_hpa": 1014.7,
+        "humidity_pct": 96,
         "precip_mm": 0.1,
         "condition_key": "rain",
         "condition": "Opady deszczu",
