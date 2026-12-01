@@ -1,5 +1,5 @@
 {
-  "updated_iso": "2026-12-01T01:27:48+00:00",
+  "updated_iso": "2026-12-01T03:52:45+00:00",
   "currencies": {
     "effective_date": "2026-11-30",
     "table_no": "232/A/NBP/2026",
@@ -343,16 +343,16 @@
       "name": "Złoto",
       "market": "COMEX",
       "unit": "USD/oz",
-      "price": 3637.9,
-      "change_pct": -0.05,
+      "price": 3654.2,
+      "change_pct": -0.32,
       "history": [
-        3685.5,
         3515.4,
         3651.4,
         3561.9,
         3535.8,
         3639.6,
-        3637.9
+        3665.8,
+        3654.2
       ]
     },
     {
@@ -360,16 +360,16 @@
       "name": "Ropa Brent",
       "market": "ICE",
       "unit": "USD/bbl",
-      "price": 88.19,
-      "change_pct": -7.6,
+      "price": 89.47,
+      "change_pct": -6.47,
       "history": [
-        91.98,
         92.57,
         89.37,
         91.4,
         94.61,
         95.44,
-        88.19
+        95.66,
+        89.47
       ]
     },
     {
@@ -377,16 +377,16 @@
       "name": "Srebro",
       "market": "COMEX",
       "unit": "USD/oz",
-      "price": 43.3,
-      "change_pct": 0.29,
+      "price": 43.53,
+      "change_pct": 1.43,
       "history": [
-        44.32,
         41.03,
         43.15,
         40.76,
         40.05,
         43.17,
-        43.29
+        42.92,
+        43.53
       ]
     }
   ],
@@ -394,16 +394,16 @@
     {
       "symbol": "BTC",
       "name": "Bitcoin",
-      "price_usd": 59317.0,
-      "price_pln": 243227.0,
-      "change_pct": -1.24
+      "price_usd": 60421.0,
+      "price_pln": 247566.0,
+      "change_pct": -0.08
     },
     {
       "symbol": "ETH",
       "name": "Ethereum",
-      "price_usd": 1657.01,
-      "price_pln": 6794.52,
-      "change_pct": -0.04
+      "price_usd": 1700.22,
+      "price_pln": 6966.32,
+      "change_pct": 1.49
     }
   ],
   "weather": {
@@ -654,9 +654,9 @@
         "voivodeship": "Norwegia",
         "lat": 59.91,
         "lon": 10.75,
-        "temp_c": 6.8,
-        "wind_kmh": 28.1,
-        "pressure_hpa": 1013.3,
+        "temp_c": 7.4,
+        "wind_kmh": 21.6,
+        "pressure_hpa": 1012.7,
         "humidity_pct": 97,
         "precip_mm": 0.1,
         "condition_key": "rain",
