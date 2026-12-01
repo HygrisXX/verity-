@@ -1,5 +1,5 @@
 {
-  "updated_iso": "2026-12-01T06:09:02+00:00",
+  "updated_iso": "2026-12-01T09:32:14+00:00",
   "currencies": {
     "effective_date": "2026-11-30",
     "table_no": "232/A/NBP/2026",
@@ -141,10 +141,10 @@
       "name": "WIG20",
       "market": "GPW",
       "unit": "pkt",
-      "price": 4106.64,
-      "change_pct": 0.4,
+      "price": 4170.44,
+      "change_pct": 1.55,
       "history": [
-        4106.64
+        4170.44
       ]
     },
     {
@@ -186,16 +186,16 @@
       "name": "DAX",
       "market": "DE",
       "unit": "pkt",
-      "price": 25373.68,
-      "change_pct": -0.27,
+      "price": 25560.07,
+      "change_pct": 0.73,
       "history": [
-        24802.78,
         25337.27,
         25017.81,
         24702.13,
         25215.52,
         25441.24,
-        25373.68
+        25373.68,
+        25560.07
       ]
     },
     {
@@ -203,16 +203,16 @@
       "name": "FTSE 100",
       "market": "UK",
       "unit": "pkt",
-      "price": 10695.16,
-      "change_pct": -0.03,
+      "price": 10748.48,
+      "change_pct": 0.5,
       "history": [
-        10346.3,
         10480.8,
         10467.1,
         10426.9,
         10609.3,
         10698.8,
-        10695.2
+        10695.2,
+        10748.48
       ]
     },
     {
@@ -220,16 +220,16 @@
       "name": "OBX Oslo",
       "market": "NO",
       "unit": "pkt",
-      "price": 1996.02,
-      "change_pct": 0.44,
+      "price": 2008.4,
+      "change_pct": 0.62,
       "history": [
-        1946.05,
         1954.98,
         1938.93,
         1942.27,
         1971.44,
         1987.21,
-        1996.02
+        1996.02,
+        2008.4
       ]
     }
   ],
@@ -239,16 +239,16 @@
       "name": "PKO BP",
       "market": "GPW",
       "unit": "PLN",
-      "price": 112.22,
-      "change_pct": 1.83,
+      "price": 113.44,
+      "change_pct": 1.09,
       "history": [
-        117.54,
-        109.48,
         114.08,
         112.04,
         108.14,
         110.2,
-        110.48
+        110.48,
+        112.22,
+        113.44
       ]
     },
     {
@@ -256,16 +256,16 @@
       "name": "Orlen",
       "market": "GPW",
       "unit": "PLN",
-      "price": 121.56,
-      "change_pct": 1.81,
+      "price": 124.28,
+      "change_pct": 2.24,
       "history": [
-        125.9,
-        121.28,
         125.72,
         120.98,
         116.8,
         119.4,
-        122.0
+        122.0,
+        121.56,
+        124.28
       ]
     },
     {
@@ -273,8 +273,8 @@
       "name": "PZU",
       "market": "GPW",
       "unit": "PLN",
-      "price": 69.0,
-      "change_pct": -6.35,
+      "price": 69.98,
+      "change_pct": -5.02,
       "history": [
         73.68,
         73.68,
@@ -282,7 +282,7 @@
         73.68,
         73.68,
         73.68,
-        73.68
+        69.98
       ]
     },
     {
@@ -290,16 +290,16 @@
       "name": "CD Projekt",
       "market": "GPW",
       "unit": "PLN",
-      "price": 278.2,
-      "change_pct": 0.22,
+      "price": 281.9,
+      "change_pct": 1.33,
       "history": [
-        272.0,
-        257.3,
         269.1,
         273.2,
         272.0,
         277.6,
-        276.3
+        276.3,
+        278.2,
+        281.9
       ]
     },
     {
@@ -307,16 +307,16 @@
       "name": "KGHM",
       "market": "GPW",
       "unit": "PLN",
-      "price": 253.65,
-      "change_pct": 7.87,
+      "price": 259.1,
+      "change_pct": 2.15,
       "history": [
-        255.75,
-        241.7,
         257.75,
         234.25,
         226.0,
         235.15,
-        252.5
+        252.5,
+        253.65,
+        259.1
       ]
     },
     {
@@ -324,16 +324,16 @@
       "name": "Allegro",
       "market": "GPW",
       "unit": "PLN",
-      "price": 67.8,
-      "change_pct": 1.69,
+      "price": 68.08,
+      "change_pct": 0.41,
       "history": [
-        67.41,
-        64.58,
         67.68,
         66.22,
         65.13,
         66.67,
-        66.45
+        66.45,
+        67.8,
+        68.08
       ]
     }
   ],
@@ -343,8 +343,8 @@
       "name": "Złoto",
       "market": "COMEX",
       "unit": "USD/oz",
-      "price": 3657.6,
-      "change_pct": -0.22,
+      "price": 3681.0,
+      "change_pct": 0.41,
       "history": [
         3515.4,
         3651.4,
@@ -352,7 +352,7 @@
         3535.8,
         3639.6,
         3665.8,
-        3657.6
+        3681.0
       ]
     },
     {
@@ -360,8 +360,8 @@
       "name": "Ropa Brent",
       "market": "ICE",
       "unit": "USD/bbl",
-      "price": 89.25,
-      "change_pct": -6.7,
+      "price": 88.71,
+      "change_pct": -7.27,
       "history": [
         92.57,
         89.37,
@@ -369,7 +369,7 @@
         94.61,
         95.44,
         95.66,
-        89.25
+        88.71
       ]
     },
     {
@@ -377,8 +377,8 @@
       "name": "Srebro",
       "market": "COMEX",
       "unit": "USD/oz",
-      "price": 43.76,
-      "change_pct": 1.96,
+      "price": 44.39,
+      "change_pct": 3.42,
       "history": [
         41.03,
         43.15,
@@ -386,7 +386,7 @@
         40.05,
         43.17,
         42.92,
-        43.76
+        44.39
       ]
     }
   ],
@@ -394,16 +394,16 @@
     {
       "symbol": "BTC",
       "name": "Bitcoin",
-      "price_usd": 60400.0,
-      "price_pln": 247710.0,
-      "change_pct": 0.65
+      "price_usd": 60994.0,
+      "price_pln": 248905.0,
+      "change_pct": 2.99
     },
     {
       "symbol": "ETH",
       "name": "Ethereum",
-      "price_usd": 1696.88,
-      "price_pln": 6959.21,
-      "change_pct": 1.49
+      "price_usd": 1705.45,
+      "price_pln": 6959.57,
+      "change_pct": 3.29
     }
   ],
   "weather": {
