@@ -169,6 +169,7 @@ const PATH_TITLES = {
   '/Polska/Energetyka': 'Energetyka i klimat',
   '/Polska/Regiony': 'Regiony Polski (16 województw)',
   ...Object.fromEntries(VOIVODESHIPS.map(v => [v.path, v.title])),
+  '/Polska/Wschod': 'Polacy na Wschodzie — Wilno, Lwów, Grodno',
   '/Swiat': 'Świat i geopolityka',
   '/Sport': 'Sport'
 };
@@ -180,6 +181,7 @@ const PATH_DESCRIPTIONS = {
   '/Polska/Energetyka': 'Ceny energii, transformacja energetyczna, OZE, gaz i rynek paliw w Polsce.',
   '/Polska/Regiony': 'Najważniejsze wiadomości lokalne i regionalne ze wszystkich 16 województw Polski — nie tylko ze stolic regionów.',
   ...Object.fromEntries(VOIVODESHIPS.map(v => [v.path, v.desc])),
+  '/Polska/Wschod': 'Wiadomości po polsku dla Polaków na Wschodzie: Wilno, Lwów, Grodno, Wołyń, Podole i Żytomierz.',
   '/Swiat': 'Potwierdzone depesze ze świata, bezpieczeństwo międzynarodowe, technologie i cyberbezpieczeństwo.',
   '/Sport': 'Wyniki, rozgrywki reprezentacji i najważniejsze wydarzenia sportowe w faktograficznym skrócie.'
 };
@@ -398,7 +400,7 @@ const KNOWN_HUES = {
   'kujawsko-pomorskie': 195, lubelskie: 105, lubuskie: 132, lodzkie: 25, malopolskie: 12,
   mazowieckie: 225, opolskie: 48, podkarpackie: 162, podlaskie: 145, pomorskie: 200,
   slaskie: 245, swietokrzyskie: 310, 'warminsko-mazurskie': 140, wielkopolskie: 350,
-  zachodniopomorskie: 188, poznan: 350, swiat: 265, sport: 15, prawo: 190
+  zachodniopomorskie: 188, poznan: 350, wschod: 342, swiat: 265, sport: 15, prawo: 190
 };
 function pathHue(path) {
   const last = norm((path || '').split('/').filter(Boolean).pop() || '');
@@ -990,6 +992,7 @@ function shortCatLabel(path) {
   const pretty = {
     Swiat: 'Świat',
     Regiony: 'Regiony',
+    Wschod: 'Wschód',
     Poznan: 'Wielkopolskie',
     Krakow: 'Małopolskie',
     Wroclaw: 'Dolnośląskie',

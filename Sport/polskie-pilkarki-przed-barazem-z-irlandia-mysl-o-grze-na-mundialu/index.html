@@ -161,7 +161,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,600&display=swap" />
-  <link rel="stylesheet" href="../../styles.css?v=9b5a8f92" />
+  <link rel="stylesheet" href="../../styles.css?v=d7f8864e" />
 </head>
 <body>
   <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
@@ -230,6 +230,7 @@
           <a class="path-chip" data-path="/Polska/Polityka" href="../../Polska/Polityka/" onclick="return selectPathLink(event, '/Polska/Polityka')">Polityka</a>
           <a class="path-chip" data-path="/Polska/Energetyka" href="../../Polska/Energetyka/" onclick="return selectPathLink(event, '/Polska/Energetyka')">Energetyka</a>
           <div class="path-region-group"><a class="path-chip" data-path="/Polska/Regiony" href="../../Polska/Regiony/" onclick="return selectPathLink(event, '/Polska/Regiony')">Regiony</a><button type="button" id="regionsToggleBtn" class="regions-toggle" onclick="toggleRegionsDrawer()" aria-expanded="false" aria-controls="regionsDrawer" title="Wybierz dowolne z 16 województw Polski">16 woj. <span class="regions-caret" aria-hidden="true">▾</span></button></div>
+          <a class="path-chip" data-path="/Polska/Wschod" href="../../Polska/Wschod/" onclick="return selectPathLink(event, '/Polska/Wschod')" title="Wiadomości dla Polaków na Wschodzie (Wilno, Lwów, Grodno)">Wschód</a>
           <span class="path-divider" aria-hidden="true">|</span>
           <a class="path-chip" data-path="/Swiat" href="../../Swiat/" onclick="return selectPathLink(event, '/Swiat')">Świat</a>
           <a class="path-chip active" data-path="/Sport" href="../../Sport/" onclick="return selectPathLink(event, '/Sport')">Sport</a>
@@ -269,10 +270,16 @@
         <a class="region-drawer-item" data-region-link="/Polska/Regiony/Wielkopolskie" href="../../Polska/Regiony/Wielkopolskie/" onclick="toggleRegionsDrawer(false); return selectPathLink(event, '/Polska/Regiony/Wielkopolskie')"><span class="region-dot" style="--h:350" aria-hidden="true"></span><span>Wielkopolskie</span></a>
         <a class="region-drawer-item" data-region-link="/Polska/Regiony/Zachodniopomorskie" href="../../Polska/Regiony/Zachodniopomorskie/" onclick="toggleRegionsDrawer(false); return selectPathLink(event, '/Polska/Regiony/Zachodniopomorskie')"><span class="region-dot" style="--h:188" aria-hidden="true"></span><span>Zachodniopomorskie</span></a>
       </div>
+      <div class="regions-drawer-foot">
+        <a class="region-drawer-east" data-region-link="/Polska/Wschod" href="../../Polska/Wschod/" onclick="toggleRegionsDrawer(false); return selectPathLink(event, '/Polska/Wschod')">
+          <span class="region-dot" style="--h:342" aria-hidden="true"></span>
+          <span><strong>Polacy na Wschodzie</strong> — wiadomości z Wilna, Lwowa, Grodna, Wołynia i Żytomierza →</span>
+        </a>
+      </div>
     </div>
     </div>
   </header>
-  <div class="market-ticker" role="region" aria-label="Notowania rynkowe"><div class="container market-ticker-inner"><div class="ticker-track"><span class="ticker-pill"><span class="tk-lbl">EUR/PLN</span><span class="tk-val">4.45</span><span class="mkt-chg chg-down">▼ -0.47%</span></span><span class="ticker-pill"><span class="tk-lbl">USD/PLN</span><span class="tk-val">4.08</span><span class="mkt-chg chg-down">▼ -0.61%</span></span><span class="ticker-pill"><span class="tk-lbl">NOK/PLN</span><span class="tk-val">0.42</span><span class="mkt-chg chg-down">▼ -0.22%</span></span><span class="ticker-pill"><span class="tk-lbl">CHF/PLN</span><span class="tk-val">4.86</span><span class="mkt-chg chg-down">▼ -0.57%</span></span><span class="ticker-pill"><span class="tk-lbl">WIG20</span><span class="tk-val">4 195</span><span class="mkt-chg chg-up">▲ +2.16%</span></span><span class="ticker-pill"><span class="tk-lbl">S&amp;P 500</span><span class="tk-val">7 407</span><span class="mkt-chg chg-up">▲ +0.84%</span></span><span class="ticker-pill"><span class="tk-lbl">OBX Oslo</span><span class="tk-val">2 019</span><span class="mkt-chg chg-up">▲ +1.15%</span></span><span class="ticker-pill"><span class="tk-lbl">BTC</span><span class="tk-val">$60 619</span><span class="mkt-chg chg-up">▲ +3.01%</span></span></div><a class="ticker-more" href="../../rynki/" onclick="return fixFileHref(event)"><span class="tk-more-full">Wszystkie notowania →</span><span class="tk-more-short">Rynki →</span></a></div></div>
+  <div class="market-ticker" role="region" aria-label="Notowania rynkowe"><div class="container market-ticker-inner"><div class="ticker-track"><span class="ticker-pill"><span class="tk-lbl">EUR/PLN</span><span class="tk-val">4.45</span><span class="mkt-chg chg-down">▼ -0.47%</span></span><span class="ticker-pill"><span class="tk-lbl">USD/PLN</span><span class="tk-val">4.08</span><span class="mkt-chg chg-down">▼ -0.61%</span></span><span class="ticker-pill"><span class="tk-lbl">NOK/PLN</span><span class="tk-val">0.42</span><span class="mkt-chg chg-down">▼ -0.22%</span></span><span class="ticker-pill"><span class="tk-lbl">CHF/PLN</span><span class="tk-val">4.86</span><span class="mkt-chg chg-down">▼ -0.57%</span></span><span class="ticker-pill"><span class="tk-lbl">WIG20</span><span class="tk-val">4 195</span><span class="mkt-chg chg-up">▲ +2.16%</span></span><span class="ticker-pill"><span class="tk-lbl">S&amp;P 500</span><span class="tk-val">7 403</span><span class="mkt-chg chg-up">▲ +0.80%</span></span><span class="ticker-pill"><span class="tk-lbl">OBX Oslo</span><span class="tk-val">2 019</span><span class="mkt-chg chg-up">▲ +1.15%</span></span><span class="ticker-pill"><span class="tk-lbl">BTC</span><span class="tk-val">$60 334</span><span class="mkt-chg chg-up">▲ +3.02%</span></span></div><a class="ticker-more" href="../../rynki/" onclick="return fixFileHref(event)"><span class="tk-more-full">Wszystkie notowania →</span><span class="tk-more-short">Rynki →</span></a></div></div>
 
   <main class="container main-content">
     <section id="viewPublic">
@@ -327,7 +334,7 @@
             </div>
           </div>
           <p class="perspective-summary">Polskie piłkarki przed barażem z Irlandią: Myśl o grze na mundialu motywuje i napędza</p>
-          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Wyróżnia własne wątki i pojęcia: piłkarki, barażem, Myśl.</div><div><strong>Pomija:</strong> Pomija wyliczenia (2027) przytaczane przez Interia Sport, Przegląd Sportowy.</div></div>
+          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Wyróżnia własne wątki i pojęcia: piłkarki, barażem, Myśl.</div><div><strong>Pomija:</strong> Pomija wyliczenia (2027) przytaczane przez Interia Sport.</div></div>
           <div class="perspective-actions"><a class="perspective-link" href="https://sport.rp.pl/pilka-nozna/art45564831-polskie-pilkarki-przed-barazem-z-irlandia-mysl-o-grze-na-mundialu-motywuje-i-napedza" target="_blank" rel="noopener noreferrer">Otwórz artykuł źródłowy ↗</a><button type="button" class="perspective-filter-btn" data-outlet-btn="Rzeczpospolita" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-btn'))">Wyróżnij w tekście</button></div>
         </div><div class="perspective-col" data-outlet="Interia Sport">
           <div class="perspective-head">
@@ -338,7 +345,7 @@
             </div>
           </div>
           <p class="perspective-summary">Polska – Irlandia w finale baraży do MŚ 2027 kobiet. Relacja na żywo</p>
-          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Podkreśla konkretne liczby (2027) w ujęciu: relacja sportowa.</div><div><strong>Pomija:</strong> Pomija kontekst (Polki, Reprezentacja, TRANSMISJA) rozwijany w Sport.pl, Przegląd Sportowy.</div></div>
+          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Eksponuje dane (2027) oraz wątki: Biało-Czerwone, spróbują.</div><div><strong>Pomija:</strong> Pomija kontekst (Reprezentacja, TRANSMISJA, pierwszego) rozwijany w Sport.pl.</div></div>
           <div class="perspective-actions"><a class="perspective-link" href="https://sport.interia.pl/pilka-nozna/na-zywo-polska-irlandia-w-finale-barazy-do-ms-2027-kobiet-relacja-na,nzId,9476" target="_blank" rel="noopener noreferrer">Otwórz artykuł źródłowy ↗</a><button type="button" class="perspective-filter-btn" data-outlet-btn="Interia Sport" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-btn'))">Wyróżnij w tekście</button></div>
         </div><div class="perspective-col" data-outlet="Sport.pl">
           <div class="perspective-head">
@@ -349,7 +356,7 @@
             </div>
           </div>
           <p class="perspective-summary">Polki grają o mundial. O której dzisiaj Polska – Irlandia? [TRANSMISJA NA ŻYWO]</p>
-          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Wyróżnia własne wątki i pojęcia: grają, TRANSMISJA, Reprezentacja.</div><div><strong>Pomija:</strong> Pomija wyliczenia (2027) przytaczane przez Interia Sport, Przegląd Sportowy.</div></div>
+          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Wyróżnia własne wątki i pojęcia: Polki, grają, TRANSMISJA.</div><div><strong>Pomija:</strong> Pomija wyliczenia (2027) przytaczane przez Interia Sport.</div></div>
           <div class="perspective-actions"><a class="perspective-link" href="https://www.sport.pl/pilka/7,64946,33158352,polki-graja-o-mundial-o-ktorej-dzisiaj-polska-irlandia-transmisja.html" target="_blank" rel="noopener noreferrer">Otwórz artykuł źródłowy ↗</a><button type="button" class="perspective-filter-btn" data-outlet-btn="Sport.pl" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-btn'))">Wyróżnij w tekście</button></div>
         </div><div class="perspective-col" data-outlet="Przegląd Sportowy">
           <div class="perspective-head">
@@ -360,7 +367,7 @@
             </div>
           </div>
           <p class="perspective-summary">Finał baraży o MŚ kobiet: Polska – Irlandia [RELACJA NA ŻYWO]</p>
-          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Podkreśla konkretne liczby (2027) w ujęciu: relacja sportowa.</div><div><strong>Pomija:</strong> Pomija kontekst (zasługujemy, mistrzostwa, zaplanowano) rozwijany w Rzeczpospolita, Interia Sport.</div></div>
+          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Wyróżnia własne wątki i pojęcia: Finał, Przekonamy, niedługo.</div><div><strong>Pomija:</strong> Pomija wyliczenia (2027) przytaczane przez Interia Sport.</div></div>
           <div class="perspective-actions"><a class="perspective-link" href="https://przegladsportowy.onet.pl/pilka-nozna/reprezentacja-polski/polska-walczy-z-irlandia-o-awans-na-ms-relacja-live-wynik-na-zywo/5m96w3x" target="_blank" rel="noopener noreferrer">Otwórz artykuł źródłowy ↗</a><button type="button" class="perspective-filter-btn" data-outlet-btn="Przegląd Sportowy" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-btn'))">Wyróżnij w tekście</button></div>
         </div></div>
             
@@ -478,9 +485,9 @@
   </footer>
 
   <script>window.VERITY_BASE="../../";window.VERITY_INITIAL_ARTICLE_URL="/Sport/polskie-pilkarki-przed-barazem-z-irlandia-mysl-o-grze-na-mundialu";window.VERITY_CANONICAL_ORIGIN="https://hygrisxx.github.io/verity-";</script>
-  <script src="../../app.js?v=fd0891d2"></script>
+  <script src="../../app.js?v=bedc284d"></script>
   <script src="../../community.js?v=c41b5d36" defer></script>
-  <script src="../../weather.js?v=23447f76" defer></script>
+  <script src="../../weather.js?v=e9b3ea41" defer></script>
   
   
   

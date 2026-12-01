@@ -716,6 +716,18 @@ def infer_category_path(default_path: str, link: str, title: str, description: s
     if default_path == "/Sport" and is_non_sport:
         default_path = "/Polska"
 
+    # 1b. Wiadomości polskie dla Polaków na Wschodzie (Wileńszczyzna, Lwów, Wołyń, Podole, Grodzieńszczyzna, Żytomierz)
+    if default_path == "/Polska/Wschod":
+        return "/Polska/Wschod"
+    if re.search(
+        r"\b(?:polak\w*\s+na\s+(?:litwie|bialorusi|ukrainie|wschodzie|kresach)|"
+        r"wilenszczyzn\w*|grodzienszczyzn\w*|karta\s+polaka|zwiazek\s+polakow\s+na\s+bialorusi|"
+        r"poczobut\w*|cmentarz\w*\s+lyczakowsk\w*|orl[aet]\w*\s+lwowsk\w*|"
+        r"dom\w*\s+polsk\w*\s+(?:w|we|na)\s+(?:wiln\w*|lwow\w*|grodn\w*|zytomierz\w*|luck\w*|tarnopol\w*|kijow\w*))\b",
+        tl_norm,
+    ):
+        return "/Polska/Wschod"
+
     # 2. Wykrywanie wyraźnego polskiego kontekstu w tytule (włącznie z województwami i miastami powiatowymi)
     pl_markers = _norm_pl(
         r"\b(?:polsc\w*|polsk\w*|polak\w*|polac\w*|polk[aięąo]\b|warszaw\w*|krakow\w*|kraków|wrocław\w*|wroclaw\w*|"
@@ -1623,7 +1635,7 @@ def _stem_pl(word: str) -> str:
     return STEM_EQUIVALENTS.get(res, res)
 
 
-LOCAL_PATHS = set(seo_builder.VOIVODESHIP_BY_PATH.keys()) | {"/Polska/Energetyka"}
+LOCAL_PATHS = set(seo_builder.VOIVODESHIP_BY_PATH.keys()) | {"/Polska/Energetyka", "/Polska/Wschod"}
 
 NICHE_OUTLETS = {
     "Farmer.pl", "PulsHR", "WysokieNapiecie.pl", "Energetyka24", "Elektrowóz.pl",
@@ -4501,6 +4513,7 @@ CANONICAL_SUMMARY_SECTIONS = (
     "/Polska/Polityka",
     "/Polska/Energetyka",
     "/Polska/Regiony",
+    "/Polska/Wschod",
     "/Swiat",
     "/Sport",
 )
@@ -4742,14 +4755,19 @@ def _trim_articles_with_balance(articles: list, max_total: int = MAX_TOTAL_ARTIC
 
     voiv_paths = set(seo_builder.VOIVODESHIP_BY_PATH.keys())
     reg_multi = {vp: 0 for vp in voiv_paths}
+    wschod_multi = 0
     for a in ordered:
         p = a.get("path") or ""
         if p in voiv_paths and len(a.get("sources") or []) >= 2:
             reg_multi[p] += 1
+        elif p == "/Polska/Wschod" and len(a.get("sources") or []) >= 2:
+            wschod_multi += 1
 
     reg_single_cap = {vp: max(2, 5 - reg_multi[vp]) for vp in voiv_paths}
+    wschod_single_cap = max(5, 10 - wschod_multi)
     reg_single_seen = {vp: 0 for vp in voiv_paths}
     energ_single_seen = 0
+    wschod_single_seen = 0
 
     balanced = []
     for a in ordered:
@@ -4763,6 +4781,10 @@ def _trim_articles_with_balance(articles: list, max_total: int = MAX_TOTAL_ARTIC
             if energ_single_seen >= 3:
                 continue
             energ_single_seen += 1
+        elif p == "/Polska/Wschod" and is_single:
+            if wschod_single_seen >= wschod_single_cap:
+                continue
+            wschod_single_seen += 1
         balanced.append(a)
 
     if len(balanced) <= max_total:
@@ -4770,11 +4792,15 @@ def _trim_articles_with_balance(articles: list, max_total: int = MAX_TOTAL_ARTIC
 
     protected_ids = set()
     v_kept_counts = {vp: 0 for vp in voiv_paths}
+    wschod_kept = 0
     for a in balanced:
         p = a.get("path") or ""
         if p in voiv_paths and v_kept_counts[p] < 5:
             protected_ids.add(id(a))
             v_kept_counts[p] += 1
+        elif p == "/Polska/Wschod" and wschod_kept < 10:
+            protected_ids.add(id(a))
+            wschod_kept += 1
 
     excess = len(balanced) - max_total
     drop_indices = set()
@@ -5091,11 +5117,54 @@ def update_news_cycle(
                 added_reg += 1
                 added_reg_paths.add(cand_path)
 
+            # Dedykowana pula dla Polaków na Wschodzie (/Polska/Wschod — różnorodne polskie redakcje z Litwy, Ukrainy i Białorusi)
+            wschod_existing = sum(
+                1 for ext in (existing_articles + new_articles)
+                if (ext.get("path") or "") == "/Polska/Wschod"
+            )
+            wschod_target = max(2, 6 - wschod_existing) if wschod_existing < 8 else 1
+            wschod_cands = []
+            for grp in clusters:
+                lead_it = grp[0]
+                inferred_p = infer_category_path(
+                    lead_it.get("path") or "/Polska",
+                    lead_it.get("link") or "",
+                    lead_it.get("title") or "",
+                    lead_it.get("description") or "",
+                )
+                if inferred_p != "/Polska/Wschod":
+                    continue
+                unique_groups = {it.get("group") or it["outlet"] for it in grp}
+                wschod_cands.append((0 if len(unique_groups) >= 2 else 1, -len(lead_it.get("description") or ""), grp))
+            wschod_cands.sort(key=lambda x: (x[0], x[1]))
+            added_wschod = 0
+            used_wschod_outlets = set()
+            for _, _, grp in wschod_cands:
+                if added_wschod >= wschod_target or wschod_existing + added_wschod >= 10:
+                    break
+                lead_out = grp[0].get("outlet") or ""
+                if lead_out in used_wschod_outlets and wschod_existing + added_wschod >= 4:
+                    continue
+                matched = find_matching_existing_article(grp, existing_articles + new_articles)
+                if matched is not None:
+                    if merge_cluster_into_article(matched, grp):
+                        touched_ids.add(id(matched))
+                    continue
+                _enrich_group_from_urls(grp)
+                art = build_article_from_group(grp, len(new_articles) + 1)
+                plain_len = sum(len(_strip_all_citations(p)) for s in art["full_sections"] for p in s["paragraphs"])
+                if len(art.get("sources") or []) <= 1 and plain_len < 120:
+                    continue
+                new_articles.append(art)
+                touched_ids.add(id(art))
+                used_wschod_outlets.add(lead_out)
+                added_wschod += 1
+
             enriched_thin = _enrich_existing_thin_articles(existing_articles, max_articles=30)
             if enriched_thin:
                 print(f"[ENRICH] Uzupełniono pełną treść ze stron źródłowych dla {enriched_thin} krótkich artykułów.")
 
-            print(f"Wyselekcjonowano {len(new_articles)} nowych kluczowych artykułów w tej godzinie (w tym regionalne: {added_reg}).")
+            print(f"Wyselekcjonowano {len(new_articles)} nowych kluczowych artykułów w tej godzinie (w tym regionalne: {added_reg}, Wschód: {added_wschod}).")
         elif _ACTIVE_COST_GUARD is not None:
             for ext in existing_articles:
                 if len(ext.get("sources") or []) >= 2 and not ext.get("ai_synthesized"):

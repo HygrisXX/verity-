@@ -251,8 +251,10 @@ async function run() {
       ['/Polska/Regiony/Warminsko-Mazurskie/', 200],
       ['/Polska/Regiony/Wielkopolskie/', 200],
       ['/Polska/Regiony/Zachodniopomorskie/', 200],
+      ['/Polska/Wschod/', 200],
       ['/Swiat/', 200],
       ['/Sport/', 200],
+      ['/pogoda/', 200],
       ['/moderacja/', 200],
       ['/kamery/', 200],
       ['/community.js', 200],
@@ -263,6 +265,7 @@ async function run() {
       ['/feed.xml', 200],
       ['/Polska/feed.xml', 200],
       ['/Polska/Gospodarka/feed.xml', 200],
+      ['/Polska/Wschod/feed.xml', 200],
       ['/Swiat/feed.xml', 200],
       ['/Sport/feed.xml', 200],
       ['/articles-index.json', 200],
@@ -941,6 +944,47 @@ async function run() {
     assert(!camMobileOverflow, 'Poziomy overflow na /kamery/ przy szerokości 390px');
     await browser.cdp('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
     console.log(`[PASS] Sekcja E (/kamery/): ${camInit.cards} kamer, fasada click-to-play, filtry i mobile OK`);
+
+    // 8f. /pogoda/ (Polska + Wschód: Wilno, Lwów, Grodno...) i dział /Polska/Wschod/
+    await browser.goto(`${baseUrl}/pogoda/`);
+    const wxCheck = await browser.evalJs(`({
+      pathname: location.pathname,
+      plLand: document.querySelectorAll('#plWeatherMap .map-land').length,
+      eastLand: document.querySelectorAll('#plWeatherMap .map-east-land').length,
+      pinsTotal: document.querySelectorAll('#plWeatherMap .map-pin').length,
+      pinsEast: document.querySelectorAll('#plWeatherMap .map-pin.is-east').length,
+      overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    })`);
+    assert(
+      wxCheck.pathname.endsWith('/pogoda/') && wxCheck.plLand === 1 && wxCheck.eastLand === 3 && wxCheck.pinsTotal >= 24 && wxCheck.pinsEast >= 8 && !wxCheck.overflow,
+      `Błąd mapy /pogoda/: ${JSON.stringify(wxCheck)}`
+    );
+    await browser.evalJs(`document.querySelector('#plWeatherMap .map-pin[data-city="Lwów"]')?.dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+    const wxLwow = await browser.evalJs(`({
+      city: document.querySelector('#weatherCityDetail .wd-city')?.textContent || '',
+      linkHref: document.querySelector('#weatherCityDetail .wd-region-link')?.getAttribute('href') || '',
+      linkText: document.querySelector('#weatherCityDetail .wd-region-link')?.textContent || '',
+    })`);
+    assert(
+      wxLwow.city === 'Lwów' && wxLwow.linkHref.includes('Polska/Wschod/') && wxLwow.linkText.includes('Polacy na Wschodzie'),
+      `Błąd wyboru Lwowa na mapie /pogoda/: ${JSON.stringify(wxLwow)}`
+    );
+    await browser.screenshot('desktop_pogoda_east.png');
+    await browser.cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+    const wxMobileOverflow = await browser.evalJs(`document.documentElement.scrollWidth > document.documentElement.clientWidth`);
+    assert(!wxMobileOverflow, 'Poziomy overflow na /pogoda/ przy szerokości 390px');
+    await browser.cdp('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    await browser.goto(`${baseUrl}/Polska/Wschod/`);
+    const eastPage = await browser.evalJs(`({
+      h1: document.querySelector('h1')?.textContent || '',
+      navActive: document.querySelector('.path-chip[data-path="/Polska/Wschod"]')?.classList.contains('active') || false,
+      overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    })`);
+    assert(
+      eastPage.h1.includes('Wschodzie') && eastPage.navActive && !eastPage.overflow,
+      `Błąd strony /Polska/Wschod/: ${JSON.stringify(eastPage)}`
+    );
+    console.log(`[PASS] Sekcja F (/pogoda/ + /Polska/Wschod/): ${wxCheck.pinsTotal} pinów (${wxCheck.pinsEast} ze Wschodu), Lwów->Wschód i mobile OK`);
 
     await browser.goto(`${baseUrl}/`);
     await browser.evalJs(`document.getElementById('liveChatBtn')?.click()`);

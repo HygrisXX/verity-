@@ -171,6 +171,7 @@ CATEGORIES = [
     ("/Polska/Energetyka", "Energetyka i klimat", "Ceny energii, transformacja energetyczna, OZE, gaz i rynek paliw w Polsce."),
     ("/Polska/Regiony", "Regiony Polski (16 województw)", "Najważniejsze wiadomości lokalne i regionalne ze wszystkich 16 województw Polski — nie tylko ze stolic regionów."),
     *[(v[0], v[2], v[3]) for v in VOIVODESHIPS],
+    ("/Polska/Wschod", "Polacy na Wschodzie — Wilno, Lwów, Grodno", "Wiadomości po polsku dla Polaków na Wschodzie: Wileńszczyzna, Ziemia Lwowska, Wołyń, Podole, Grodzieńszczyzna i Żytomierszczyzna."),
     ("/Swiat", "Świat i geopolityka", "Potwierdzone depesze ze świata, bezpieczeństwo międzynarodowe, technologie i cyberbezpieczeństwo."),
     ("/Sport", "Sport", "Wyniki, rozgrywki reprezentacji i najważniejsze wydarzenia sportowe w faktograficznym skrócie."),
 ]
@@ -180,6 +181,7 @@ KNOWN_HUES = {
     "polityka": 215,
     "energetyka": 38,
     "regiony": 175,
+    "wschod": 342,
     "dolnoslaskie": 330,
     "kujawsko-pomorskie": 195,
     "lubelskie": 105,
@@ -609,6 +611,13 @@ def _render_nav_html(rel_root: str, active_path: str = "/Polska") -> str:
         'title="Wybierz dowolne z 16 województw Polski">16 woj. <span class="regions-caret" aria-hidden="true">▾</span></button>'
         '</div>'
     )
+    wsch_cls = "path-chip active" if active_path == "/Polska/Wschod" else "path-chip"
+    wsch_href = html.escape(_rel_href(rel_root, "/Polska/Wschod"), quote=True)
+    sections.append(
+        f'<a class="{wsch_cls}" data-path="/Polska/Wschod" href="{wsch_href}" '
+        'onclick="return selectPathLink(event, \'/Polska/Wschod\')" '
+        'title="Wiadomości dla Polaków na Wschodzie (Wilno, Lwów, Grodno)">Wschód</a>'
+    )
     sections.append('<span class="path-divider" aria-hidden="true">|</span>')
     for path, label in [("/Swiat", "Świat"), ("/Sport", "Sport")]:
         cls = "path-chip active" if path == active_path else "path-chip"
@@ -652,6 +661,8 @@ def _render_nav_html(rel_root: str, active_path: str = "/Polska") -> str:
 def _render_regions_drawer_html(rel_root: str, active_path: str = "/Polska") -> str:
     all_href = html.escape(_rel_href(rel_root, "/Polska/Regiony"), quote=True)
     all_cls = "regions-drawer-all active" if active_path == "/Polska/Regiony" else "regions-drawer-all"
+    wsch_href = html.escape(_rel_href(rel_root, "/Polska/Wschod"), quote=True)
+    wsch_cls = "region-drawer-east active" if active_path == "/Polska/Wschod" else "region-drawer-east"
     items_html = []
     for v_path, v_label, _, _, _, _ in VOIVODESHIPS:
         href = html.escape(_rel_href(rel_root, v_path), quote=True)
@@ -677,6 +688,12 @@ def _render_regions_drawer_html(rel_root: str, active_path: str = "/Polska") -> 
       </div>
       <div class="regions-drawer-grid">
         {grid}
+      </div>
+      <div class="regions-drawer-foot">
+        <a class="{wsch_cls}" data-region-link="/Polska/Wschod" href="{wsch_href}" onclick="toggleRegionsDrawer(false); return selectPathLink(event, '/Polska/Wschod')">
+          <span class="region-dot" style="--h:342" aria-hidden="true"></span>
+          <span><strong>Polacy na Wschodzie</strong> — wiadomości z Wilna, Lwowa, Grodna, Wołynia i Żytomierza →</span>
+        </a>
       </div>
     </div>"""
 
@@ -1937,7 +1954,7 @@ def _render_weather_bubble_html(rel_root: str, mkt: dict | None, active_path: st
     )
 
 
-# Kontur geograficzny Polski (lon, lat) oraz główne rzeki do mapy pogody SVG
+# Kontur geograficzny Polski (lon, lat — aktualne granice RP, niezmienione) oraz główne rzeki do mapy pogody SVG
 _POLAND_BORDER_LONLAT = [
     (14.23, 53.92), (14.95, 54.08), (15.57, 54.18), (16.35, 54.44), (16.86, 54.59),
     (17.56, 54.76), (18.30, 54.84), (18.81, 54.60), (18.42, 54.62), (18.65, 54.36),
@@ -1951,6 +1968,25 @@ _POLAND_BORDER_LONLAT = [
     (14.82, 50.87), (15.00, 51.15), (14.72, 51.55), (14.72, 51.95), (14.55, 52.35),
     (14.62, 52.58), (14.12, 52.84), (14.40, 53.25), (14.32, 53.55),
 ]
+# Sąsiednie regiony na Wschodzie (poza granicami RP — skupiska Polaków i historyczne ziemie: Litwa/Wileńszczyzna, Białoruś/Grodzieńszczyzna i Polesie, Ukraina/Wołyń, Lwów, Podole, Żytomierszczyzna)
+_EAST_LT_LONLAT = [
+    (22.79, 54.36), (22.95, 54.85), (23.40, 55.35), (24.80, 55.58), (26.55, 55.55),
+    (26.78, 55.15), (26.25, 54.80), (25.60, 54.38), (25.35, 54.15), (24.55, 53.95),
+    (23.51, 54.04), (23.12, 54.33),
+]
+_EAST_BY_LONLAT = [
+    (23.51, 54.04), (24.55, 53.95), (25.35, 54.15), (25.60, 54.38), (26.25, 54.80),
+    (27.60, 54.45), (27.85, 53.70), (27.65, 52.65), (27.50, 51.85), (26.35, 51.88),
+    (25.10, 51.85), (24.20, 51.65), (23.58, 51.55), (23.62, 52.08), (23.18, 52.32),
+    (23.80, 52.70), (23.90, 53.15), (23.52, 53.75),
+]
+_EAST_UA_LONLAT = [
+    (23.58, 51.55), (24.20, 51.65), (25.10, 51.85), (26.35, 51.88), (27.50, 51.85),
+    (28.95, 51.45), (29.30, 50.65), (29.25, 49.70), (28.55, 48.95), (27.45, 48.55),
+    (26.20, 48.50), (25.15, 48.45), (24.10, 48.48), (23.35, 48.72), (22.86, 49.08),
+    (22.70, 49.40), (22.95, 49.80), (23.30, 50.25), (23.95, 50.45), (24.15, 50.87),
+    (23.85, 51.20),
+]
 _WISLA_LONLAT = [
     (18.95, 49.65), (19.94, 50.06), (20.90, 50.30), (21.75, 50.68), (21.85, 51.25),
     (21.25, 51.85), (21.01, 52.23), (19.70, 52.54), (18.60, 53.01), (18.38, 53.45),
@@ -1959,6 +1995,13 @@ _WISLA_LONLAT = [
 _ODRA_LONLAT = [
     (18.22, 50.08), (17.92, 50.67), (17.04, 51.11), (16.08, 51.66), (15.15, 52.06),
     (14.55, 52.35), (14.15, 52.86), (14.55, 53.43), (14.55, 53.75),
+]
+_NIEMEN_LONLAT = [
+    (26.75, 53.40), (25.45, 53.55), (24.45, 53.45), (23.83, 53.67), (24.02, 54.10),
+    (23.95, 54.90),
+]
+_DNIESTR_LONLAT = [
+    (23.25, 49.45), (24.05, 49.48), (24.85, 49.12), (25.70, 48.68), (26.60, 48.55),
 ]
 
 _CITY_VOIV_PATH = {
@@ -1979,78 +2022,113 @@ _CITY_VOIV_PATH = {
     "Toruń": "/Polska/Regiony/Kujawsko-Pomorskie",
     "Zielona Góra": "/Polska/Regiony/Lubuskie",
 }
+_EAST_CITY_NAMES = {"Wilno", "Grodno", "Brześć", "Pińsk", "Łuck", "Lwów", "Tarnopol", "Żytomierz"}
 
 # Delikatne przesunięcia etykiet miast pod punktem (zero nakładania na pigułki temperatury)
 _MAP_LABEL_OFFSETS = {
-    "Katowice": (-16, 17),
-    "Kraków": (18, 17),
-    "Opole": (-18, 17),
-    "Wrocław": (-14, 17),
-    "Warszawa": (14, 17),
-    "Łódź": (-12, 17),
-    "Kielce": (0, 17),
-    "Toruń": (0, 17),
-    "Gdańsk": (8, 17),
+    "Katowice": (-18, 16),
+    "Kraków": (16, 16),
+    "Opole": (-18, 16),
+    "Wrocław": (-14, 16),
+    "Warszawa": (14, 16),
+    "Łódź": (-12, 16),
+    "Kielce": (0, 16),
+    "Toruń": (0, 16),
+    "Gdańsk": (8, 16),
+    "Białystok": (-22, 16),
+    "Grodno": (20, 16),
+    "Brześć": (14, 16),
+    "Lwów": (-6, 16),
+    "Tarnopol": (12, 16),
+    "Żytomierz": (-14, 16),
 }
 
 
 def _project_pl(lon: float, lat: float) -> tuple[float, float]:
-    # Rzut równokątny dla szerokości 52°N na canvas 640x590
-    min_lon, max_lon = 13.85, 24.45
-    min_lat, max_lat = 48.80, 55.10
-    x = 34.0 + ((lon - min_lon) / (max_lon - min_lon)) * 572.0
-    y = 32.0 + ((max_lat - lat) / (max_lat - min_lat)) * 524.0
+    # Rzut równokątny dla szerokości 52°N na canvas 840x600 (Polska + Wschód: Wilno, Grodno, Lwów, Żytomierz)
+    min_lon, max_lon = 13.80, 29.50
+    min_lat, max_lat = 48.35, 55.65
+    x = 34.0 + ((lon - min_lon) / (max_lon - min_lon)) * 772.0
+    y = 32.0 + ((max_lat - lat) / (max_lat - min_lat)) * 536.0
     return round(x, 1), round(y, 1)
+
+
+def _is_east_weather_city(c: dict) -> bool:
+    return c.get("group") == "east" or (c.get("city") in _EAST_CITY_NAMES)
 
 
 def _render_poland_weather_map_section(rel_root: str, weather: dict) -> str:
     cities = list((weather or {}).get("cities") or [])
-    pl_cities = [c for c in cities if c.get("voivodeship") != "Norwegia" and c.get("lat") and c.get("lon")]
+    map_cities = [
+        c for c in cities
+        if c.get("voivodeship") != "Norwegia" and c.get("group") != "world" and c.get("lat") and c.get("lon")
+    ]
+    pl_only = [c for c in map_cities if not _is_east_weather_city(c)]
+    east_only = [c for c in map_cities if _is_east_weather_city(c)]
     oslo = next((c for c in cities if c.get("city") == "Oslo"), None)
 
     border_pts = " ".join(f"{x},{y}" for x, y in (_project_pl(lo, la) for lo, la in _POLAND_BORDER_LONLAT))
+    lt_pts = " ".join(f"{x},{y}" for x, y in (_project_pl(lo, la) for lo, la in _EAST_LT_LONLAT))
+    by_pts = " ".join(f"{x},{y}" for x, y in (_project_pl(lo, la) for lo, la in _EAST_BY_LONLAT))
+    ua_pts = " ".join(f"{x},{y}" for x, y in (_project_pl(lo, la) for lo, la in _EAST_UA_LONLAT))
     wisla_pts = " ".join(f"{x},{y}" for x, y in (_project_pl(lo, la) for lo, la in _WISLA_LONLAT))
     odra_pts = " ".join(f"{x},{y}" for x, y in (_project_pl(lo, la) for lo, la in _ODRA_LONLAT))
+    niemen_pts = " ".join(f"{x},{y}" for x, y in (_project_pl(lo, la) for lo, la in _NIEMEN_LONLAT))
+    dniestr_pts = " ".join(f"{x},{y}" for x, y in (_project_pl(lo, la) for lo, la in _DNIESTR_LONLAT))
 
-    default_city = next((c for c in pl_cities if c.get("city") == "Warszawa"), pl_cities[0] if pl_cities else None)
+    lt_lbl_x, lt_lbl_y = _project_pl(24.75, 55.28)
+    by_lbl_x, by_lbl_y = _project_pl(26.10, 53.15)
+    ua_lbl_x, ua_lbl_y = _project_pl(27.20, 50.95)
+    pl_lbl_x, pl_lbl_y = _project_pl(19.05, 52.35)
+
+    default_city = next((c for c in pl_only if c.get("city") == "Warszawa"), map_cities[0] if map_cities else None)
     default_name = default_city["city"] if default_city else ""
 
     pins_svg = []
     js_cities = []
-    for c in pl_cities:
+    wschod_href = _rel_href(rel_root, "/Polska/Wschod")
+    for c in map_cities:
         cname = c.get("city") or ""
         temp_c = float(c.get("temp_c", 0))
         tone = _temp_tone_class(temp_c)
         ico = _weather_icon_char(c.get("condition_key") or "")
         x, y = _project_pl(float(c["lon"]), float(c["lat"]))
-        dx, dy = _MAP_LABEL_OFFSETS.get(cname, (0, 22))
+        dx, dy = _MAP_LABEL_OFFSETS.get(cname, (0, 16))
+        is_east = _is_east_weather_city(c)
         is_act = " is-active" if cname == default_name else ""
+        east_cls = " is-east" if is_east else ""
         temp_str = f"{temp_c:.0f}°" if abs(temp_c - round(temp_c)) < 0.05 else f"{temp_c:.1f}°"
-        reg_path = _CITY_VOIV_PATH.get(cname, "")
-        reg_href = _rel_href(rel_root, reg_path) if reg_path else ""
+        if is_east:
+            reg_href = wschod_href
+            reg_label = "Polacy na Wschodzie"
+        else:
+            reg_path = _CITY_VOIV_PATH.get(cname, "")
+            reg_href = _rel_href(rel_root, reg_path) if reg_path else ""
+            reg_label = c.get("voivodeship") or ""
 
         js_cities.append({
             **c,
             "icon": ico,
             "region_href": reg_href,
+            "region_label": reg_label,
         })
 
         pins_svg.append(
-            f'<g class="map-pin {tone}{is_act}" data-city="{html.escape(cname, quote=True)}" '
+            f'<g class="map-pin {tone}{east_cls}{is_act}" data-city="{html.escape(cname, quote=True)}" '
             f'tabindex="0" role="button" aria-label="{html.escape(cname)}: {temp_c:.1f}°C, {html.escape(c.get("condition",""))}">'
-            f'<circle class="pin-dot" cx="{x}" cy="{y}" r="4.5" />'
-            f'<g transform="translate({x},{y - 16})">'
-            f'<rect class="pin-badge" x="-26" y="-12" width="52" height="22" rx="11" />'
-            f'<text class="pin-temp" x="0" y="3" text-anchor="middle">{ico} {temp_str}</text>'
+            f'<circle class="pin-dot" cx="{x}" cy="{y}" r="4.2" />'
+            f'<g transform="translate({x},{y - 15})">'
+            f'<rect class="pin-badge" x="-24" y="-11" width="48" height="20" rx="10" />'
+            f'<text class="pin-temp" x="0" y="2.5" text-anchor="middle">{ico} {temp_str}</text>'
             f'</g>'
             f'<text class="pin-city" x="{x + dx}" y="{y + dy}" text-anchor="middle">{html.escape(cname)}</text>'
             f'</g>'
         )
 
     if oslo:
-        js_cities.append({**oslo, "icon": _weather_icon_char(oslo.get("condition_key") or ""), "region_href": ""})
+        js_cities.append({**oslo, "icon": _weather_icon_char(oslo.get("condition_key") or ""), "region_href": "", "region_label": ""})
 
-    # Domyślny panel szczegółowy (SSR — działa bez JS i odświeża się po kliknięciu/hoverze z markets.js)
+    # Domyślny panel szczegółowy (SSR — działa bez JS i odświeża się po kliknięciu/hoverze z weather.js)
     detail_html = "<p>Brak danych pogodowych.</p>"
     if default_city:
         dc = default_city
@@ -2095,20 +2173,30 @@ def _render_poland_weather_map_section(rel_root: str, weather: dict) -> str:
             f'</div>'
         )
 
-    # Siatka szybkiego podglądu wszystkich miast pod mapą
-    compact_cards = []
-    for w in cities:
+    def _compact_card(w: dict, extra_cls: str = "") -> str:
         cname = w.get("city") or ""
         t_val = float(w.get("temp_c", 0))
         ico = _weather_icon_char(w.get("condition_key") or "")
         tone = _temp_tone_class(t_val)
         is_act = " is-active" if cname == default_name else ""
         press_txt = f"{float(w['pressure_hpa']):.0f} hPa" if w.get("pressure_hpa") else "—"
-        compact_cards.append(
-            f'<button type="button" class="weather-card{is_act}" data-city="{html.escape(cname, quote=True)}">'
+        return (
+            f'<button type="button" class="weather-card{extra_cls}{is_act}" data-city="{html.escape(cname, quote=True)}">'
             f'<div class="weather-card-top"><strong>{html.escape(cname)}</strong><span class="wc-temp {tone}">{ico} {t_val:.1f}°C</span></div>'
             f'<div class="weather-card-sub"><span>{html.escape(w.get("voivodeship",""))}</span><span>{float(w.get("wind_kmh",0)):.0f} km/h · {press_txt}</span></div>'
             f'</button>'
+        )
+
+    pl_cards = [_compact_card(w) for w in pl_only]
+    east_cards = [_compact_card(w, " is-east-card") for w in east_only]
+    east_grid_html = ""
+    if east_cards:
+        east_grid_html = (
+            f'<div class="weather-group-head">'
+            f'<h3 class="weather-group-title">Polacy na Wschodzie — Wileńszczyzna, Grodzieńszczyzna, Polesie, Wołyń, Lwów, Podole i Żytomierz</h3>'
+            f'<a class="wd-region-link" href="{html.escape(wschod_href, quote=True)}" onclick="return fixFileHref(event)">Wiadomości ze Wschodu →</a>'
+            f'</div>'
+            f'<div class="weather-grid">{"".join(east_cards)}</div>'
         )
 
     cities_json_safe = json.dumps(js_cities, ensure_ascii=False).replace("</", "<\\/")
@@ -2116,8 +2204,8 @@ def _render_poland_weather_map_section(rel_root: str, weather: dict) -> str:
     return f"""<section id="pogoda" class="mkt-panel weather-panel">
       <div class="panel-head-row">
         <div>
-          <h2>Mapa pogody Polski (16 województw) i Oslo</h2>
-          <p class="panel-sub">Najedź lub kliknij miasto na mapie, aby zobaczyć pełne pomiary IMGW-PIB.</p>
+          <h2>Mapa pogody Polski (16 województw) i Wschodu (Wilno, Lwów, Grodno)</h2>
+          <p class="panel-sub">Aktualne granice RP (IMGW-PIB) oraz sąsiednie regiony na Wschodzie z dużymi skupiskami Polaków (Open-Meteo). Najedź lub kliknij miasto, aby zobaczyć pomiary i przejść do wiadomości.</p>
         </div>
         <div class="temp-legend" aria-label="Legenda temperatur">
           <span class="leg-pill tone-cold">&le; -1°C</span>
@@ -2128,12 +2216,26 @@ def _render_poland_weather_map_section(rel_root: str, weather: dict) -> str:
         </div>
       </div>
 
+      <div class="map-zone-legend" aria-label="Legenda obszarów mapy">
+        <span class="zone-pill"><span class="zone-swatch zone-pl" aria-hidden="true"></span>Polska (aktualne granice RP · IMGW-PIB)</span>
+        <span class="zone-pill"><span class="zone-swatch zone-east" aria-hidden="true"></span>Polacy na Wschodzie (Litwa, Białoruś, Ukraina · Open-Meteo)</span>
+      </div>
+
       <div class="weather-map-layout">
         <div id="plWeatherMap" class="pl-map-wrap">
-          <svg class="pl-map-svg" viewBox="0 0 640 590" role="img" aria-label="Interaktywna mapa pogody Polski dla 16 stolic województw">
-            <rect class="map-sea" x="0" y="0" width="640" height="120" rx="12" />
-            <text class="map-sea-label" x="180" y="34">MORZE BAŁTYCKIE</text>
+          <svg class="pl-map-svg" viewBox="0 0 840 600" role="img" aria-label="Interaktywna mapa pogody Polski (16 województw) oraz sąsiednich regionów na Wschodzie: Wilno, Grodno, Brześć, Pińsk, Łuck, Lwów, Tarnopol, Żytomierz">
+            <rect class="map-sea" x="0" y="0" width="450" height="126" rx="12" />
+            <text class="map-sea-label" x="145" y="34">MORZE BAŁTYCKIE</text>
+            <polygon class="map-east-land" points="{lt_pts}" />
+            <polygon class="map-east-land" points="{by_pts}" />
+            <polygon class="map-east-land" points="{ua_pts}" />
+            <polyline class="map-river map-river-east" fill="none" points="{niemen_pts}" />
+            <polyline class="map-river map-river-east" fill="none" points="{dniestr_pts}" />
+            <text class="map-country-label" x="{lt_lbl_x}" y="{lt_lbl_y}" text-anchor="middle">LITWA</text>
+            <text class="map-country-label" x="{by_lbl_x}" y="{by_lbl_y}" text-anchor="middle">BIAŁORUŚ</text>
+            <text class="map-country-label" x="{ua_lbl_x}" y="{ua_lbl_y}" text-anchor="middle">UKRAINA</text>
             <polygon class="map-land" points="{border_pts}" />
+            <text class="map-pl-watermark" x="{pl_lbl_x}" y="{pl_lbl_y}" text-anchor="middle">POLSKA</text>
             <polyline class="map-river" fill="none" points="{wisla_pts}" />
             <polyline class="map-river" fill="none" points="{odra_pts}" />
             {"".join(pins_svg)}
@@ -2145,17 +2247,27 @@ def _render_poland_weather_map_section(rel_root: str, weather: dict) -> str:
             {detail_html}
           </div>
           {oslo_html}
+          <div class="east-cta-card">
+            <div class="east-cta-eyebrow">Dla Polaków ze Wschodu</div>
+            <strong>Wiadomości po polsku z Wilna, Lwowa, Grodna i Żytomierza</strong>
+            <p>Polskie redakcje z Litwy, Ukrainy i Białorusi zebrane w jednym dziale VERITY.</p>
+            <a class="wd-region-link" href="{html.escape(wschod_href, quote=True)}" onclick="return fixFileHref(event)">Otwórz dział Wschód →</a>
+          </div>
         </div>
       </div>
 
-      <div class="weather-grid">{"".join(compact_cards)}</div>
+      <div class="weather-group-head">
+        <h3 class="weather-group-title">Polska — 16 miast wojewódzkich</h3>
+      </div>
+      <div class="weather-grid">{"".join(pl_cards)}</div>
+      {east_grid_html}
       <p class="mkt-source">Źródło: {html.escape((weather or {}).get("source") or "IMGW-PIB (dane publiczne) + Open-Meteo (CC BY 4.0)")}</p>
       <script id="weatherCitiesData" type="application/json">{cities_json_safe}</script>
     </section>"""
 
 
-def _render_weather_page_ssr(rel_root: str, mkt: dict) -> str:
-    """Renderuje dedykowaną stronę /pogoda/: karta lokalizacji użytkownika + mapa pogody Polski."""
+def _render_weather_page_ssr(rel_root: str, mkt: dict, articles: list | None = None) -> str:
+    """Renderuje dedykowaną stronę /pogoda/: karta lokalizacji użytkownika + mapa pogody Polski i Wschodu + wiadomości ze Wschodu."""
     updated = html.escape((mkt.get("updated_iso") or "")[:16].replace("T", " "))
     weather = mkt.get("weather") or {}
     cities = list(weather.get("cities") or [])
@@ -2188,15 +2300,48 @@ def _render_weather_page_ssr(rel_root: str, mkt: dict) -> str:
 
     weather_map_html = _render_poland_weather_map_section(rel_root, weather)
     rynki_href = html.escape(_rel_href(rel_root, "/rynki"), quote=True)
+    wschod_href = html.escape(_rel_href(rel_root, "/Polska/Wschod"), quote=True)
+
+    east_news_html = ""
+    if articles:
+        east_arts = [
+            a for a in articles
+            if a.get("status") == "AUTO_PUBLISHED" and (a.get("path") or "") == "/Polska/Wschod"
+        ]
+        east_arts.sort(key=lambda a: a.get("published_iso") or "", reverse=True)
+        if east_arts:
+            items = []
+            for a in east_arts[:4]:
+                seo_u = (a.get("seo_url") or "").strip("/")
+                href = html.escape(f"{rel_root}{seo_u}/", quote=True)
+                srcs = ", ".join((a.get("sources") or [])[:3])
+                pub = html.escape((a.get("published_iso") or "")[:10])
+                items.append(
+                    f'<a class="weather-east-item" href="{href}" onclick="return fixFileHref(event)">'
+                    f'<div class="wei-meta"><span>{html.escape(srcs or "Polacy na Wschodzie")}</span><span>{pub}</span></div>'
+                    f'<div class="wei-title">{html.escape(a.get("seo_title") or "")}</div>'
+                    f'</a>'
+                )
+            east_news_html = (
+                f'<section class="mkt-panel weather-east-news" aria-label="Wiadomości dla Polaków na Wschodzie">'
+                f'<div class="panel-head-row">'
+                f'<div><h2>Wiadomości dla Polaków na Wschodzie</h2>'
+                f'<p class="panel-sub">Najnowsze polskie doniesienia z Wilna, Lwowa, Grodna, Żytomierza i Kijowa.</p></div>'
+                f'<a class="jump-pill" href="{wschod_href}" onclick="return fixFileHref(event)">Wszystkie ze Wschodu →</a>'
+                f'</div>'
+                f'<div class="weather-east-grid">{"".join(items)}</div>'
+                f'</section>'
+            )
 
     return f"""<div class="markets-page weather-page">
       <div class="feed-meta">
         <div>
           <span class="feed-crumb">Pogoda i mapa</span>
-          <h1>Pogoda i mapa Polski</h1>
+          <h1>Pogoda i mapa Polski oraz Wschodu</h1>
         </div>
         <div class="mkt-jump-bar">
           <button type="button" id="locateWeatherBtn" class="jump-pill locate-pill">📍 Użyj dokładnej lokalizacji</button>
+          <a href="{wschod_href}" class="jump-pill" onclick="return fixFileHref(event)">Wiadomości ze Wschodu →</a>
           <a href="{rynki_href}" class="jump-pill" onclick="return fixFileHref(event)">Notowania rynkowe →</a>
           <span class="mkt-updated">Aktualizacja: {updated or "—"}</span>
         </div>
@@ -2211,6 +2356,7 @@ def _render_weather_page_ssr(rel_root: str, mkt: dict) -> str:
       </section>
 
       {weather_map_html}
+      {east_news_html}
     </div>"""
 
 
@@ -2795,6 +2941,7 @@ MAIN_RSS_SECTIONS = (
     ("/Polska/Polityka", "Polityka i prawo"),
     ("/Polska/Energetyka", "Energetyka i klimat"),
     ("/Polska/Regiony", "Regiony Polski (16 województw)"),
+    ("/Polska/Wschod", "Polacy na Wschodzie"),
     ("/Swiat", "Świat i geopolityka"),
     ("/Sport", "Sport"),
 )
@@ -2963,7 +3110,7 @@ def build_all_seo_artifacts(base_dir: str, articles: list, site_base_url: str = 
             "itemListElement": [
                 {"@type": "ListItem", "position": idx, "name": label, "item": f"{site_base_url}{p}/"}
                 for idx, (p, label, _) in enumerate(
-                    [c for c in CATEGORIES if c[0] in {"/Polska", "/Polska/Gospodarka", "/Polska/Polityka", "/Polska/Energetyka", "/Polska/Regiony", "/Swiat", "/Sport"}],
+                    [c for c in CATEGORIES if c[0] in {"/Polska", "/Polska/Gospodarka", "/Polska/Polityka", "/Polska/Energetyka", "/Polska/Regiony", "/Polska/Wschod", "/Swiat", "/Sport"}],
                     start=1,
                 )
             ],
@@ -3185,10 +3332,10 @@ def build_all_seo_artifacts(base_dir: str, articles: list, site_base_url: str = 
     )
     _write_file(os.path.join(base_dir, "rynki", "index.html"), mkt_html)
 
-    # 3d1. Dedykowana strona Pogody i Mapy Polski (/pogoda/)
+    # 3d1. Dedykowana strona Pogody i Mapy Polski oraz Wschodu (/pogoda/)
     wx_html = _page_shell(
-        title="Pogoda i mapa Polski (16 województw) — VERITY",
-        description="Aktualna pogoda dla Twojej lokalizacji oraz interaktywna mapa pogody Polski (16 stolic województw IMGW-PIB) i Oslo.",
+        title="Pogoda i mapa Polski oraz Wschodu (Wilno, Lwów, Grodno) — VERITY",
+        description="Aktualna pogoda dla Twojej lokalizacji oraz interaktywna mapa pogody Polski (16 województw IMGW-PIB), Polaków na Wschodzie (Wilno, Lwów, Grodno, Brześć, Łuck, Tarnopol, Żytomierz) i Oslo.",
         canonical_url=f"{site_base_url}/pogoda/",
         og_type="website",
         og_image=first_thumb,
@@ -3196,12 +3343,12 @@ def build_all_seo_artifacts(base_dir: str, articles: list, site_base_url: str = 
         json_ld_obj={
             "@context": "https://schema.org",
             "@type": "WebPage",
-            "name": "Pogoda i mapa Polski — VERITY",
+            "name": "Pogoda i mapa Polski oraz Wschodu — VERITY",
             "url": f"{site_base_url}/pogoda/",
         },
         rel_root="../",
         active_path="/pogoda",
-        ssr_main_html=_render_weather_page_ssr("../", mkt_data),
+        ssr_main_html=_render_weather_page_ssr("../", mkt_data, published),
         init_script_vars=f'window.VERITY_BASE="../";window.VERITY_INITIAL_PATH="/pogoda";window.VERITY_STATIC_PAGE=true;window.VERITY_CANONICAL_ORIGIN={json.dumps(site_base_url)};',
         css_ver=css_ver,
         js_ver=js_ver,

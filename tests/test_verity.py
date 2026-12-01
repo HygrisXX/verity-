@@ -327,7 +327,7 @@ class TestGeneratedArtifactsIntegrity(unittest.TestCase):
         self.assertTrue(os.path.isfile(os.path.join(ROOT_DIR, "404.html")))
         self.assertTrue(os.path.isfile(os.path.join(ROOT_DIR, ".nojekyll")))
         self.assertEqual(len(seo_builder.VOIVODESHIPS), 16)
-        self.assertEqual(len(seo_builder.CATEGORIES), 23)
+        self.assertEqual(len(seo_builder.CATEGORIES), 24)
         for cat_path, _, _ in seo_builder.CATEGORIES:
             cat_html = os.path.join(ROOT_DIR, cat_path.strip("/"), "index.html")
             self.assertTrue(os.path.isfile(cat_html), f"Brak strony kategorii: {cat_html}")
@@ -500,8 +500,10 @@ class TestGeneratedArtifactsIntegrity(unittest.TestCase):
         # Wszystkie 16 województw muszą mieć dedykowane kanały RSS i TVP3 bez duplikatów URL
         feed_urls = [f["url"] for f in uln.LIVE_RSS_FEEDS]
         self.assertEqual(len(feed_urls), len(set(feed_urls)), "Wykryto duplikat URL w LIVE_RSS_FEEDS")
-        self.assertEqual(len(uln.LIVE_RSS_FEEDS), 153)
-        self.assertEqual(len({f["name"] for f in uln.LIVE_RSS_FEEDS}), 151)
+        self.assertEqual(len(uln.LIVE_RSS_FEEDS), 161)
+        self.assertEqual(len({f["name"] for f in uln.LIVE_RSS_FEEDS}), 159)
+        wschod_feeds = [f for f in uln.LIVE_RSS_FEEDS if f["path"] == "/Polska/Wschod"]
+        self.assertGreaterEqual(len(wschod_feeds), 6)
         tvp3_feeds = [f for f in uln.LIVE_RSS_FEEDS if f.get("source_type") == "tvp3_sgdata"]
         self.assertEqual(len(tvp3_feeds), 16)
         self.assertEqual({f["path"] for f in tvp3_feeds}, set(seo_builder.VOIVODESHIP_BY_PATH.keys()))
@@ -3381,7 +3383,19 @@ class TestLegalComplianceAndRegexGuards(unittest.TestCase):
             self.assertIn("userWeatherCard", wx_ssr)
             self.assertIn("pl-map-svg", wx_ssr)
             self.assertIn("MORZE BAŁTYCKIE", wx_ssr)
+            self.assertIn("map-east-land", wx_ssr)
+            for east_city in ("Wilno", "Lwów", "Grodno", "Brześć", "Łuck", "Tarnopol", "Żytomierz"):
+                self.assertIn(east_city, wx_ssr)
+            self.assertIn("Polska/Wschod/", wx_ssr)
             self.assertIn("Oslo", wx_ssr)
+            self.assertEqual(
+                uln.infer_category_path("/Polska/Wschod", "https://kurierwilenski.lt/test", "Wilno: nowe stypendia dla polskich uczniów na Litwie", ""),
+                "/Polska/Wschod",
+            )
+            self.assertEqual(
+                uln.infer_category_path("/Polska", "https://example.pl/test", "Polacy na Litwie obchodzą święto na Wileńszczyźnie", ""),
+                "/Polska/Wschod",
+            )
         for slug in ("rynki", "pogoda", "metodologia", "o-nas", "polityka-prywatnosci", "zglos-blad"):
             page_path = os.path.join(ROOT_DIR, slug, "index.html")
             if os.path.exists(page_path):

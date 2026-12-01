@@ -176,7 +176,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,600&display=swap" />
-  <link rel="stylesheet" href="../../../styles.css?v=9b5a8f92" />
+  <link rel="stylesheet" href="../../../styles.css?v=d7f8864e" />
 </head>
 <body>
   <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
@@ -245,6 +245,7 @@
           <a class="path-chip" data-path="/Polska/Polityka" href="../../../Polska/Polityka/" onclick="return selectPathLink(event, '/Polska/Polityka')">Polityka</a>
           <a class="path-chip" data-path="/Polska/Energetyka" href="../../../Polska/Energetyka/" onclick="return selectPathLink(event, '/Polska/Energetyka')">Energetyka</a>
           <div class="path-region-group"><a class="path-chip" data-path="/Polska/Regiony" href="../../../Polska/Regiony/" onclick="return selectPathLink(event, '/Polska/Regiony')">Regiony</a><button type="button" id="regionsToggleBtn" class="regions-toggle" onclick="toggleRegionsDrawer()" aria-expanded="false" aria-controls="regionsDrawer" title="Wybierz dowolne z 16 województw Polski">16 woj. <span class="regions-caret" aria-hidden="true">▾</span></button></div>
+          <a class="path-chip" data-path="/Polska/Wschod" href="../../../Polska/Wschod/" onclick="return selectPathLink(event, '/Polska/Wschod')" title="Wiadomości dla Polaków na Wschodzie (Wilno, Lwów, Grodno)">Wschód</a>
           <span class="path-divider" aria-hidden="true">|</span>
           <a class="path-chip" data-path="/Swiat" href="../../../Swiat/" onclick="return selectPathLink(event, '/Swiat')">Świat</a>
           <a class="path-chip" data-path="/Sport" href="../../../Sport/" onclick="return selectPathLink(event, '/Sport')">Sport</a>
@@ -284,10 +285,16 @@
         <a class="region-drawer-item" data-region-link="/Polska/Regiony/Wielkopolskie" href="../../../Polska/Regiony/Wielkopolskie/" onclick="toggleRegionsDrawer(false); return selectPathLink(event, '/Polska/Regiony/Wielkopolskie')"><span class="region-dot" style="--h:350" aria-hidden="true"></span><span>Wielkopolskie</span></a>
         <a class="region-drawer-item" data-region-link="/Polska/Regiony/Zachodniopomorskie" href="../../../Polska/Regiony/Zachodniopomorskie/" onclick="toggleRegionsDrawer(false); return selectPathLink(event, '/Polska/Regiony/Zachodniopomorskie')"><span class="region-dot" style="--h:188" aria-hidden="true"></span><span>Zachodniopomorskie</span></a>
       </div>
+      <div class="regions-drawer-foot">
+        <a class="region-drawer-east" data-region-link="/Polska/Wschod" href="../../../Polska/Wschod/" onclick="toggleRegionsDrawer(false); return selectPathLink(event, '/Polska/Wschod')">
+          <span class="region-dot" style="--h:342" aria-hidden="true"></span>
+          <span><strong>Polacy na Wschodzie</strong> — wiadomości z Wilna, Lwowa, Grodna, Wołynia i Żytomierza →</span>
+        </a>
+      </div>
     </div>
     </div>
   </header>
-  <div class="market-ticker" role="region" aria-label="Notowania rynkowe"><div class="container market-ticker-inner"><div class="ticker-track"><span class="ticker-pill"><span class="tk-lbl">EUR/PLN</span><span class="tk-val">4.45</span><span class="mkt-chg chg-down">▼ -0.47%</span></span><span class="ticker-pill"><span class="tk-lbl">USD/PLN</span><span class="tk-val">4.08</span><span class="mkt-chg chg-down">▼ -0.61%</span></span><span class="ticker-pill"><span class="tk-lbl">NOK/PLN</span><span class="tk-val">0.42</span><span class="mkt-chg chg-down">▼ -0.22%</span></span><span class="ticker-pill"><span class="tk-lbl">CHF/PLN</span><span class="tk-val">4.86</span><span class="mkt-chg chg-down">▼ -0.57%</span></span><span class="ticker-pill"><span class="tk-lbl">WIG20</span><span class="tk-val">4 195</span><span class="mkt-chg chg-up">▲ +2.16%</span></span><span class="ticker-pill"><span class="tk-lbl">S&amp;P 500</span><span class="tk-val">7 407</span><span class="mkt-chg chg-up">▲ +0.84%</span></span><span class="ticker-pill"><span class="tk-lbl">OBX Oslo</span><span class="tk-val">2 019</span><span class="mkt-chg chg-up">▲ +1.15%</span></span><span class="ticker-pill"><span class="tk-lbl">BTC</span><span class="tk-val">$60 619</span><span class="mkt-chg chg-up">▲ +3.01%</span></span></div><a class="ticker-more" href="../../../rynki/" onclick="return fixFileHref(event)"><span class="tk-more-full">Wszystkie notowania →</span><span class="tk-more-short">Rynki →</span></a></div></div>
+  <div class="market-ticker" role="region" aria-label="Notowania rynkowe"><div class="container market-ticker-inner"><div class="ticker-track"><span class="ticker-pill"><span class="tk-lbl">EUR/PLN</span><span class="tk-val">4.45</span><span class="mkt-chg chg-down">▼ -0.47%</span></span><span class="ticker-pill"><span class="tk-lbl">USD/PLN</span><span class="tk-val">4.08</span><span class="mkt-chg chg-down">▼ -0.61%</span></span><span class="ticker-pill"><span class="tk-lbl">NOK/PLN</span><span class="tk-val">0.42</span><span class="mkt-chg chg-down">▼ -0.22%</span></span><span class="ticker-pill"><span class="tk-lbl">CHF/PLN</span><span class="tk-val">4.86</span><span class="mkt-chg chg-down">▼ -0.57%</span></span><span class="ticker-pill"><span class="tk-lbl">WIG20</span><span class="tk-val">4 195</span><span class="mkt-chg chg-up">▲ +2.16%</span></span><span class="ticker-pill"><span class="tk-lbl">S&amp;P 500</span><span class="tk-val">7 403</span><span class="mkt-chg chg-up">▲ +0.80%</span></span><span class="ticker-pill"><span class="tk-lbl">OBX Oslo</span><span class="tk-val">2 019</span><span class="mkt-chg chg-up">▲ +1.15%</span></span><span class="ticker-pill"><span class="tk-lbl">BTC</span><span class="tk-val">$60 334</span><span class="mkt-chg chg-up">▲ +3.02%</span></span></div><a class="ticker-more" href="../../../rynki/" onclick="return fixFileHref(event)"><span class="tk-more-full">Wszystkie notowania →</span><span class="tk-more-short">Rynki →</span></a></div></div>
 
   <main class="container main-content">
     <section id="viewPublic">
@@ -312,9 +319,9 @@
           <figure class="article-hero-figure">
           <div class="article-hero-wrap">
             <div class="thumb-fallback" aria-hidden="true"><span class="thumb-fallback-label">Gospodarka</span><span class="thumb-fallback-mark">V</span></div>
-            <img src="../../../media/topic-nature-3.jpg" alt="Słowa papieża do Polaków na Placu Świętego Piotra. &quot;Mile widziane&quot;" class="article-hero-img" loading="eager" onerror="this.closest('.article-hero-figure')?.remove()" />
+            <img src="../../../media/reg-lodzkie-2.jpg" alt="Słowa papieża do Polaków na Placu Świętego Piotra. &quot;Mile widziane&quot;" class="article-hero-img" loading="eager" onerror="this.closest('.article-hero-figure')?.remove()" />
           </div>
-          <figcaption class="article-hero-caption">Fot. ilustracyjne: Pit1233 (CC0, Wikimedia Commons) · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">Licencja CC0</a> · <a href="https://commons.wikimedia.org/wiki/File:Bdg_Vistula_sunset_5_02-2014.jpg" target="_blank" rel="noopener noreferrer">Źródło zdjęcia ↗</a></figcaption>
+          <figcaption class="article-hero-caption">Fot. ilustracyjne: Scotch Mist (CC BY-SA 4.0, Wikimedia Commons) · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">Licencja CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:%C5%81%C3%B3d%C5%BA_2023_01.jpg" target="_blank" rel="noopener noreferrer">Źródło zdjęcia ↗</a></figcaption>
         </figure>
           <div class="facts-strip"><div class="fact-box"><div class="fact-label">Liczba źródeł</div><div class="fact-val">5 redakcji</div></div><div class="fact-box"><div class="fact-label">Kategoria</div><div class="fact-val">/<wbr>Polska/<wbr>Gospodarka</div></div><div class="fact-box"><div class="fact-label">Główne źródło</div><div class="fact-val">Interia Wydarzenia</div></div><div class="fact-box"><div class="fact-label">Weryfikacja</div><div class="fact-val">Potwierdzone (5 źródeł)</div></div></div>
           
@@ -438,8 +445,8 @@
           <div class="story-top"><span class="cat-badge">Gospodarka</span><span class="story-date">01.12.2026, 17:52</span></div>
           <h2 class="story-title"><a class="story-title-link" href="../../../Polska/Gospodarka/gen-kukula-przedstawil-wlasna-teorie-zwyciestwa-bo-panstwowej-strategii/" onclick="return openArticleLink(event, 2004514863, '/Polska/Gospodarka/gen-kukula-przedstawil-wlasna-teorie-zwyciestwa-bo-panstwowej-strategii')">Gen. Kukuła przedstawił własną teorię zwycięstwa. Bo państwowej strategii brak</a></h2>
           <p class="story-lede">Strategia Bezpieczeństwa Narodowego już od czterech lat nie jest ważna. Wobec jej braku osobistą inicjatywę podjął szef Sztabu Generalnego Wojska Polskiego.</p>
-          <div class="story-chips"><span class="chip" title="Liczba źródeł">4 redakcje</span><span class="chip" title="Kategoria">/Polska/Gospodarka</span></div>
-          <div class="story-foot"><span class="meter ok"><span class="meter-bar"><span class="meter-fill" style="width:98%"></span></span>98% zgodności</span><span>4 źródła · 1 min</span></div>
+          <div class="story-chips"><span class="chip" title="Liczba źródeł">6 redakcji</span><span class="chip" title="Kategoria">/Polska/Gospodarka</span></div>
+          <div class="story-foot"><span class="meter ok"><span class="meter-bar"><span class="meter-fill" style="width:98%"></span></span>98% zgodności</span><span>6 źródeł · 1 min</span></div>
         </div>
       </div>
     </article><article class="cat" style="--h:150" data-id="670639121">
@@ -447,7 +454,7 @@
         <a class="card-media-link" href="../../../Polska/Gospodarka/szturm-sluzb-na-warmii-rozbili-gang-handlarze-i-kibole-za-kratami-12/" onclick="return openArticleLink(event, 670639121, '/Polska/Gospodarka/szturm-sluzb-na-warmii-rozbili-gang-handlarze-i-kibole-za-kratami-12')" tabindex="-1" aria-hidden="true">
           <div class="story-thumb-wrap">
             <div class="thumb-fallback" aria-hidden="true"><span class="thumb-fallback-label">Gospodarka</span><span class="thumb-fallback-mark">V</span></div>
-            <img src="../../../media/topic-retail-2.jpg" alt="Szturm służb na Warmii. Rozbili gang, handlarze i kibole za kratami (12 osób)" class="story-thumb" loading="lazy" onerror="this.parentElement.classList.add('no-thumb');this.remove()" />
+            <img src="../../../media/topic-retail-3.jpg" alt="Szturm służb na Warmii. Rozbili gang, handlarze i kibole za kratami (12 osób)" class="story-thumb" loading="lazy" onerror="this.parentElement.classList.add('no-thumb');this.remove()" />
           </div>
         </a>
         <div class="story-body">
@@ -504,9 +511,9 @@
   </footer>
 
   <script>window.VERITY_BASE="../../../";window.VERITY_INITIAL_ARTICLE_URL="/Polska/Gospodarka/slowa-papieza-do-polakow-na-placu-swietego-piotra-mile-widziane";window.VERITY_CANONICAL_ORIGIN="https://hygrisxx.github.io/verity-";</script>
-  <script src="../../../app.js?v=fd0891d2"></script>
+  <script src="../../../app.js?v=bedc284d"></script>
   <script src="../../../community.js?v=c41b5d36" defer></script>
-  <script src="../../../weather.js?v=23447f76" defer></script>
+  <script src="../../../weather.js?v=e9b3ea41" defer></script>
   
   
   

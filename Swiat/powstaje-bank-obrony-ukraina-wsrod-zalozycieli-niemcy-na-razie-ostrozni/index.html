@@ -143,7 +143,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,600&display=swap" />
-  <link rel="stylesheet" href="../../styles.css?v=9b5a8f92" />
+  <link rel="stylesheet" href="../../styles.css?v=d7f8864e" />
 </head>
 <body>
   <div id="readingProgress" class="reading-progress" aria-hidden="true"></div>
@@ -212,6 +212,7 @@
           <a class="path-chip" data-path="/Polska/Polityka" href="../../Polska/Polityka/" onclick="return selectPathLink(event, '/Polska/Polityka')">Polityka</a>
           <a class="path-chip" data-path="/Polska/Energetyka" href="../../Polska/Energetyka/" onclick="return selectPathLink(event, '/Polska/Energetyka')">Energetyka</a>
           <div class="path-region-group"><a class="path-chip" data-path="/Polska/Regiony" href="../../Polska/Regiony/" onclick="return selectPathLink(event, '/Polska/Regiony')">Regiony</a><button type="button" id="regionsToggleBtn" class="regions-toggle" onclick="toggleRegionsDrawer()" aria-expanded="false" aria-controls="regionsDrawer" title="Wybierz dowolne z 16 województw Polski">16 woj. <span class="regions-caret" aria-hidden="true">▾</span></button></div>
+          <a class="path-chip" data-path="/Polska/Wschod" href="../../Polska/Wschod/" onclick="return selectPathLink(event, '/Polska/Wschod')" title="Wiadomości dla Polaków na Wschodzie (Wilno, Lwów, Grodno)">Wschód</a>
           <span class="path-divider" aria-hidden="true">|</span>
           <a class="path-chip active" data-path="/Swiat" href="../../Swiat/" onclick="return selectPathLink(event, '/Swiat')">Świat</a>
           <a class="path-chip" data-path="/Sport" href="../../Sport/" onclick="return selectPathLink(event, '/Sport')">Sport</a>
@@ -251,10 +252,16 @@
         <a class="region-drawer-item" data-region-link="/Polska/Regiony/Wielkopolskie" href="../../Polska/Regiony/Wielkopolskie/" onclick="toggleRegionsDrawer(false); return selectPathLink(event, '/Polska/Regiony/Wielkopolskie')"><span class="region-dot" style="--h:350" aria-hidden="true"></span><span>Wielkopolskie</span></a>
         <a class="region-drawer-item" data-region-link="/Polska/Regiony/Zachodniopomorskie" href="../../Polska/Regiony/Zachodniopomorskie/" onclick="toggleRegionsDrawer(false); return selectPathLink(event, '/Polska/Regiony/Zachodniopomorskie')"><span class="region-dot" style="--h:188" aria-hidden="true"></span><span>Zachodniopomorskie</span></a>
       </div>
+      <div class="regions-drawer-foot">
+        <a class="region-drawer-east" data-region-link="/Polska/Wschod" href="../../Polska/Wschod/" onclick="toggleRegionsDrawer(false); return selectPathLink(event, '/Polska/Wschod')">
+          <span class="region-dot" style="--h:342" aria-hidden="true"></span>
+          <span><strong>Polacy na Wschodzie</strong> — wiadomości z Wilna, Lwowa, Grodna, Wołynia i Żytomierza →</span>
+        </a>
+      </div>
     </div>
     </div>
   </header>
-  <div class="market-ticker" role="region" aria-label="Notowania rynkowe"><div class="container market-ticker-inner"><div class="ticker-track"><span class="ticker-pill"><span class="tk-lbl">EUR/PLN</span><span class="tk-val">4.45</span><span class="mkt-chg chg-down">▼ -0.47%</span></span><span class="ticker-pill"><span class="tk-lbl">USD/PLN</span><span class="tk-val">4.08</span><span class="mkt-chg chg-down">▼ -0.61%</span></span><span class="ticker-pill"><span class="tk-lbl">NOK/PLN</span><span class="tk-val">0.42</span><span class="mkt-chg chg-down">▼ -0.22%</span></span><span class="ticker-pill"><span class="tk-lbl">CHF/PLN</span><span class="tk-val">4.86</span><span class="mkt-chg chg-down">▼ -0.57%</span></span><span class="ticker-pill"><span class="tk-lbl">WIG20</span><span class="tk-val">4 195</span><span class="mkt-chg chg-up">▲ +2.16%</span></span><span class="ticker-pill"><span class="tk-lbl">S&amp;P 500</span><span class="tk-val">7 407</span><span class="mkt-chg chg-up">▲ +0.84%</span></span><span class="ticker-pill"><span class="tk-lbl">OBX Oslo</span><span class="tk-val">2 019</span><span class="mkt-chg chg-up">▲ +1.15%</span></span><span class="ticker-pill"><span class="tk-lbl">BTC</span><span class="tk-val">$60 619</span><span class="mkt-chg chg-up">▲ +3.01%</span></span></div><a class="ticker-more" href="../../rynki/" onclick="return fixFileHref(event)"><span class="tk-more-full">Wszystkie notowania →</span><span class="tk-more-short">Rynki →</span></a></div></div>
+  <div class="market-ticker" role="region" aria-label="Notowania rynkowe"><div class="container market-ticker-inner"><div class="ticker-track"><span class="ticker-pill"><span class="tk-lbl">EUR/PLN</span><span class="tk-val">4.45</span><span class="mkt-chg chg-down">▼ -0.47%</span></span><span class="ticker-pill"><span class="tk-lbl">USD/PLN</span><span class="tk-val">4.08</span><span class="mkt-chg chg-down">▼ -0.61%</span></span><span class="ticker-pill"><span class="tk-lbl">NOK/PLN</span><span class="tk-val">0.42</span><span class="mkt-chg chg-down">▼ -0.22%</span></span><span class="ticker-pill"><span class="tk-lbl">CHF/PLN</span><span class="tk-val">4.86</span><span class="mkt-chg chg-down">▼ -0.57%</span></span><span class="ticker-pill"><span class="tk-lbl">WIG20</span><span class="tk-val">4 195</span><span class="mkt-chg chg-up">▲ +2.16%</span></span><span class="ticker-pill"><span class="tk-lbl">S&amp;P 500</span><span class="tk-val">7 403</span><span class="mkt-chg chg-up">▲ +0.80%</span></span><span class="ticker-pill"><span class="tk-lbl">OBX Oslo</span><span class="tk-val">2 019</span><span class="mkt-chg chg-up">▲ +1.15%</span></span><span class="ticker-pill"><span class="tk-lbl">BTC</span><span class="tk-val">$60 334</span><span class="mkt-chg chg-up">▲ +3.02%</span></span></div><a class="ticker-more" href="../../rynki/" onclick="return fixFileHref(event)"><span class="tk-more-full">Wszystkie notowania →</span><span class="tk-more-short">Rynki →</span></a></div></div>
 
   <main class="container main-content">
     <section id="viewPublic">
@@ -279,9 +286,9 @@
           <figure class="article-hero-figure">
           <div class="article-hero-wrap">
             <div class="thumb-fallback" aria-hidden="true"><span class="thumb-fallback-label">Świat</span><span class="thumb-fallback-mark">V</span></div>
-            <img src="../../media/world-ukraine-2.jpg" alt="Powstaje bank obrony. Ukraina wśród założycieli, Niemcy na razie ostrożni (100 mld)" class="article-hero-img" loading="eager" onerror="this.closest('.article-hero-figure')?.remove()" />
+            <img src="../../media/world-germany-2.jpg" alt="Powstaje bank obrony. Ukraina wśród założycieli, Niemcy na razie ostrożni (100 mld)" class="article-hero-img" loading="eager" onerror="this.closest('.article-hero-figure')?.remove()" />
           </div>
-          <figcaption class="article-hero-caption">Fot. ilustracyjne: spoilt.exile (CC BY-SA 2.0, Wikimedia Commons) · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">Licencja CC BY-SA 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:%D0%9D%D0%BE%D1%87%D0%BD%D0%BE%D0%B9_%D0%9F%D0%BE%D0%B4%D0%BE%D0%BB_Podil_at_night_(49530393651).jpg" target="_blank" rel="noopener noreferrer">Źródło zdjęcia ↗</a></figcaption>
+          <figcaption class="article-hero-caption">Fot. ilustracyjne: Daniel Schwen (CC BY-SA 4.0, Wikimedia Commons) · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">Licencja CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Reichstag_pano.jpg" target="_blank" rel="noopener noreferrer">Źródło zdjęcia ↗</a></figcaption>
         </figure>
           <div class="facts-strip"><div class="fact-box"><div class="fact-label">Liczba źródeł</div><div class="fact-val">2 redakcje</div></div><div class="fact-box"><div class="fact-label">Kategoria</div><div class="fact-val">/<wbr>Swiat</div></div><div class="fact-box"><div class="fact-label">Główne źródło</div><div class="fact-val">Biznes Interia</div></div><div class="fact-box"><div class="fact-label">Weryfikacja</div><div class="fact-val">Potwierdzone (2 źródła)</div></div></div>
           
@@ -360,36 +367,36 @@
         </aside>
       </div>
       
-      <section class="related"><h2>Czytaj dalej</h2><div class="cards-grid"><article class="cat" style="--h:265" data-id="370492781">
+      <section class="related"><h2>Czytaj dalej</h2><div class="cards-grid"><article class="cat" style="--h:265" data-id="743468763">
       <div class="story-card">
-        <a class="card-media-link" href="../../Swiat/nie-zyje-michael-caine-aktor-mial-93-lata/" onclick="return openArticleLink(event, 370492781, '/Swiat/nie-zyje-michael-caine-aktor-mial-93-lata')" tabindex="-1" aria-hidden="true">
+        <a class="card-media-link" href="../../Swiat/rosjanie-ponownie-uderzyli-w-brytyjskiego-giganta-drugi-raz-od-wrzesnia/" onclick="return openArticleLink(event, 743468763, '/Swiat/rosjanie-ponownie-uderzyli-w-brytyjskiego-giganta-drugi-raz-od-wrzesnia')" tabindex="-1" aria-hidden="true">
           <div class="story-thumb-wrap">
             <div class="thumb-fallback" aria-hidden="true"><span class="thumb-fallback-label">Świat</span><span class="thumb-fallback-mark">V</span></div>
-            <img src="../../media/topic-energy.jpg" alt="Nie żyje Michael Caine. Aktor miał 93 lata" class="story-thumb" loading="lazy" onerror="this.parentElement.classList.add('no-thumb');this.remove()" />
+            <img src="../../media/world-ukraine-3.jpg" alt="Rosjanie ponownie uderzyli w brytyjskiego giganta. Drugi raz od września" class="story-thumb" loading="lazy" onerror="this.parentElement.classList.add('no-thumb');this.remove()" />
           </div>
         </a>
         <div class="story-body">
-          <div class="story-top"><span class="cat-badge">Świat</span><span class="story-date">01.12.2026, 17:52</span></div>
-          <h2 class="story-title"><a class="story-title-link" href="../../Swiat/nie-zyje-michael-caine-aktor-mial-93-lata/" onclick="return openArticleLink(event, 370492781, '/Swiat/nie-zyje-michael-caine-aktor-mial-93-lata')">Nie żyje Michael Caine. Aktor miał 93 lata</a></h2>
-          <p class="story-lede">Informację o śmierci dwukrotnego laureata Oscara i ikony brytyjskiego kina przekazano w wydanym przez rodzinę oświadczeniu.</p>
-          <div class="story-chips"><span class="chip" title="Liczba źródeł">8 redakcji</span><span class="chip" title="Kategoria">/Swiat</span></div>
-          <div class="story-foot"><span class="meter ok"><span class="meter-bar"><span class="meter-fill" style="width:98%"></span></span>98% zgodności</span><span>8 źródeł · 2 min</span></div>
+          <div class="story-top"><span class="cat-badge">Świat</span><span class="story-date">01.12.2026, 18:19</span></div>
+          <h2 class="story-title"><a class="story-title-link" href="../../Swiat/rosjanie-ponownie-uderzyli-w-brytyjskiego-giganta-drugi-raz-od-wrzesnia/" onclick="return openArticleLink(event, 743468763, '/Swiat/rosjanie-ponownie-uderzyli-w-brytyjskiego-giganta-drugi-raz-od-wrzesnia')">Rosjanie ponownie uderzyli w brytyjskiego giganta. Drugi raz od września</a></h2>
+          <p class="story-lede">Rosja uderza w zaplecze ukraińskich firm Jak podaje portal suspilne.media, w nocy z niedzielę na poniedziałek, rosyjskie siły uderzyły w przedsiębiorstwo przemysłowe w Pryłukach w obwodzie czernihowskim.</p>
+          <div class="story-chips"><span class="chip" title="Liczba źródeł">2 redakcje</span><span class="chip" title="Kategoria">/Swiat</span></div>
+          <div class="story-foot"><span class="meter ok"><span class="meter-bar"><span class="meter-fill" style="width:92%"></span></span>92% zgodności</span><span>2 źródła · 1 min</span></div>
         </div>
       </div>
-    </article><article class="cat" style="--h:265" data-id="1998761493">
+    </article><article class="cat" style="--h:265" data-id="272552136">
       <div class="story-card">
-        <a class="card-media-link" href="../../Swiat/ford-zamyka-produkcje-samochodow-w-niemczech-2300-osob-do-zwolnienia/" onclick="return openArticleLink(event, 1998761493, '/Swiat/ford-zamyka-produkcje-samochodow-w-niemczech-2300-osob-do-zwolnienia')" tabindex="-1" aria-hidden="true">
+        <a class="card-media-link" href="../../Swiat/bialorusini-masowo-zasilaja-armie-putina-ukraina-ujawnia-skale-zjawiska/" onclick="return openArticleLink(event, 272552136, '/Swiat/bialorusini-masowo-zasilaja-armie-putina-ukraina-ujawnia-skale-zjawiska')" tabindex="-1" aria-hidden="true">
           <div class="story-thumb-wrap">
             <div class="thumb-fallback" aria-hidden="true"><span class="thumb-fallback-label">Świat</span><span class="thumb-fallback-mark">V</span></div>
-            <img src="../../media/world-germany.jpg" alt="Ford zamyka produkcję samochodów w Niemczech. 2300 osób do zwolnienia" class="story-thumb" loading="lazy" onerror="this.parentElement.classList.add('no-thumb');this.remove()" />
+            <img src="../../media/world-ukraine.jpg" alt="Białorusini masowo zasilają armię Putina. Ukraina ujawnia skalę zjawiska" class="story-thumb" loading="lazy" onerror="this.parentElement.classList.add('no-thumb');this.remove()" />
           </div>
         </a>
         <div class="story-body">
-          <div class="story-top"><span class="cat-badge">Świat</span><span class="story-date">01.12.2026, 15:06</span></div>
-          <h2 class="story-title"><a class="story-title-link" href="../../Swiat/ford-zamyka-produkcje-samochodow-w-niemczech-2300-osob-do-zwolnienia/" onclick="return openArticleLink(event, 1998761493, '/Swiat/ford-zamyka-produkcje-samochodow-w-niemczech-2300-osob-do-zwolnienia')">Ford zamyka produkcję samochodów w Niemczech. 2300 osób do zwolnienia</a></h2>
-          <p class="story-lede">Po niemal stu latach działalności Ford Motor Co. zakończy montaż samochodów osobowych w swojej historycznej fabryce w Kolonii.</p>
-          <div class="story-chips"><span class="chip" title="Liczba źródeł">9 redakcji</span><span class="chip" title="Kategoria">/Swiat</span></div>
-          <div class="story-foot"><span class="meter ok"><span class="meter-bar"><span class="meter-fill" style="width:98%"></span></span>98% zgodności</span><span>9 źródeł · 2 min</span></div>
+          <div class="story-top"><span class="cat-badge">Świat</span><span class="story-date">01.12.2026, 18:19</span></div>
+          <h2 class="story-title"><a class="story-title-link" href="../../Swiat/bialorusini-masowo-zasilaja-armie-putina-ukraina-ujawnia-skale-zjawiska/" onclick="return openArticleLink(event, 272552136, '/Swiat/bialorusini-masowo-zasilaja-armie-putina-ukraina-ujawnia-skale-zjawiska')">Białorusini masowo zasilają armię Putina. Ukraina ujawnia skalę zjawiska</a></h2>
+          <p class="story-lede">Coraz więcej Białorusinów trafia do rosyjskiej armii, a rekordowa liczba dostała się w tym roku do ukraińskiej niewoli.</p>
+          <div class="story-chips"><span class="chip" title="Liczba źródeł">3 redakcje</span><span class="chip" title="Kategoria">/Swiat</span></div>
+          <div class="story-foot"><span class="meter ok"><span class="meter-bar"><span class="meter-fill" style="width:96%"></span></span>96% zgodności</span><span>3 źródła · 1 min</span></div>
         </div>
       </div>
     </article></div></section>
@@ -438,9 +445,9 @@
   </footer>
 
   <script>window.VERITY_BASE="../../";window.VERITY_INITIAL_ARTICLE_URL="/Swiat/powstaje-bank-obrony-ukraina-wsrod-zalozycieli-niemcy-na-razie-ostrozni";window.VERITY_CANONICAL_ORIGIN="https://hygrisxx.github.io/verity-";</script>
-  <script src="../../app.js?v=fd0891d2"></script>
+  <script src="../../app.js?v=bedc284d"></script>
   <script src="../../community.js?v=c41b5d36" defer></script>
-  <script src="../../weather.js?v=23447f76" defer></script>
+  <script src="../../weather.js?v=e9b3ea41" defer></script>
   
   
   

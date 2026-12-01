@@ -287,8 +287,9 @@
         el.classList.toggle('is-active', el.getAttribute('data-city') === name);
       });
 
+      const regionLabel = c.region_label || c.voivodeship || '';
       const regionLink = c.region_href
-        ? `<a class="wd-region-link" href="${esc(c.region_href)}" onclick="return fixFileHref(event)">Wiadomości: ${esc(c.voivodeship)} →</a>`
+        ? `<a class="wd-region-link" href="${esc(c.region_href)}" onclick="return fixFileHref(event)">Wiadomości: ${esc(regionLabel)} →</a>`
         : '';
 
       detail.innerHTML =

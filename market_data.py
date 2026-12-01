@@ -52,25 +52,34 @@ YAHOO_SYMBOLS = {
     ],
 }
 
-# 16 miast wojewódzkich (nazwa stacji IMGW lub współrzędne Open-Meteo jako fallback) + Oslo
+# 16 miast wojewódzkich (IMGW-PIB) + 8 miast Polaków na Wschodzie (Open-Meteo) + Oslo
 WEATHER_CITIES = [
-    {"city": "Warszawa", "voivodeship": "Mazowieckie", "imgw": "Warszawa", "lat": 52.23, "lon": 21.01},
-    {"city": "Kraków", "voivodeship": "Małopolskie", "imgw": "Kraków", "lat": 50.06, "lon": 19.94},
-    {"city": "Wrocław", "voivodeship": "Dolnośląskie", "imgw": "Wrocław", "lat": 51.11, "lon": 17.04},
-    {"city": "Poznań", "voivodeship": "Wielkopolskie", "imgw": "Poznań", "lat": 52.41, "lon": 16.93},
-    {"city": "Gdańsk", "voivodeship": "Pomorskie", "imgw": "Gdańsk", "lat": 54.35, "lon": 18.65},
-    {"city": "Łódź", "voivodeship": "Łódzkie", "imgw": "Łódź", "lat": 51.76, "lon": 19.46},
-    {"city": "Katowice", "voivodeship": "Śląskie", "imgw": "Katowice", "lat": 50.26, "lon": 19.03},
-    {"city": "Szczecin", "voivodeship": "Zachodniopomorskie", "imgw": "Szczecin", "lat": 53.43, "lon": 14.55},
-    {"city": "Lublin", "voivodeship": "Lubelskie", "imgw": "Lublin", "lat": 51.25, "lon": 22.57},
-    {"city": "Białystok", "voivodeship": "Podlaskie", "imgw": "Białystok", "lat": 53.13, "lon": 23.16},
-    {"city": "Rzeszów", "voivodeship": "Podkarpackie", "imgw": "Rzeszów", "lat": 50.04, "lon": 22.00},
-    {"city": "Kielce", "voivodeship": "Świętokrzyskie", "imgw": "Kielce", "lat": 50.87, "lon": 20.63},
-    {"city": "Olsztyn", "voivodeship": "Warmińsko-Mazurskie", "imgw": "Olsztyn", "lat": 53.78, "lon": 20.49},
-    {"city": "Opole", "voivodeship": "Opolskie", "imgw": "Opole", "lat": 50.67, "lon": 17.92},
-    {"city": "Toruń", "voivodeship": "Kujawsko-Pomorskie", "imgw": "Toruń", "lat": 53.01, "lon": 18.60},
-    {"city": "Zielona Góra", "voivodeship": "Lubuskie", "imgw": "Zielona Góra", "lat": 51.94, "lon": 15.51},
-    {"city": "Oslo", "voivodeship": "Norwegia", "imgw": None, "lat": 59.91, "lon": 10.75},
+    {"city": "Warszawa", "voivodeship": "Mazowieckie", "group": "pl", "imgw": "Warszawa", "lat": 52.23, "lon": 21.01},
+    {"city": "Kraków", "voivodeship": "Małopolskie", "group": "pl", "imgw": "Kraków", "lat": 50.06, "lon": 19.94},
+    {"city": "Wrocław", "voivodeship": "Dolnośląskie", "group": "pl", "imgw": "Wrocław", "lat": 51.11, "lon": 17.04},
+    {"city": "Poznań", "voivodeship": "Wielkopolskie", "group": "pl", "imgw": "Poznań", "lat": 52.41, "lon": 16.93},
+    {"city": "Gdańsk", "voivodeship": "Pomorskie", "group": "pl", "imgw": "Gdańsk", "lat": 54.35, "lon": 18.65},
+    {"city": "Łódź", "voivodeship": "Łódzkie", "group": "pl", "imgw": "Łódź", "lat": 51.76, "lon": 19.46},
+    {"city": "Katowice", "voivodeship": "Śląskie", "group": "pl", "imgw": "Katowice", "lat": 50.26, "lon": 19.03},
+    {"city": "Szczecin", "voivodeship": "Zachodniopomorskie", "group": "pl", "imgw": "Szczecin", "lat": 53.43, "lon": 14.55},
+    {"city": "Lublin", "voivodeship": "Lubelskie", "group": "pl", "imgw": "Lublin", "lat": 51.25, "lon": 22.57},
+    {"city": "Białystok", "voivodeship": "Podlaskie", "group": "pl", "imgw": "Białystok", "lat": 53.13, "lon": 23.16},
+    {"city": "Rzeszów", "voivodeship": "Podkarpackie", "group": "pl", "imgw": "Rzeszów", "lat": 50.04, "lon": 22.00},
+    {"city": "Kielce", "voivodeship": "Świętokrzyskie", "group": "pl", "imgw": "Kielce", "lat": 50.87, "lon": 20.63},
+    {"city": "Olsztyn", "voivodeship": "Warmińsko-Mazurskie", "group": "pl", "imgw": "Olsztyn", "lat": 53.78, "lon": 20.49},
+    {"city": "Opole", "voivodeship": "Opolskie", "group": "pl", "imgw": "Opole", "lat": 50.67, "lon": 17.92},
+    {"city": "Toruń", "voivodeship": "Kujawsko-Pomorskie", "group": "pl", "imgw": "Toruń", "lat": 53.01, "lon": 18.60},
+    {"city": "Zielona Góra", "voivodeship": "Lubuskie", "group": "pl", "imgw": "Zielona Góra", "lat": 51.94, "lon": 15.51},
+    # Polacy na Wschodzie (historyczne regiony poza granicami RP)
+    {"city": "Wilno", "voivodeship": "Wileńszczyzna (Litwa)", "group": "east", "imgw": None, "lat": 54.69, "lon": 25.28},
+    {"city": "Grodno", "voivodeship": "Grodzieńszczyzna (Białoruś)", "group": "east", "imgw": None, "lat": 53.67, "lon": 23.83},
+    {"city": "Brześć", "voivodeship": "Polesie (Białoruś)", "group": "east", "imgw": None, "lat": 52.10, "lon": 23.70},
+    {"city": "Pińsk", "voivodeship": "Polesie (Białoruś)", "group": "east", "imgw": None, "lat": 52.11, "lon": 26.10},
+    {"city": "Łuck", "voivodeship": "Wołyń (Ukraina)", "group": "east", "imgw": None, "lat": 50.75, "lon": 25.33},
+    {"city": "Lwów", "voivodeship": "Ziemia Lwowska (Ukraina)", "group": "east", "imgw": None, "lat": 49.84, "lon": 24.03},
+    {"city": "Tarnopol", "voivodeship": "Podole (Ukraina)", "group": "east", "imgw": None, "lat": 49.55, "lon": 25.59},
+    {"city": "Żytomierz", "voivodeship": "Żytomierszczyzna (Ukraina)", "group": "east", "imgw": None, "lat": 50.25, "lon": 28.66},
+    {"city": "Oslo", "voivodeship": "Norwegia", "group": "world", "imgw": None, "lat": 59.91, "lon": 10.75},
 ]
 
 
@@ -250,6 +259,7 @@ def _fetch_open_meteo_city(city_spec: dict, timeout: int = 6) -> dict | None:
     return {
         "city": city_spec["city"],
         "voivodeship": city_spec["voivodeship"],
+        "group": city_spec.get("group", "pl"),
         "lat": city_spec["lat"],
         "lon": city_spec["lon"],
         "temp_c": temp_c,
@@ -264,7 +274,7 @@ def _fetch_open_meteo_city(city_spec: dict, timeout: int = 6) -> dict | None:
 
 
 def fetch_weather(timeout: int = 8) -> dict:
-    """Pobiera aktualną pogodę z IMGW-PIB (dane publiczne) dla 16 miast wojewódzkich + Open-Meteo dla Oslo/braków."""
+    """Pobiera aktualną pogodę z IMGW-PIB (16 miast wojewódzkich) + Open-Meteo (Polacy na Wschodzie, Oslo, fallback)."""
     imgw_by_name = {}
     try:
         rows = _fetch_json("https://danepubliczne.imgw.pl/api/data/synop", timeout=timeout)
@@ -293,6 +303,7 @@ def fetch_weather(timeout: int = 8) -> dict:
                 cities_out.append({
                     "city": spec["city"],
                     "voivodeship": spec["voivodeship"],
+                    "group": spec.get("group", "pl"),
                     "lat": spec["lat"],
                     "lon": spec["lon"],
                     "temp_c": temp_c,
@@ -310,13 +321,17 @@ def fetch_weather(timeout: int = 8) -> dict:
                 pass
         missing_for_om.append(spec)
 
-    for spec in missing_for_om:
-        try:
-            om = _fetch_open_meteo_city(spec, timeout=min(timeout, 6))
-            if om:
-                cities_out.append(om)
-        except (urllib.error.URLError, urllib.error.HTTPError, ValueError, TimeoutError, OSError):
-            continue
+    if missing_for_om:
+        om_timeout = min(timeout, 6)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=min(8, len(missing_for_om))) as ex:
+            futs = [ex.submit(_fetch_open_meteo_city, spec, om_timeout) for spec in missing_for_om]
+            for fut in futs:
+                try:
+                    om = fut.result()
+                    if om:
+                        cities_out.append(om)
+                except (urllib.error.URLError, urllib.error.HTTPError, ValueError, TimeoutError, OSError):
+                    continue
 
     order = {s["city"]: i for i, s in enumerate(WEATHER_CITIES)}
     cities_out.sort(key=lambda x: order.get(x["city"], 999))

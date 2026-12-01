@@ -1,5 +1,5 @@
 {
-  "updated_iso": "2026-12-01T17:51:02+00:00",
+  "updated_iso": "2026-12-01T18:09:57+00:00",
   "currencies": {
     "effective_date": "2026-12-01",
     "table_no": "233/A/NBP/2026",
@@ -152,8 +152,8 @@
       "name": "S&P 500",
       "market": "USA",
       "unit": "pkt",
-      "price": 7406.66,
-      "change_pct": 0.84,
+      "price": 7403.48,
+      "change_pct": 0.8,
       "history": [
         6910.39,
         7237.17,
@@ -161,7 +161,7 @@
         7182.78,
         7297.49,
         7344.73,
-        7406.66
+        7403.48
       ]
     },
     {
@@ -169,8 +169,8 @@
       "name": "NASDAQ",
       "market": "USA",
       "unit": "pkt",
-      "price": 24785.34,
-      "change_pct": 1.25,
+      "price": 24756.66,
+      "change_pct": 1.13,
       "history": [
         22617.73,
         24089.56,
@@ -178,7 +178,7 @@
         23585.8,
         24129.5,
         24479.21,
-        24785.34
+        24756.66
       ]
     },
     {
@@ -343,8 +343,8 @@
       "name": "Złoto",
       "market": "COMEX",
       "unit": "USD/oz",
-      "price": 3629.8,
-      "change_pct": -0.98,
+      "price": 3622.1,
+      "change_pct": -1.19,
       "history": [
         3515.4,
         3651.4,
@@ -352,7 +352,7 @@
         3535.8,
         3639.6,
         3665.8,
-        3629.8
+        3622.1
       ]
     },
     {
@@ -360,8 +360,8 @@
       "name": "Ropa Brent",
       "market": "ICE",
       "unit": "USD/bbl",
-      "price": 91.81,
-      "change_pct": -4.02,
+      "price": 91.83,
+      "change_pct": -4.0,
       "history": [
         92.57,
         89.37,
@@ -369,7 +369,7 @@
         94.61,
         95.44,
         95.66,
-        91.81
+        91.83
       ]
     },
     {
@@ -377,8 +377,8 @@
       "name": "Srebro",
       "market": "COMEX",
       "unit": "USD/oz",
-      "price": 43.34,
-      "change_pct": 0.99,
+      "price": 43.2,
+      "change_pct": 0.65,
       "history": [
         41.03,
         43.15,
@@ -386,7 +386,7 @@
         40.05,
         43.17,
         42.92,
-        43.35
+        43.2
       ]
     }
   ],
@@ -394,16 +394,16 @@
     {
       "symbol": "BTC",
       "name": "Bitcoin",
-      "price_usd": 60619.0,
-      "price_pln": 247724.0,
-      "change_pct": 3.01
+      "price_usd": 60334.0,
+      "price_pln": 246482.0,
+      "change_pct": 3.02
     },
     {
       "symbol": "ETH",
       "name": "Ethereum",
-      "price_usd": 1687.92,
-      "price_pln": 6897.8,
-      "change_pct": 2.93
+      "price_usd": 1678.11,
+      "price_pln": 6855.57,
+      "change_pct": 2.44
     }
   ],
   "weather": {
@@ -412,6 +412,7 @@
       {
         "city": "Warszawa",
         "voivodeship": "Mazowieckie",
+        "group": "pl",
         "lat": 52.23,
         "lon": 21.01,
         "temp_c": -3.8,
@@ -427,6 +428,7 @@
       {
         "city": "Kraków",
         "voivodeship": "Małopolskie",
+        "group": "pl",
         "lat": 50.06,
         "lon": 19.94,
         "temp_c": -8.1,
@@ -442,6 +444,7 @@
       {
         "city": "Wrocław",
         "voivodeship": "Dolnośląskie",
+        "group": "pl",
         "lat": 51.11,
         "lon": 17.04,
         "temp_c": -5.2,
@@ -457,6 +460,7 @@
       {
         "city": "Poznań",
         "voivodeship": "Wielkopolskie",
+        "group": "pl",
         "lat": 52.41,
         "lon": 16.93,
         "temp_c": 0.5,
@@ -472,6 +476,7 @@
       {
         "city": "Gdańsk",
         "voivodeship": "Pomorskie",
+        "group": "pl",
         "lat": 54.35,
         "lon": 18.65,
         "temp_c": -0.2,
@@ -487,6 +492,7 @@
       {
         "city": "Łódź",
         "voivodeship": "Łódzkie",
+        "group": "pl",
         "lat": 51.76,
         "lon": 19.46,
         "temp_c": -3.5,
@@ -502,6 +508,7 @@
       {
         "city": "Katowice",
         "voivodeship": "Śląskie",
+        "group": "pl",
         "lat": 50.26,
         "lon": 19.03,
         "temp_c": -5.6,
@@ -517,6 +524,7 @@
       {
         "city": "Szczecin",
         "voivodeship": "Zachodniopomorskie",
+        "group": "pl",
         "lat": 53.43,
         "lon": 14.55,
         "temp_c": 2.9,
@@ -532,6 +540,7 @@
       {
         "city": "Lublin",
         "voivodeship": "Lubelskie",
+        "group": "pl",
         "lat": 51.25,
         "lon": 22.57,
         "temp_c": -4.7,
@@ -547,6 +556,7 @@
       {
         "city": "Białystok",
         "voivodeship": "Podlaskie",
+        "group": "pl",
         "lat": 53.13,
         "lon": 23.16,
         "temp_c": -5.1,
@@ -562,6 +572,7 @@
       {
         "city": "Rzeszów",
         "voivodeship": "Podkarpackie",
+        "group": "pl",
         "lat": 50.04,
         "lon": 22.0,
         "temp_c": -5.1,
@@ -577,6 +588,7 @@
       {
         "city": "Kielce",
         "voivodeship": "Świętokrzyskie",
+        "group": "pl",
         "lat": 50.87,
         "lon": 20.63,
         "temp_c": -6.9,
@@ -592,6 +604,7 @@
       {
         "city": "Olsztyn",
         "voivodeship": "Warmińsko-Mazurskie",
+        "group": "pl",
         "lat": 53.78,
         "lon": 20.49,
         "temp_c": -1.5,
@@ -607,6 +620,7 @@
       {
         "city": "Opole",
         "voivodeship": "Opolskie",
+        "group": "pl",
         "lat": 50.67,
         "lon": 17.92,
         "temp_c": -4.5,
@@ -622,6 +636,7 @@
       {
         "city": "Toruń",
         "voivodeship": "Kujawsko-Pomorskie",
+        "group": "pl",
         "lat": 53.01,
         "lon": 18.6,
         "temp_c": 0.1,
@@ -637,6 +652,7 @@
       {
         "city": "Zielona Góra",
         "voivodeship": "Lubuskie",
+        "group": "pl",
         "lat": 51.94,
         "lon": 15.51,
         "temp_c": -1.2,
@@ -650,8 +666,129 @@
         "source": "IMGW-PIB"
       },
       {
+        "city": "Wilno",
+        "voivodeship": "Wileńszczyzna (Litwa)",
+        "group": "east",
+        "lat": 54.69,
+        "lon": 25.28,
+        "temp_c": -3.7,
+        "wind_kmh": 13.0,
+        "pressure_hpa": 1020.5,
+        "humidity_pct": 83,
+        "precip_mm": 0.0,
+        "condition_key": "cloud",
+        "condition": "Pochmurno",
+        "source": "Open-Meteo (CC BY 4.0)"
+      },
+      {
+        "city": "Grodno",
+        "voivodeship": "Grodzieńszczyzna (Białoruś)",
+        "group": "east",
+        "lat": 53.67,
+        "lon": 23.83,
+        "temp_c": -3.4,
+        "wind_kmh": 11.5,
+        "pressure_hpa": 1022.1,
+        "humidity_pct": 81,
+        "precip_mm": 0.0,
+        "condition_key": "cloud",
+        "condition": "Pochmurno",
+        "source": "Open-Meteo (CC BY 4.0)"
+      },
+      {
+        "city": "Brześć",
+        "voivodeship": "Polesie (Białoruś)",
+        "group": "east",
+        "lat": 52.1,
+        "lon": 23.7,
+        "temp_c": -5.4,
+        "wind_kmh": 7.9,
+        "pressure_hpa": 1017.4,
+        "humidity_pct": 77,
+        "precip_mm": 0.0,
+        "condition_key": "frost",
+        "condition": "Bezchmurnie, mróz",
+        "source": "Open-Meteo (CC BY 4.0)"
+      },
+      {
+        "city": "Pińsk",
+        "voivodeship": "Polesie (Białoruś)",
+        "group": "east",
+        "lat": 52.11,
+        "lon": 26.1,
+        "temp_c": -6.8,
+        "wind_kmh": 7.6,
+        "pressure_hpa": 1017.8,
+        "humidity_pct": 77,
+        "precip_mm": 0.0,
+        "condition_key": "frost",
+        "condition": "Bezchmurnie, mróz",
+        "source": "Open-Meteo (CC BY 4.0)"
+      },
+      {
+        "city": "Łuck",
+        "voivodeship": "Wołyń (Ukraina)",
+        "group": "east",
+        "lat": 50.75,
+        "lon": 25.33,
+        "temp_c": -5.6,
+        "wind_kmh": 9.7,
+        "pressure_hpa": 1013.5,
+        "humidity_pct": 70,
+        "precip_mm": 0.0,
+        "condition_key": "cloud",
+        "condition": "Pochmurno",
+        "source": "Open-Meteo (CC BY 4.0)"
+      },
+      {
+        "city": "Lwów",
+        "voivodeship": "Ziemia Lwowska (Ukraina)",
+        "group": "east",
+        "lat": 49.84,
+        "lon": 24.03,
+        "temp_c": -6.5,
+        "wind_kmh": 10.8,
+        "pressure_hpa": 1000.4,
+        "humidity_pct": 65,
+        "precip_mm": 0.0,
+        "condition_key": "frost",
+        "condition": "Bezchmurnie, mróz",
+        "source": "Open-Meteo (CC BY 4.0)"
+      },
+      {
+        "city": "Tarnopol",
+        "voivodeship": "Podole (Ukraina)",
+        "group": "east",
+        "lat": 49.55,
+        "lon": 25.59,
+        "temp_c": -7.4,
+        "wind_kmh": 5.2,
+        "pressure_hpa": 996.6,
+        "humidity_pct": 78,
+        "precip_mm": 0.0,
+        "condition_key": "frost",
+        "condition": "Bezchmurnie, mróz",
+        "source": "Open-Meteo (CC BY 4.0)"
+      },
+      {
+        "city": "Żytomierz",
+        "voivodeship": "Żytomierszczyzna (Ukraina)",
+        "group": "east",
+        "lat": 50.25,
+        "lon": 28.66,
+        "temp_c": -6.9,
+        "wind_kmh": 4.4,
+        "pressure_hpa": 1009.2,
+        "humidity_pct": 77,
+        "precip_mm": 0.0,
+        "condition_key": "partly",
+        "condition": "Częściowe zachmurzenie",
+        "source": "Open-Meteo (CC BY 4.0)"
+      },
+      {
         "city": "Oslo",
         "voivodeship": "Norwegia",
+        "group": "world",
         "lat": 59.91,
         "lon": 10.75,
         "temp_c": 8.2,
