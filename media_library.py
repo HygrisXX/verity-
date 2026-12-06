@@ -462,16 +462,15 @@ def assign_diverse_media(articles: list, registry: dict | None = None, base_dir:
 
         best_choice = None
         best_eff_score = -10**9
-        home_window = recent_global[-18:] if is_home else recent_global[-10:]
+        home_window = recent_global[-20:] if is_home else recent_global[-10:]
         cat_window = cat_recent[-10:]
 
         for base_score, it in pool:
             mf = it["file"]
             eff = float(base_score)
-            # Silna kara za powtórzenie w oknie widocznych kart na stronie głównej i w dziale
+            # Twarda kara za powtórzenie w oknie widocznych kart na stronie głównej i w dziale
             if mf in home_window:
-                dist = len(home_window) - 1 - home_window[::-1].index(mf)
-                eff -= 120.0 - dist * 3.0
+                eff -= 500.0
             if mf in cat_window:
                 eff -= 90.0
             # Delikatna kara za częste powtarzanie tej samej grupy tematycznej pod rząd
@@ -489,7 +488,7 @@ def assign_diverse_media(articles: list, registry: dict | None = None, base_dir:
             _attach_media_fields(art, best_choice)
             mf = best_choice["file"]
             usage_count[mf] = usage_count.get(mf, 0) + 1
-            if is_home:
+            if is_home and art.get("status", "AUTO_PUBLISHED") == "AUTO_PUBLISHED":
                 recent_global.append(mf)
             cat_recent.append(mf)
             assigned += 1

@@ -540,28 +540,71 @@ def count_articles_label(n: int) -> str:
     return f"{n} opracowań"
 
 
+_LEDE_ABBREV_NEVER_END = {
+    "m.in.", "np.", "ok.", "godz.", "ust.", "art.", "pkt.", "tzw.", "dr.", "prof.",
+    "inż.", "hab.", "ul.", "al.", "pl.", "nr.", "woj.", "pow.", "gm.", "św.", "im.",
+    "ks.", "mec.", "gen.", "płk.", "ppłk.", "mjr.", "kpt.", "kpr.", "szer.", "chor.",
+    "st.", "asp.", "kom.", "podkom.", "nadkom.", "insp.", "podinsp.", "sierż.", "mł.",
+    "bryg.", "tel.", "fot.", "red.", "pt.", "ws.", "dz.u.", "w.", "t.", "s.", "str.",
+}
+_LEDE_ABBREV_NUM = {"tys.", "mln.", "mld.", "proc.", "zł.", "r."}
+
+
 def article_lede(art: dict, max_len: int = 240) -> str:
     lead = strip_citations(art.get("summary_lead") or "")
     if not lead:
         secs = art.get("full_sections") or []
         first = secs[0]["paragraphs"][0] if secs and secs[0].get("paragraphs") else ""
         lead = strip_citations(first)
-    if len(lead) <= max_len:
+    if not lead or len(lead) <= max_len:
         return lead
     cut = lead[:max_len]
     best_stop = -1
-    for m in re.finditer(r"[.!?](?:\s|$)", cut):
+    min_pos = int(max_len * 0.45)
+    for m in re.finditer(r"[.!?]", cut):
         pos = m.start()
-        if pos < int(max_len * 0.45):
+        if pos < min_pos:
             continue
-        before_word = re.findall(r"([A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż0-9.]+\.)$", cut[: pos + 1])
-        if before_word and before_word[0].lower() in {"m.in.", "np.", "ok.", "godz.", "tys.", "mln.", "mld.", "proc.", "zł.", "r.", "ust.", "art.", "pkt.", "tzw.", "dr.", "prof.", "ul.", "nr.", "woj."}:
+        if (pos > 0 and lead[pos - 1] == ".") or (pos + 1 < len(lead) and lead[pos + 1] == "."):
             continue
+        if pos + 1 < len(lead) and not lead[pos + 1].isspace():
+            continue
+        prefix = cut[: pos + 1]
+        if prefix.count("(") > prefix.count(")") or prefix.count("„") > prefix.count("”"):
+            continue
+        after = lead[pos + 1 :].lstrip()
+        if after and not re.match(r"^[A-ZĄĆĘŁŃÓŚŹŻ„\"«—–-]", after):
+            continue
+        if lead[pos] == ".":
+            before_word = re.findall(r"([A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż0-9.]+\.)$", prefix)
+            if before_word:
+                bw = before_word[0]
+                bw_low = bw.lower()
+                if bw_low in _LEDE_ABBREV_NEVER_END:
+                    continue
+                if bw_low in _LEDE_ABBREV_NUM and after and not re.match(r"^[A-ZĄĆĘŁŃÓŚŹŻ„\"«—–-]", after):
+                    continue
+                if len(bw) == 2 and bw[0].isalpha() and after:
+                    continue
         best_stop = pos + 1
     if best_stop > 0:
         return cut[:best_stop].strip()
-    trimmed = re.sub(r"\s+\S*$", "", cut).rstrip(",;:-")
-    trimmed = re.sub(r"\s+(?:m\.in|np|ok|tzw|godz)\.$", "", trimmed, flags=re.IGNORECASE)
+    if len(lead) > max_len and lead[max_len].isspace():
+        trimmed = cut.rstrip()
+    else:
+        trimmed = re.sub(r"\s+\S*$", "", cut).rstrip()
+    if not trimmed:
+        trimmed = cut.rstrip()
+    trimmed = re.sub(r"[,;:\-–—(]+$", "", trimmed).rstrip()
+    trimmed = re.sub(
+        r"\s+(?:m\.in|np|ok|tzw|godz|art|ust|pkt|nr|ul|al|pl|dr|prof|inż|hab|woj|pow|gm|tys|mln|mld|proc|zł|w|t|s|[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]|\d+)\.?$",
+        "",
+        trimmed,
+        flags=re.IGNORECASE,
+    )
+    trimmed = re.sub(r"[,;:\-–—.(\[\„\"'«]+$", "", trimmed).rstrip()
+    if not trimmed:
+        trimmed = cut[: max(1, max_len - 1)].rstrip()
     return trimmed + "…"
 
 
@@ -947,6 +990,14 @@ def _reconcile_lead_and_first_para(art: dict) -> tuple:
                 return True, summary_lead, False, trimmed_raw[len(summary_lead):].lstrip()
             cite_suffix = " ".join(re.findall(r"\[Źródło:\s*[^\]]+\]", first_raw))
             return True, summary_lead, False, (f"{tail_plain} {cite_suffix}".strip() if cite_suffix else tail_plain)
+        if len(first_plain) <= 450:
+            return True, first_plain, True, ""
+        return False, "", False, first_raw
+
+    if len(summary_lead) >= 40 and summary_lead in first_plain:
+        if len(first_plain) <= 450:
+            return True, first_plain, True, ""
+        return False, "", False, first_raw
 
     return True, summary_lead, False, first_raw
 

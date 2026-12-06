@@ -11,6 +11,7 @@ Zasady bezpieczeństwa:
   pilnując dziennego limitu Free Tier i twardej walidacji liczb ze źródeł (Zero-Trust).
 """
 
+import html
 import json
 import os
 import re
@@ -540,7 +541,13 @@ def _validate_zero_trust_llm_output(
         return nums.issubset(allowed_numbers)
 
     def _clean_plain(txt: str) -> str:
-        t = re.sub(r"<[^>]+>", "", str(txt or "")).strip()
+        t = str(txt or "")
+        for _ in range(3):
+            dec = html.unescape(t)
+            if dec == t:
+                break
+            t = dec
+        t = re.sub(r"<[^>]+>", " ", t).strip()
         return re.sub(r"\s+", " ", t)
 
     seo_t = _clean_plain(llm_json.get("seo_title") or "")
@@ -828,7 +835,7 @@ def generate_seo_faq_deterministic(
     non_lead_sents = [
         s for s in all_sents
         if (not lead_core or _norm_ascii(s[:70]) != lead_core)
-        and (not lead or (s not in lead and not lead.startswith(s[:50])))
+        and (not lead or (s not in lead and lead not in s and not lead.startswith(s[:50])))
     ]
 
     # P1: Główne ustalenia spoza leadu (aby nie powtarzać dosłownie .article-lede w .faq-box)
@@ -1226,7 +1233,13 @@ def enhance_article_narrative_and_seo(
             if validated.get("perspectives"):
                 art["perspectives"] = validated["perspectives"]
             if validated.get("seo_faq"):
-                art["seo_faq"] = validated["seo_faq"]
+                cur_lead = _plain_clean_for_faq(art.get("summary_lead") or "")
+                filtered_faq = [
+                    fq for fq in validated["seo_faq"]
+                    if not (len(cur_lead) > 60 and cur_lead in _plain_clean_for_faq(fq.get("a") or ""))
+                ]
+                if len(filtered_faq) >= 2:
+                    art["seo_faq"] = filtered_faq
             art["ai_synthesized"] = True
             art["ai_model"] = chosen_model
             art["ai_source_count"] = len(art.get("sources") or [])

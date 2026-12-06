@@ -411,6 +411,19 @@ class TestGeneratedArtifactsIntegrity(unittest.TestCase):
             body_part = doc.split('id="articlesFeed"', 1)[-1]
             self.assertLessEqual(body_part.count(lead_nb), 1)
 
+        # Weryfikacja dla WSZYSTKICH artykułów wielosekcyjnych, że żaden nie produkuje podwójnego leadu
+        for art in self.articles:
+            if len(art.get("full_sections") or []) < 2:
+                continue
+            show_l, sl, skip_f, ov = seo_builder._reconcile_lead_and_first_para(art)
+            if show_l and not skip_f and len(sl) > 60 and not sl.endswith("…"):
+                ov_plain = seo_builder.strip_citations(ov)
+                self.assertNotIn(
+                    sl,
+                    ov_plain,
+                    f"Zdublowany lead w pierwszym akapicie artykułu id={art.get('id')}: {sl[-40:]}",
+                )
+
         # Weryfikacja pełnych okruszków (VERITY -> Polska -> Regiony -> Województwo -> Artykuł) na artykule regionalnym
         reg_art = next((a for a in self.articles if (a.get("path") or "").startswith("/Polska/Regiony/")), None)
         self.assertIsNotNone(reg_art, "Brak artykułu regionalnego w bazie articles.json")
@@ -687,18 +700,49 @@ class TestGeneratedArtifactsIntegrity(unittest.TestCase):
         self.assertIn('class="perspective-filter-btn"', multi_doc)
 
         rich_art = next((a for a in self.articles if len(a.get("perspectives") or []) > 4), None)
-        self.assertIsNotNone(rich_art, "Brak artykułu z >4 perspektywami do testu zwijania listy")
-        rich_html_path = os.path.join(ROOT_DIR, rich_art["seo_url"].lstrip("/"), "index.html")
-        with open(rich_html_path, "r", encoding="utf-8") as f:
-            rich_doc = f.read()
+        if rich_art is not None:
+            rich_html_path = os.path.join(ROOT_DIR, rich_art["seo_url"].lstrip("/"), "index.html")
+            with open(rich_html_path, "r", encoding="utf-8") as f:
+                rich_doc = f.read()
+        else:
+            synth_rich = {
+                "id": 999001,
+                "path": "/Polska",
+                "seo_url": "/Polska/test-rich-persp",
+                "seo_title": "Test zwijania długiej listy perspektyw",
+                "summary_lead": "Krótki opis testowy dla pięciu perspektyw redakcyjnych.",
+                "display_date": "06.12.2026",
+                "sources": ["PAP", "TVN24", "RMF24", "Polsat News", "Onet Wiadomości"],
+                "fact_agreement_pct": 92,
+                "full_sections": [{"heading": "Ustalenia", "paragraphs": ["Pierwszy akapit. [Źródło: PAP]"]}],
+                "perspectives": [
+                    {"outlet": o, "angle": "Relacja", "summary": "Tytuł", "url": f"https://example.pl/{idx}"}
+                    for idx, o in enumerate(["PAP", "TVN24", "RMF24", "Polsat News", "Onet Wiadomości"])
+                ],
+            }
+            rich_doc = seo_builder._render_article_body_ssr(synth_rich, [synth_rich], "../", "https://verity.pl")
         self.assertIn("is-collapsed-persp", rich_doc)
         self.assertIn('class="perspectives-expand-btn"', rich_doc)
 
         single_art = next((a for a in self.articles if len(a.get("sources") or []) == 1), None)
-        self.assertIsNotNone(single_art)
-        single_html_path = os.path.join(ROOT_DIR, single_art["seo_url"].lstrip("/"), "index.html")
-        with open(single_html_path, "r", encoding="utf-8") as f:
-            single_doc = f.read()
+        if single_art is not None:
+            single_html_path = os.path.join(ROOT_DIR, single_art["seo_url"].lstrip("/"), "index.html")
+            with open(single_html_path, "r", encoding="utf-8") as f:
+                single_doc = f.read()
+        else:
+            synth_single = {
+                "id": 999002,
+                "path": "/Polska/Regiony/Wielkopolskie",
+                "seo_url": "/Polska/Regiony/Wielkopolskie/test-single",
+                "seo_title": "Test artykułu jednoźródłowego z regionu",
+                "summary_lead": "Krótki opis lokalnego wydarzenia w Wielkopolsce.",
+                "display_date": "06.12.2026",
+                "sources": ["ePoznan.pl"],
+                "fact_agreement_pct": None,
+                "full_sections": [{"heading": "Relacja źródłowa (ePoznan.pl)", "paragraphs": ["Akapit testowy. [Źródło: ePoznan.pl]"]}],
+                "perspectives": [{"outlet": "ePoznan.pl", "angle": "Doniesienie regionalne", "summary": "Tytuł", "url": "https://epoznan.pl/1"}],
+            }
+            single_doc = seo_builder._render_article_body_ssr(synth_single, [synth_single], "../../../", "https://verity.pl")
         self.assertNotIn('class="source-filter-bar"', single_doc)
         self.assertNotIn('class="perspectives-expand-btn"', single_doc)
 
@@ -3716,6 +3760,191 @@ class TestLegalComplianceAndRegexGuards(unittest.TestCase):
                     os.environ["VERITY_ADMIN_PASSWORD"] = old_adm_pwd
                 if old_adm_tok is not None:
                     os.environ["VERITY_ADMIN_TOKEN"] = old_adm_tok
+
+
+    def test_paragraph_grouping_and_sanitizer_never_exceed_650_chars(self):
+        short_sent = "Krótkie pierwsze zdanie poniżej limitu stu dwudziestu znaków."
+        long_sent = " ".join(["To bardzo długie zdanie informacyjne zawierające liczne szczegóły ekonomiczne oraz dane statystyczne"] * 8) + "."
+        self.assertGreater(len(long_sent), 580)
+        paras = uln._group_sentences_to_paragraphs(
+            [{"text": short_sent, "outlets": ["PAP"]}, {"text": long_sent, "outlets": ["PAP", "Bankier.pl"]}],
+            max_chars=390,
+            max_sents=3,
+        )
+        self.assertGreaterEqual(len(paras), 2)
+        for p in paras:
+            self.assertLessEqual(len(uln._strip_all_citations(p)), 580)
+
+        run_on = " ".join(["Bardzo długi ciąg tekstowy bez żadnych kropek aż do samego końca komunikatu prasowego"] * 12) + "."
+        self.assertGreater(len(run_on), 900)
+        paras_run_on = uln._group_sentences_to_paragraphs([{"text": run_on, "outlets": ["PAP"]}])
+        self.assertGreaterEqual(len(paras_run_on), 2)
+        for p in paras_run_on:
+            self.assertLessEqual(len(uln._strip_all_citations(p)), 580)
+
+        pl_caps = "Pierwsze zdanie kończy się wyraźnie przed kolejnym. Ącki rozpoczął obrady w stolicy. Ćwikła przedstawił raport. Ężowski zgłosił wniosek. Ński podsumował debatę."
+        sents_caps = uln.split_sentences_pl(pl_caps)
+        self.assertTrue(any(s.startswith("Ącki") for s in sents_caps))
+
+        long_wall_art = {
+            "id": 777001,
+            "path": "/Polska/Gospodarka",
+            "seo_url": "/Polska/Gospodarka/test-sciana",
+            "seo_title": "Test rozbijania ściany tekstu i czyszczenia &oacute; oraz ogona The post",
+            "summary_lead": "Pierwsze zdanie bez problemu &amp;oacute; dalej...",
+            "meta_description": "Za krótki",
+            "sources": ["PAP", "Money.pl"],
+            "fact_agreement_pct": 88,
+            "full_sections": [
+                {
+                    "heading": "Ustalenia wspólne (2 redakcje)",
+                    "paragraphs": [
+                        f"{'Słowo testowe dla bardzo długiego akapitu bez podziału ' * 16}data-image-caption=\"x\" [Źródło: PAP, Money.pl]",
+                        "Powtarzający się akapit między sekcjami dla testu deduplikacji danych. [Źródło: PAP]",
+                    ],
+                },
+                {
+                    "heading": "Dodatkowe szczegóły",
+                    "paragraphs": [
+                        "Powtarzający się akapit między sekcjami dla testu deduplikacji danych. [Źródło: Money.pl]",
+                        "Osobny akapit drugiej sekcji z resztką […] The post Urwany wpis na końcu [Źródło: Money.pl]",
+                    ],
+                },
+            ],
+            "perspectives": [
+                {"outlet": "PAP", "angle": "Relacja", "summary": "Tytuł", "url": "https://pap.pl/1"},
+                {"outlet": "Money.pl", "angle": "Analiza", "summary": "Tytuł 2", "url": "https://money.pl/2"},
+            ],
+        }
+        cleaned = uln._sanitize_articles_for_quality_gate([long_wall_art])
+        self.assertEqual(len(cleaned), 1)
+        art_out = cleaned[0]
+        self.assertTrue(40 <= len(art_out["meta_description"]) <= 160)
+        ok_qg, errs_qg = uln.run_quality_gate(cleaned, min_multi_pct=0.0, min_voivodeships=0)
+        self.assertTrue(ok_qg, f"Quality gate nie przeszedł po sanityzacji: {errs_qg}")
+        sec0_plain = {uln._strip_all_citations(p) for p in art_out["full_sections"][0]["paragraphs"]}
+        sec1_plain = {uln._strip_all_citations(p) for p in art_out["full_sections"][1]["paragraphs"]}
+        self.assertFalse(sec0_plain & sec1_plain)
+
+    def test_safe_truncate_and_reconcile_handle_ordinals_initials_and_ellipses(self):
+        cases = [
+            ("Dwa dni piłkarskiej rywalizacji w Krośnie oraz bardzo długa zapowiedź wydarzenia, podczas którego odbyła się 13. edycja międzynarodowego turnieju młodzieżowego z udziałem dwudziestu czterech zespołów z siedmiu krajów Europy.", 140),
+            ("Jedna niezapłacona należność może szybko przekształcić się w poważne postępowanie sądowe i egzekucyjne. Nie zawsze jednak oznacza to, że właśnie 25. dzień każdego miesiąca stanowi ostateczny termin spłaty zobowiązań finansowych.", 135),
+            ("Zełenski poinformował na Telegramie o nocnym ataku oraz wyraził wdzięczność za wsparcie międzynarodowe dla obrony powietrznej. Dziękuję (...) wszystkim partnerom za dostarczone rakiety i systemy obrony w tym tygodniu.", 138),
+            ("Funkcjonariusze Centralnego Biura Antykorupcyjnego weszli do siedziby spółki oraz zabezpieczyli dokumenty, ponieważ zainteresowanie śledczych wzbudził m.in. projekt rozbudowy infrastruktury energetycznej realizowany w ubiegłych latach.", 165),
+            ("Prokuratorzy wnosili o przedłużenie aresztu o kolejne trzy miesiące z uwagi na obawę matactwa oraz ucieczki podejrzanego. Stuart B. pozostanie w tymczasowym areszcie decyzją sądu rejonowego w Warszawie podjętą w piątek.", 138),
+        ]
+        for text, max_l in cases:
+            trunc = uln._safe_truncate_text(text, max_l)
+            self.assertLessEqual(len(trunc), max_l + 1)
+            self.assertFalse(re.search(r"(?:\b13\.|\b25\.|\bm\.|\(\.\.|\bB\.)$", trunc), f"Źle ucięty lead: {trunc}")
+            lede = seo_builder.article_lede({"summary_lead": text}, max_len=max_l)
+            self.assertFalse(re.search(r"(?:\b13\.|\b25\.|\bm\.|\(\.\.|\bB\.)$", lede), f"Źle ucięty lede SSR: {lede}")
+
+        # Test regresyjny: nawet przy sztucznie przekazanym uciętym leadzie z bazy nie może dojść do duplikacji
+        for first_p_body, broken_lead in [
+            (
+                "Dwa dni piłkarskiej rywalizacji w Krośnie podczas której odbyła się 13. edycja międzynarodowego turnieju piłkarskiego dla młodzieży z udziałem zespołów z całej Europy Środkowej i Południowej.",
+                "Dwa dni piłkarskiej rywalizacji w Krośnie podczas której odbyła się 13.",
+            ),
+            (
+                "Prokuratorzy wnosili o przedłużenie tymczasowego aresztowania podejrzanego na kolejne trzy miesiące z powodu obawy matactwa procesowego oraz możliwej ucieczki za granicę. Stuart B. pozostanie w areszcie po piątkowym postanowieniu sądu okręgowego w stolicy oraz odrzuceniu zażalenia obrony w tej sprawie w całym wymiarze i zakresie dowodowym przedstawionym przez prokuraturę regionalną w tym tygodniu jeszcze przed północą.",
+                "Prokuratorzy wnosili o przedłużenie tymczasowego aresztowania podejrzanego na kolejne trzy miesiące z powodu obawy matactwa procesowego oraz możliwej ucieczki za granicę. Stuart B.",
+            ),
+        ]:
+            art = {
+                "summary_lead": broken_lead,
+                "full_sections": [
+                    {"heading": "Ustalenia", "paragraphs": [f"{first_p_body} [Źródło: PAP]"]},
+                    {"heading": "Kontekst", "paragraphs": ["Kolejny akapit drugiej sekcji. [Źródło: RMF24]"]},
+                ],
+            }
+            show_l, sl, skip_f, ov = seo_builder._reconcile_lead_and_first_para(art)
+            if show_l and not skip_f:
+                self.assertNotIn(broken_lead, seo_builder.strip_citations(ov))
+
+    def test_market_data_batch_open_meteo_and_cache_merge_preserves_oslo_and_lwow(self):
+        import market_data
+        import tempfile
+
+        batch_resp = [
+            {"current": {"temperature_2m": 1.2, "wind_speed_10m": 11.0, "surface_pressure": 1012.0, "relative_humidity_2m": 78, "precipitation": 0.0, "weather_code": 2}},
+            {"current": {"temperature_2m": 3.4, "wind_speed_10m": 8.0, "surface_pressure": 1009.0, "relative_humidity_2m": 70, "precipitation": 0.0, "weather_code": 1}},
+        ]
+        specs2 = market_data.WEATHER_CITIES[16:18]
+        with mock.patch.object(market_data, "_fetch_json", return_value=batch_resp):
+            parsed_list = market_data._fetch_open_meteo_batch(specs2)
+        self.assertEqual([c["city"] for c in parsed_list], [specs2[0]["city"], specs2[1]["city"]])
+
+        single_resp = {"current": {"temperature_2m": -1.5, "wind_speed_10m": 9.0, "surface_pressure": 1015.0, "relative_humidity_2m": 80, "precipitation": 0.0, "weather_code": 0}}
+        with mock.patch.object(market_data, "_fetch_json", return_value=single_resp):
+            parsed_single = market_data._fetch_open_meteo_batch([market_data.WEATHER_CITIES[-1]])
+        self.assertEqual(len(parsed_single), 1)
+        self.assertEqual(parsed_single[0]["city"], "Oslo")
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            mpath = os.path.join(tmpdir, "market_data.json")
+            seed = {
+                "updated_iso": "2026-12-06T10:00:00+01:00",
+                "currencies": {"effective_date": "2026-12-05", "table_no": "1", "source": "NBP", "items": [
+                    {"code": "EUR", "pair": "EUR/PLN", "rate": 4.25, "change_pct": 0.0, "history": [4.25]},
+                    {"code": "NOK", "pair": "NOK/PLN", "rate": 0.37, "change_pct": 0.0, "history": [0.37]},
+                ]},
+                "indices": [{"name": "WIG20", "price": 2300.0}],
+                "stocks": [{"name": "PKO BP", "price": 60.0}],
+                "commodities": [{"name": "Złoto", "price": 2650.0}],
+                "crypto": [{"symbol": "BTC", "price_usd": 95000.0}],
+                "weather": {"source": "IMGW+OM", "cities": [
+                    {"city": "Warszawa", "voivodeship": "Mazowieckie", "group": "pl", "temp_c": 2.0, "wind_kmh": 10.0, "condition_key": "cloud", "condition": "Pochmurno"},
+                    {"city": "Lwów", "voivodeship": "Stara", "group": "pl", "temp_c": -3.0, "wind_kmh": 7.0, "condition_key": "frost", "condition": "Mróz"},
+                    {"city": "Oslo", "voivodeship": "Norwegia", "group": "world", "temp_c": -1.0, "wind_kmh": 5.0, "condition_key": "sun", "condition": "Pogodnie"},
+                ]},
+            }
+            with open(mpath, "w", encoding="utf-8") as f:
+                json.dump(seed, f)
+
+            # Częściowa awaria: świeże dane pomijają Oslo, Lwów oraz NOK/PLN
+            partial_wx = {"source": "IMGW+OM", "cities": [{"city": "Warszawa", "voivodeship": "Mazowieckie", "group": "pl", "lat": 52.23, "lon": 21.01, "temp_c": 4.5, "wind_kmh": 12.0, "condition_key": "sun", "condition": "Bezchmurnie"}]}
+            partial_nbp = {"effective_date": "2026-12-06", "table_no": "2", "source": "NBP", "items": [{"code": "EUR", "pair": "EUR/PLN", "rate": 4.28, "change_pct": 0.1, "history": [4.28]}]}
+            with (
+                mock.patch.object(market_data, "fetch_weather", return_value=partial_wx),
+                mock.patch.object(market_data, "fetch_nbp_currencies", return_value=partial_nbp),
+                mock.patch.object(market_data, "fetch_yahoo_quotes", side_effect=RuntimeError("Yahoo timeout")),
+                mock.patch.object(market_data, "fetch_crypto_quotes", return_value=[]),
+            ):
+                updated = market_data.update_market_data(output_path=mpath)
+
+            cities_map = {c["city"]: c for c in updated["weather"]["cities"]}
+            self.assertIn("Oslo", cities_map)
+            self.assertIn("Lwów", cities_map)
+            self.assertEqual(cities_map["Lwów"]["group"], "east")
+            self.assertEqual(cities_map["Warszawa"]["temp_c"], 4.5)
+            curr_codes = {c["code"]: c for c in updated["currencies"]["items"]}
+            self.assertIn("EUR", curr_codes)
+            self.assertIn("NOK", curr_codes)
+            self.assertEqual(updated["indices"][0]["name"], "WIG20")
+            self.assertEqual(updated["crypto"][0]["symbol"], "BTC")
+
+    def test_trim_articles_with_balance_protects_main_rss_sections(self):
+        many = []
+        for i in range(45):
+            many.append({
+                "id": i + 1,
+                "path": "/Polska",
+                "published_iso": f"2026-12-06T{23 - (i % 20):02d}:00:00+01:00",
+                "sources": ["PAP", "TVN24"],
+            })
+        for j in range(4):
+            many.append({
+                "id": 500 + j,
+                "path": "/Polska/Energetyka",
+                "published_iso": f"2026-12-01T0{j}:00:00+01:00",
+                "sources": ["Bankier.pl", "Money.pl"],
+            })
+        trimmed = uln._trim_articles_with_balance(many, max_total=30)
+        self.assertEqual(len(trimmed), 30)
+        energ_kept = [a for a in trimmed if a.get("path") == "/Polska/Energetyka"]
+        self.assertGreaterEqual(len(energ_kept), 3)
 
 
 if __name__ == "__main__":

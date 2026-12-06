@@ -415,23 +415,43 @@ function plainText(s) {
 }
 
 const ABBREV_STOP = new Set([
-  'm.in.', 'np.', 'ok.', 'godz.', 'tys.', 'mln.', 'mld.', 'proc.',
-  'zł.', 'r.', 'ust.', 'art.', 'pkt.', 'tzw.', 'dr.', 'prof.', 'ul.', 'nr.', 'woj.'
+  'm.in.', 'np.', 'ok.', 'godz.', 'tys.', 'mln.', 'mld.', 'proc.', 'zł.', 'r.',
+  'ust.', 'art.', 'pkt.', 'tzw.', 'dr.', 'prof.', 'inż.', 'hab.', 'ul.', 'al.',
+  'pl.', 'nr.', 'woj.', 'pow.', 'gm.', 'św.', 'im.', 'ks.', 'mec.', 'gen.',
+  'płk.', 'ppłk.', 'mjr.', 'kpt.', 'kpr.', 'szer.', 'chor.', 'st.', 'asp.',
+  'kom.', 'tel.', 'fot.', 'red.', 'pt.', 'ws.', 'dz.u.', 'w.', 't.', 's.', 'str.'
 ]);
 
 function truncateSafe(txt, max = 240) {
   if (!txt || txt.length <= max) return txt || '';
-  const cut = txt.slice(0, max), minPos = Math.floor(max * 0.45), re = /[.!?](?:\s|$)/g;
+  const cut = txt.slice(0, max), minPos = Math.floor(max * 0.45), re = /[.!?]/g;
   let bestStop = -1, m;
   while ((m = re.exec(cut)) !== null) {
     const pos = m.index;
     if (pos < minPos) continue;
-    const wMatch = cut.slice(0, pos + 1).match(/([A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż0-9.]+\.)$/);
-    if (wMatch && ABBREV_STOP.has(wMatch[1].toLowerCase())) continue;
+    if ((pos > 0 && txt[pos - 1] === '.') || (pos + 1 < txt.length && txt[pos + 1] === '.')) continue;
+    if (pos + 1 < txt.length && !/\s/.test(txt[pos + 1])) continue;
+    const pref = cut.slice(0, pos + 1);
+    if ((pref.match(/\(/g) || []).length > (pref.match(/\)/g) || []).length ||
+        (pref.match(/„/g) || []).length > (pref.match(/”/g) || []).length) continue;
+    const after = txt.slice(pos + 1).trimStart();
+    if (after && !/^[A-ZĄĆĘŁŃÓŚŹŻ„"«—–-]/.test(after)) continue;
+    if (txt[pos] === '.') {
+      const wMatch = pref.match(/([A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż0-9.]+\.)$/);
+      if (wMatch) {
+        const w = wMatch[1], wl = w.toLowerCase();
+        if (ABBREV_STOP.has(wl)) continue;
+        if (w.length === 2 && /\p{L}/u.test(w[0]) && after) continue;
+      }
+    }
     bestStop = pos + 1;
   }
   if (bestStop > 0) return cut.slice(0, bestStop).trim();
-  return cut.replace(/\s+\S*$/, '').replace(/[,;:-]+$/, '').replace(/\s+(?:m\.in|np|ok|tzw|godz)\.$/i, '') + '…';
+  let tr = (txt.length > max && /\s/.test(txt[max]) ? cut : cut.replace(/\s+\S*$/, '')).trimEnd() || cut.trimEnd();
+  tr = tr.replace(/[,;:\-–—(]+$/, '').trimEnd()
+    .replace(/\s+(?:m\.in|np|ok|tzw|godz|art|ust|pkt|nr|ul|dr|prof|tys|mln|mld|proc|zł|w|t|s|[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]|\d+)\.?$/i, '')
+    .replace(/[,;:\-–—.(\[„"'«]+$/, '').trimEnd() || cut.slice(0, Math.max(1, max - 1)).trimEnd();
+  return tr + '…';
 }
 
 function articleLede(art, max = 240) {
@@ -1232,6 +1252,15 @@ function reconcileLeadAndFirstPara(art) {
       const cites = trimmedRaw.match(/\[Źródło:\s*[^\]]+\]/g);
       return { showLede: true, summaryLead, skipFirstPara: false, firstParaOverride: cites ? `${tailPlain} ${cites.join(' ')}` : tailPlain };
     }
+    return firstPlain.length <= 450
+      ? { showLede: true, summaryLead: firstPlain, skipFirstPara: true, firstParaOverride: '' }
+      : { showLede: false, summaryLead: '', skipFirstPara: false, firstParaOverride: firstRaw };
+  }
+
+  if (summaryLead.length >= 40 && firstPlain.includes(summaryLead)) {
+    return firstPlain.length <= 450
+      ? { showLede: true, summaryLead: firstPlain, skipFirstPara: true, firstParaOverride: '' }
+      : { showLede: false, summaryLead: '', skipFirstPara: false, firstParaOverride: firstRaw };
   }
 
   return { showLede: true, summaryLead, skipFirstPara: false, firstParaOverride: firstRaw };

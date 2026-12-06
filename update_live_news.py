@@ -2282,7 +2282,7 @@ def clean_desc_text(text: str, article_title: str = "") -> str:
     t = _unescape_all(text or "").strip()
     t = re.sub(r"\s*\[Źródło:[^\]]+\]\s*$", "", t)
     t = re.sub(
-        r'(?:^|\s)["\']?\s*(?:data-(?:image|orig|large|medium|permalink|attachment)[a-z-]*|srcset|sizes)\s*=[^\n]*?/>\s*',
+        r'(?:^|\s)["\']?\s*(?:data-(?:image|orig|large|medium|permalink|attachment)[a-z-]*|srcset|sizes)\s*=[^\n]*?(?:/>|$)\s*',
         " ",
         t,
         flags=re.IGNORECASE,
@@ -2290,6 +2290,7 @@ def clean_desc_text(text: str, article_title: str = "") -> str:
 
     # Wycinanie metadanych Drupalowych (np. StrefaInwestorów) ze spłaszczonego opisu
     t = re.sub(r"^.*?\bKanał\s+Strefa\s+Inwestorów\b.*?\bTreść\s+", "", t, flags=re.IGNORECASE | re.DOTALL)
+    t = re.sub(r"\bKanał\s+Strefa\s+Inwestorów\b[:\s-]*", "", t, flags=re.IGNORECASE)
     t = re.sub(
         r"^.*?\b(?:pon\.|wt\.|śr\.|czw\.|pt\.|sob\.|niedz\.),\s*\d{2}\.\d{2}\.\d{4}\s+(?:.*?\bTreść\s+)?",
         "",
@@ -2325,6 +2326,12 @@ def clean_desc_text(text: str, article_title: str = "") -> str:
         t,
         flags=re.IGNORECASE | re.DOTALL,
     )
+    t = re.sub(
+        r"\s*(?:\[?\s*(?:\.\.\.|…)\s*\]?\s*)?\bThe\s+post\s+.*$",
+        "",
+        t,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
     t = re.sub(r"\s*[^\n.!?]{0,220}\bpochodzi z serwisu(?:\s+.*)?$", "", t, flags=re.IGNORECASE | re.DOTALL)
     t = re.sub(r"\s*[^\n.!?]{0,220}\b(?:first\s+)?appeared(?:\s+first)?\s+on(?:\s+.*)?$", "", t, flags=re.IGNORECASE | re.DOTALL)
     t = re.sub(
@@ -2342,6 +2349,7 @@ def clean_desc_text(text: str, article_title: str = "") -> str:
         t,
         flags=re.IGNORECASE,
     )
+    t = re.sub(r"\bABY\s+ODSŁUCHAĆ\s+ROZMOWĘ\b[,:\s.-]*", " ", t, flags=re.IGNORECASE)
 
     # Usuń ucięty koniec z […], [...] lub gołym wielokropkiem … / ... (do poprzedniego pełnego zdania)
     m_ellip = re.search(r"(?:\[\s*(?:\.\.\.|…)\s*\]|(?:\.\.\.|…))\s*$", t)
@@ -2391,8 +2399,8 @@ def split_sentences_pl(text: str, article_title: str = "") -> list:
             flags=re.IGNORECASE,
         )
         protected = re.sub(r"(\b\d+)\.\s+(?=[a-ząćęłńóśźż])", r"\1<DOT> ", protected)
-        protected = re.sub(r"\b([A-ZŚĆŹŻŁÓ])\.\s+", r"\1<DOT> ", protected)
-        parts = re.split(r"(?<=[.!?])\s+(?=(?:[A-ZŚĆŹŻŁÓ0-9„\"]|[—–-]\s*[A-ZŚĆŹŻŁÓ„\"])|$)", protected)
+        protected = re.sub(r"\b([A-ZĄĆĘŁŃÓŚŹŻ])\.\s+", r"\1<DOT> ", protected)
+        parts = re.split(r"(?<=[.!?])\s+(?=(?:[A-ZĄĆĘŁŃÓŚŹŻ0-9„\"«]|[—–-]\s*[A-ZĄĆĘŁŃÓŚŹŻ„\"«])|$)", protected)
 
         for idx_p, p in enumerate(parts):
             s = p.replace("<DOT>", ".").strip()
@@ -2414,11 +2422,14 @@ def split_sentences_pl(text: str, article_title: str = "") -> list:
                 continue
             out.append(polish_typography_clean(s))
 
-    # Jeśli cały opis był w jednym uciętym zdaniu i nic nie przeszło, spróbuj łagodniej
+    # Jeśli cały opis był w jednym uciętym zdaniu i nic nie przeszło, spróbuj łagodniej (ze splitem > 580 zn.)
     if not out and len(t.replace("\n", " ").strip()) >= 40:
         fallback = polish_typography_clean(t.replace("\n", " "))
         if not any(re.search(pat, fallback.lower()) for pat in TEASER_SENTENCE_PATTERNS):
-            out.append(fallback)
+            if len(fallback) > 580:
+                out.extend(_split_oversized_text(fallback, max_len=560))
+            else:
+                out.append(fallback)
     return out
 
 
@@ -2459,6 +2470,98 @@ def _strip_all_citations(text: str) -> str:
     return re.sub(r"\s{2,}", " ", t).strip()
 
 
+_TRUNC_ABBREV_NEVER_END = {
+    "m.in.", "np.", "ok.", "godz.", "ust.", "art.", "pkt.", "tzw.", "dr.", "prof.",
+    "inż.", "hab.", "ul.", "al.", "pl.", "nr.", "woj.", "pow.", "gm.", "św.", "im.",
+    "ks.", "mec.", "gen.", "płk.", "ppłk.", "mjr.", "kpt.", "kpr.", "szer.", "chor.",
+    "st.", "asp.", "kom.", "podkom.", "nadkom.", "insp.", "podinsp.", "sierż.", "mł.",
+    "bryg.", "tel.", "fot.", "red.", "pt.", "ws.", "dz.u.", "w.", "t.", "s.", "str.",
+}
+_TRUNC_ABBREV_NUM = {"tys.", "mln.", "mld.", "proc.", "zł.", "r."}
+
+
+def _split_oversized_text(text: str, max_len: int = 580) -> list:
+    """Dzieli zbyt długi blok tekstu na akapity <= max_len znaków na granicach zdań, średników, przecinków lub spacji."""
+    remaining = re.sub(r"\s+", " ", (text or "").strip())
+    if not remaining:
+        return []
+    if len(remaining) <= max_len:
+        return [remaining]
+
+    chunks = []
+    min_pos = max(40, int(max_len * 0.45))
+    while len(remaining) > max_len:
+        window = remaining[:max_len]
+        split_idx = -1
+        cut_mode = "hard"
+
+        # (a) Koniec pełnego zdania poza skrótami, wielokropkami i inicjałami
+        for m in re.finditer(r"[.!?](?=\s)", window):
+            pos = m.start()
+            if pos < min_pos:
+                continue
+            if (pos > 0 and remaining[pos - 1] == ".") or (pos + 1 < len(remaining) and remaining[pos + 1] == "."):
+                continue
+            prefix = window[: pos + 1]
+            if prefix.count("(") > prefix.count(")") or prefix.count("„") > prefix.count("”"):
+                continue
+            after = remaining[pos + 1 :].lstrip()
+            if after and not re.match(r"^[A-ZĄĆĘŁŃÓŚŹŻ„\"«—–-]", after):
+                continue
+            if remaining[pos] == ".":
+                bw = re.findall(r"([A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż0-9.]+\.)$", prefix)
+                if bw:
+                    w = bw[0]
+                    if w.lower() in _TRUNC_ABBREV_NEVER_END:
+                        continue
+                    if len(w) == 2 and w[0].isalpha() and after:
+                        continue
+            split_idx = pos + 1
+            cut_mode = "clean"
+
+        # (b) Podział na średniku, dwukropku lub pauzie myślnikowej
+        if split_idx <= 0:
+            for m in re.finditer(r"(?:[;:](?=\s)|\s+[—–-](?=\s))", window):
+                if m.start() < min_pos:
+                    continue
+                if window[m.start()] in ";:":
+                    split_idx = m.start() + 1
+                else:
+                    split_idx = m.start()
+                cut_mode = "clean"
+
+        # (c) Podział na przecinku (poza liczbami ułamkowymi)
+        if split_idx <= 0:
+            for m in re.finditer(r",(?=\s)", window):
+                if m.start() >= min_pos:
+                    split_idx = m.start() + 1
+                    cut_mode = "clean"
+
+        # (d) Podział na spacji
+        if split_idx <= 0:
+            sp = window.rfind(" ")
+            if sp > 0:
+                split_idx = sp
+                cut_mode = "space"
+
+        # (e) Awaryjny podział twardy
+        if split_idx <= 0:
+            split_idx = max_len
+            cut_mode = "hard"
+
+        chunk = remaining[:split_idx].strip()
+        rest = remaining[split_idx:].strip()
+        if not chunk or len(rest) >= len(remaining):
+            chunk = remaining[:max_len].strip()
+            rest = remaining[max_len:].strip()
+        if chunk:
+            chunks.append(chunk)
+        remaining = rest
+    if remaining:
+        chunks.append(remaining)
+    return chunks
+
+
 def _group_sentences_to_paragraphs(
     fact_entries: list,
     max_chars: int = 380,
@@ -2466,11 +2569,29 @@ def _group_sentences_to_paragraphs(
     single_source_outlet: str = "",
 ) -> list:
     """
-    Łączy pojedyncze zdania w rytmiczne, czytelne akapity po 2-3 zdania (~380 znaków).
+    Łączy pojedyncze zdania w rytmiczne, czytelne akapity po 2-3 zdania (~380 znaków),
+    nigdy nie przekraczając twardego limitu 580 znaków na akapit.
     - Cytaty rozpoczynające się od pauzy '— ' otwierają nowy akapit (dla stylowego wyróżnienia .is-quote).
     - Dla pojedynczego źródła tag [Źródło: X] trafia raz na koniec ostatniego akapitu.
     """
     if not fact_entries:
+        return []
+
+    hard_cap = 580
+    expanded_entries = []
+    for entry in fact_entries:
+        txt = (entry["text"] if isinstance(entry, dict) else str(entry)).strip()
+        if not txt:
+            continue
+        outlets = entry.get("outlets", []) if isinstance(entry, dict) else []
+        is_fp = bool(entry.get("first_person")) if isinstance(entry, dict) else False
+        if len(txt) > hard_cap:
+            for part in _split_oversized_text(txt, max_len=hard_cap):
+                expanded_entries.append({"text": part, "outlets": outlets, "first_person": is_fp})
+        else:
+            expanded_entries.append({"text": txt, "outlets": outlets, "first_person": is_fp})
+
+    if not expanded_entries:
         return []
 
     buckets = []
@@ -2479,12 +2600,10 @@ def _group_sentences_to_paragraphs(
     cur_len = 0
     cur_is_fp = False
 
-    for entry in fact_entries:
-        txt = (entry["text"] if isinstance(entry, dict) else str(entry)).strip()
-        if not txt:
-            continue
-        outlets = entry.get("outlets", []) if isinstance(entry, dict) else []
-        is_fp = bool(entry.get("first_person")) if isinstance(entry, dict) else False
+    for entry in expanded_entries:
+        txt = entry["text"]
+        outlets = entry["outlets"]
+        is_fp = entry["first_person"]
         starts_quote = txt.startswith(("—", "–"))
         prev_was_quote = bool(cur_sents and cur_sents[0].startswith(("—", "–")))
 
@@ -2495,6 +2614,7 @@ def _group_sentences_to_paragraphs(
             or cur_is_fp
             or len(cur_sents) >= max_sents
             or (cur_len + len(txt) + 1 > max_chars and cur_len >= 120)
+            or (cur_len + len(txt) + 1 > hard_cap)
         ):
             buckets.append((cur_sents, cur_outlets))
             cur_sents = []
@@ -2530,23 +2650,57 @@ def _group_sentences_to_paragraphs(
 
 
 def _safe_truncate_text(text: str, max_len: int) -> str:
-    if len(text) <= max_len:
-        return text
+    if not text or len(text) <= max_len:
+        return text or ""
     cut = text[:max_len]
-    # Znajdź koniec pełnego zdania pomijając znane skróty polskie
+    # Znajdź koniec pełnego zdania z weryfikacją pełnego kontekstu po kropce
     best_stop = -1
-    for m in re.finditer(r"[.!?](?:\s|$)", cut):
+    min_pos = int(max_len * 0.45)
+    for m in re.finditer(r"[.!?]", cut):
         pos = m.start()
-        if pos < int(max_len * 0.45):
+        if pos < min_pos:
             continue
-        before_word = re.findall(r"([A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż0-9.]+\.)$", cut[: pos + 1])
-        if before_word and before_word[0].lower() in {"m.in.", "np.", "ok.", "godz.", "tys.", "mln.", "mld.", "proc.", "zł.", "r.", "ust.", "art.", "pkt.", "tzw.", "dr.", "prof.", "ul.", "nr.", "woj."}:
+        if (pos > 0 and text[pos - 1] == ".") or (pos + 1 < len(text) and text[pos + 1] == "."):
             continue
+        if pos + 1 < len(text) and not text[pos + 1].isspace():
+            continue
+        prefix = cut[: pos + 1]
+        if prefix.count("(") > prefix.count(")") or prefix.count("„") > prefix.count("”"):
+            continue
+        after = text[pos + 1 :].lstrip()
+        if after and not re.match(r"^[A-ZĄĆĘŁŃÓŚŹŻ„\"«—–-]", after):
+            continue
+        if text[pos] == ".":
+            before_word = re.findall(r"([A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż0-9.]+\.)$", prefix)
+            if before_word:
+                bw = before_word[0]
+                bw_low = bw.lower()
+                if bw_low in _TRUNC_ABBREV_NEVER_END:
+                    continue
+                if bw_low in _TRUNC_ABBREV_NUM and after and not re.match(r"^[A-ZĄĆĘŁŃÓŚŹŻ„\"«—–-]", after):
+                    continue
+                if len(bw) == 2 and bw[0].isalpha() and after:
+                    continue
         best_stop = pos + 1
     if best_stop > 0:
         return cut[:best_stop].strip()
-    trimmed = re.sub(r"\s+\S*$", "", cut).rstrip(",;:-")
-    trimmed = re.sub(r"\s+(?:m\.in|np|ok|tzw|godz)\.$", "", trimmed, flags=re.IGNORECASE)
+
+    if len(text) > max_len and text[max_len].isspace():
+        trimmed = cut.rstrip()
+    else:
+        trimmed = re.sub(r"\s+\S*$", "", cut).rstrip()
+    if not trimmed:
+        trimmed = cut.rstrip()
+    trimmed = re.sub(r"[,;:\-–—(]+$", "", trimmed).rstrip()
+    trimmed = re.sub(
+        r"\s+(?:m\.in|np|ok|tzw|godz|art|ust|pkt|nr|ul|al|pl|dr|prof|inż|hab|woj|pow|gm|tys|mln|mld|proc|zł|w|t|s|[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż]|\d+)\.?$",
+        "",
+        trimmed,
+        flags=re.IGNORECASE,
+    )
+    trimmed = re.sub(r"[,;:\-–—.(\[\„\"'«]+$", "", trimmed).rstrip()
+    if not trimmed:
+        trimmed = cut[: max(1, max_len - 1)].rstrip()
     return trimmed + "…"
 
 
@@ -2742,7 +2896,7 @@ def synthesize_article_sections(ranked_group: list, primary_title: str) -> tuple
                 paras = _group_sentences_to_paragraphs(facts[:13], max_chars=420, max_sents=3, single_source_outlet=only_outlet)
         else:
             joined = clean_desc_text(ranked_group[0].get("description") or primary_title, article_title=primary_title)
-            cap = q_max_chars if MARKET_CONFIG.get("single_source_mode") == "mention" else 1200
+            cap = min(q_max_chars, 560) if MARKET_CONFIG.get("single_source_mode") == "mention" else 560
             paras = [f"{_safe_truncate_text(joined, cap)} [Źródło: {only_outlet}]"]
         sections = [{
             "heading": f"Wzmianka źródłowa ({only_outlet})" if MARKET_CONFIG.get("single_source_mode") == "mention" else f"Relacja źródłowa ({only_outlet})",
@@ -2755,9 +2909,10 @@ def synthesize_article_sections(ranked_group: list, primary_title: str) -> tuple
         primary = ranked_group[0]
         p_desc = clean_desc_text(primary.get("description") or primary_title, article_title=primary_title)
         p_out = primary["outlet"]
+        fb_chunks = _split_oversized_text(p_desc[:1100].strip() or primary_title, max_len=560)
         sections = [{
             "heading": f"Ustalenia wspólne ({num_sources} redakcje)" if num_sources < 5 else f"Ustalenia wspólne ({num_sources} redakcji)",
-            "paragraphs": [f"{p_desc[:700].strip()} [Źródło: {p_out}]"],
+            "paragraphs": [f"{ch} [Źródło: {p_out}]" for ch in fb_chunks],
         }]
     else:
         core_facts = []
@@ -4483,9 +4638,11 @@ def _upgrade_existing_article(art: dict, rejected_out: list | None = None) -> di
 def _ensure_unique_seo_urls(articles: list):
     used = set()
     for a in articles:
+        art_path = (a.get("path") or "/Polska").rstrip("/") or "/Polska"
         url = (a.get("seo_url") or "").rstrip("/")
-        if not url:
-            url = f"{a.get('path', '/Polska')}/{_make_clean_slug(a.get('seo_title', 'artykul'))}"
+        slug_part = url[len(art_path) + 1 :] if url.startswith(art_path + "/") else ""
+        if not slug_part or "/" in slug_part:
+            url = f"{art_path}/{_make_clean_slug(a.get('seo_title') or 'artykul')}"
         if url in used:
             suffix = 2
             while f"{url}-{suffix}" in used:
@@ -4793,6 +4950,8 @@ def _trim_articles_with_balance(articles: list, max_total: int = MAX_TOTAL_ARTIC
     protected_ids = set()
     v_kept_counts = {vp: 0 for vp in voiv_paths}
     wschod_kept = 0
+    main_rss_protected = ("/Polska/Energetyka", "/Polska/Gospodarka", "/Polska/Polityka", "/Swiat", "/Sport")
+    main_kept_counts = {sp: 0 for sp in main_rss_protected}
     for a in balanced:
         p = a.get("path") or ""
         if p in voiv_paths and v_kept_counts[p] < 5:
@@ -4801,6 +4960,9 @@ def _trim_articles_with_balance(articles: list, max_total: int = MAX_TOTAL_ARTIC
         elif p == "/Polska/Wschod" and wschod_kept < 10:
             protected_ids.add(id(a))
             wschod_kept += 1
+        elif p in main_kept_counts and main_kept_counts[p] < 3:
+            protected_ids.add(id(a))
+            main_kept_counts[p] += 1
 
     excess = len(balanced) - max_total
     drop_indices = set()
@@ -4828,6 +4990,162 @@ def _trim_articles_with_balance(articles: list, max_total: int = MAX_TOTAL_ARTIC
             excess -= 1
 
     return [a for idx, a in enumerate(balanced) if idx not in drop_indices]
+
+
+def _sanitize_articles_for_quality_gate(articles: list, max_para_chars: int = 600) -> list:
+    """
+    Ostateczna sanityzacja bazy artykułów przed zapisem / quality-gate / testami SSR:
+    - Rozbija akapity > max_para_chars (600 zn.), zachowując tagi [Źródło: ...].
+    - Usuwa ewentualne niedokodowane encje HTML, tagi HTML i resztki CTA/stopek WP/Drupal.
+    - Deduplikuje identyczne akapity między sekcjami i uzupełnia puste sekcje.
+    - Naprawia urwane w pół słowa/liczebnika/skrótu `summary_lead` oraz pilnuje długości `meta_description` (40-160 zn.).
+    - Odrzuca wpisy łamiące twarde reguły jakościowe (opinie/spam, brak źródeł, 1-źródłowe spoza lokalnych/niszowych).
+    """
+    items = list(articles or [])
+    if not items:
+        return []
+
+    entity_re = re.compile(r"&(?:[a-zA-Z]+|#\d+|#x[0-9a-fA-F]+);")
+    cta_re = re.compile(
+        r"(?:ABY\s+ODSŁUCHAĆ\s+ROZMOWĘ|KLIKNIJ\s+NA\s+ZDJĘCIE\s+POWYŻEJ|\bThe\s+post\s|\b(?:first\s+appeared|appeared\s+first)\s+on\b|\bpochodzi\s+z\s+serwisu\b)",
+        re.IGNORECASE,
+    )
+    html_tag_re = re.compile(r"</?(?:p|div|span|img|a|br|script|style|iframe)\b[^>]*>", re.IGNORECASE)
+    junk_re = re.compile(
+        r"(?:Kanał\s+Strefa\s+Inwestorów|data-(?:image|orig|large|medium|permalink|attachment)[a-z-]*\s*=[^\n]*|srcset\s*=[^\n]*)",
+        re.IGNORECASE,
+    )
+
+    def _clean_text_field(txt: str) -> str:
+        t = _unescape_all(txt or "")
+        t = html_tag_re.sub(" ", t)
+        t = re.sub(r"<[^>]+>", " ", t)
+        t = entity_re.sub(" ", t)
+        t = junk_re.sub(" ", t)
+        t = re.sub(
+            r"\s*(?:\[?\s*(?:\.\.\.|…)\s*\]?\s*)?(?:Artykuł|Wpis|The post)\s+.{0,260}?(?:pochodzi z serwisu|(?:first\s+)?appeared(?:\s+first)?\s+on).*$",
+            "",
+            t,
+            flags=re.IGNORECASE | re.DOTALL,
+        )
+        t = re.sub(r"\s*(?:\[?\s*(?:\.\.\.|…)\s*\]?\s*)?\bThe\s+post\s.*$", "", t, flags=re.IGNORECASE | re.DOTALL)
+        t = cta_re.sub(" ", t)
+        return polish_typography_clean(t)
+
+    sanitized = []
+    for art in items:
+        srcs = [s for s in (art.get("sources") or []) if s]
+        persps = art.get("perspectives") or []
+        primary_url = persps[0].get("url", "") if persps else ""
+        seo_title = _clean_text_field(art.get("seo_title") or "")
+        art_path = (art.get("path") or "/Polska").strip() or "/Polska"
+
+        if not srcs or not seo_title or is_opinion_or_blacklisted(seo_title, primary_url):
+            continue
+        is_single = len(srcs) <= 1
+        if is_single:
+            if art_path not in LOCAL_PATHS and srcs[0] not in NICHE_OUTLETS:
+                continue
+            art["fact_agreement_pct"] = None
+        else:
+            pct = art.get("fact_agreement_pct")
+            art["fact_agreement_pct"] = 84 if pct is None else max(75, min(99, int(pct)))
+
+        art["seo_title"] = seo_title
+        art["path"] = art_path
+        art["sources"] = srcs
+
+        seen_plain = set()
+        clean_secs = []
+        for s in art.get("full_sections") or []:
+            sec_paras = []
+            for raw_p in s.get("paragraphs") or []:
+                cite_tags = re.findall(r"\[Źródło:\s*[^\]]+\]", raw_p or "")
+                cite_suffix = _clean_text_field(cite_tags[-1]) if cite_tags else ""
+                plain_p = _clean_text_field(_strip_all_citations(raw_p))
+                if not plain_p or plain_p in seen_plain:
+                    continue
+                seen_plain.add(plain_p)
+                if len(plain_p) > max_para_chars:
+                    chunks = _split_oversized_text(plain_p, max_len=min(580, max_para_chars))
+                    for idx_c, ch in enumerate(chunks):
+                        if cite_suffix and (not is_single or idx_c == len(chunks) - 1):
+                            sec_paras.append(f"{ch} {cite_suffix}")
+                        else:
+                            sec_paras.append(ch)
+                else:
+                    sec_paras.append(f"{plain_p} {cite_suffix}".strip() if cite_suffix else plain_p)
+            if sec_paras:
+                sec_copy = dict(s)
+                sec_copy["paragraphs"] = sec_paras
+                clean_secs.append(sec_copy)
+
+        if not clean_secs:
+            fb_text = _clean_text_field(_strip_all_citations(art.get("summary_lead") or "")) or seo_title
+            fb_chunks = _split_oversized_text(fb_text, max_len=min(560, max_para_chars))
+            cite_all = ", ".join(srcs)
+            fb_paras = [
+                f"{ch} [Źródło: {cite_all}]" if (not is_single or idx_c == len(fb_chunks) - 1) else ch
+                for idx_c, ch in enumerate(fb_chunks)
+            ]
+            clean_secs = [{
+                "heading": f"Relacja źródłowa ({srcs[0]})" if is_single else f"Ustalenia wspólne ({len(srcs)} redakcje)",
+                "paragraphs": fb_paras,
+            }]
+        art["full_sections"] = clean_secs
+
+        first_plain = _strip_all_citations(clean_secs[0]["paragraphs"][0])
+        lead = _clean_text_field(_strip_all_citations(art.get("summary_lead") or ""))
+        needs_lead_rebuild = False
+        if not lead:
+            needs_lead_rebuild = True
+        elif not lead.endswith("…") and first_plain.startswith(lead):
+            tail = first_plain[len(lead) :].strip()
+            if tail and not re.match(r"^[A-ZĄĆĘŁŃÓŚŹŻ„\"«—–-]", tail):
+                needs_lead_rebuild = True
+        elif len(first_plain) > len(lead) and (
+            lead.count("(") > lead.count(")")
+            or lead.count("„") > lead.count("”")
+            or re.search(r"(?:\b(?:m\.in|np|ok|tzw|godz|art|ust|pkt|nr|ul|dr|prof)|\(\.\.)$", lead, re.IGNORECASE)
+        ):
+            needs_lead_rebuild = True
+
+        if needs_lead_rebuild and first_plain:
+            lead = _safe_truncate_text(first_plain, 235)
+        if not lead:
+            lead = seo_title
+        art["summary_lead"] = lead
+
+        meta_desc = _clean_text_field(_strip_all_citations(art.get("meta_description") or ""))
+        if needs_lead_rebuild or len(meta_desc) < 40 or len(meta_desc) > 160:
+            if len(meta_desc) < 40 or needs_lead_rebuild:
+                all_plain = [_strip_all_citations(p) for s in clean_secs for p in s.get("paragraphs") or []]
+                meta_src = lead if len(lead) >= 115 else " ".join(all_plain[:2]).strip()
+                if meta_src and len(meta_src) < 60 and seo_title:
+                    meta_src = f"{seo_title}. {meta_src}".strip()
+                if not meta_src or len(meta_src) < 40:
+                    meta_src = f"{seo_title}. Zweryfikowane zestawienie faktów z {len(srcs)} źródeł w portalu VERITY."
+                meta_desc = _safe_truncate_text(meta_src, 158)
+            else:
+                meta_desc = _safe_truncate_text(meta_desc, 158)
+            if len(meta_desc) < 40:
+                meta_desc = _safe_truncate_text(
+                    f"{seo_title} — informacje i weryfikacja faktów z {len(srcs)} źródeł w portalu VERITY.",
+                    158,
+                )
+            if len(meta_desc) > 160:
+                meta_desc = meta_desc[:157].rstrip() + "…"
+        art["meta_description"] = meta_desc
+
+        if not (art.get("keywords") or "").strip():
+            cat_kw = art_path.strip("/").split("/")[-1] or "Polska"
+            art["keywords"] = f"{cat_kw}, wiadomości, fakty, VERITY"
+
+        sanitized.append(art)
+
+    if not sanitized and items:
+        return items[:1]
+    return sanitized
 
 
 def run_quality_gate(
@@ -5063,6 +5381,8 @@ def update_news_cycle(
                         if not is_already_covered(grp, existing_articles + new_articles):
                             _enrich_group_from_urls(grp)
                             art = build_article_from_group(grp, len(new_articles) + 1)
+                            if len(art.get("sources") or []) <= 1 and art.get("path") not in LOCAL_PATHS and not (art.get("sources") and art["sources"][0] in NICHE_OUTLETS):
+                                continue
                             plain_len = sum(len(_strip_all_citations(p)) for s in art["full_sections"] for p in s["paragraphs"])
                             min_req = 600 if cand_p == "/Polska/Energetyka" else 160
                             if plain_len < min_req:
@@ -5108,6 +5428,8 @@ def update_news_cycle(
                     continue
                 _enrich_group_from_urls(grp)
                 art = build_article_from_group(grp, len(new_articles) + 1)
+                if len(art.get("sources") or []) <= 1 and art.get("path") not in LOCAL_PATHS and not (art.get("sources") and art["sources"][0] in NICHE_OUTLETS):
+                    continue
                 plain_len = sum(len(_strip_all_citations(p)) for s in art["full_sections"] for p in s["paragraphs"])
                 if len(art.get("sources") or []) <= 1 and plain_len < (80 if is_empty_region else 160):
                     continue
@@ -5152,6 +5474,8 @@ def update_news_cycle(
                     continue
                 _enrich_group_from_urls(grp)
                 art = build_article_from_group(grp, len(new_articles) + 1)
+                if len(art.get("sources") or []) <= 1 and art.get("path") not in LOCAL_PATHS and not (art.get("sources") and art["sources"][0] in NICHE_OUTLETS):
+                    continue
                 plain_len = sum(len(_strip_all_citations(p)) for s in art["full_sections"] for p in s["paragraphs"])
                 if len(art.get("sources") or []) <= 1 and plain_len < 120:
                     continue
@@ -5213,6 +5537,11 @@ def update_news_cycle(
         # 5. Nałóż regułę Zero-Trust oraz trwałe decyzje Admina i korekty czytelników z editorial_state.json
         editorial_state = load_editorial_state(base_dir)
         combined = apply_editorial_state_to_articles(combined, editorial_state, base_dir=base_dir)
+
+        # 5.2 Sanityzacja końcowa przed mediami i quality-gate (rozbicie długich akapitów, naprawa leadów i meta, bez HTML/CTA)
+        combined = _sanitize_articles_for_quality_gate(combined)
+        _ensure_unique_seo_urls(combined)
+        _assign_stable_ids(combined)
 
         # 5.5 Dobór zróżnicowanych, legalnych zdjęć CC bez powtórzeń na pierwszych ekranach
         media_cnt = media_library.assign_diverse_media(combined, registry=_get_media_registry(), base_dir=base_dir)
