@@ -1,14 +1,14 @@
 {
-  "updated_iso": "2026-12-07T13:12:03+00:00",
+  "updated_iso": "2026-12-07T15:03:02+00:00",
   "articles_analyzed": 300,
-  "outlets_ranked": 127,
-  "zero_clickbait_outlets": 112,
-  "overall_clickbait_pct": 1.2,
+  "outlets_ranked": 128,
+  "zero_clickbait_outlets": 113,
+  "overall_clickbait_pct": 1.3,
   "outlets": [
     {
       "outlet": "Gazeta.pl",
-      "articles_count": 42,
-      "multi_source_count": 42,
+      "articles_count": 43,
+      "multi_source_count": 43,
       "primary_count": 3,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
@@ -18,88 +18,112 @@
       "rank": 1
     },
     {
-      "outlet": "naTemat.pl",
-      "articles_count": 20,
-      "multi_source_count": 20,
-      "primary_count": 1,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 97.7,
-      "discrepancy_count": 0,
-      "reliability_score": 98.7,
-      "rank": 2
-    },
-    {
       "outlet": "Wyborcza.pl",
       "articles_count": 25,
       "multi_source_count": 25,
       "primary_count": 0,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
-      "avg_agreement_pct": 97.5,
+      "avg_agreement_pct": 97.6,
       "discrepancy_count": 0,
-      "reliability_score": 98.6,
+      "reliability_score": 98.7,
+      "rank": 2
+    },
+    {
+      "outlet": "naTemat.pl",
+      "articles_count": 23,
+      "multi_source_count": 23,
+      "primary_count": 2,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 97.7,
+      "discrepancy_count": 0,
+      "reliability_score": 98.7,
       "rank": 3
     },
     {
       "outlet": "RadioMaryja.pl",
-      "articles_count": 20,
-      "multi_source_count": 20,
+      "articles_count": 19,
+      "multi_source_count": 19,
       "primary_count": 0,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 97.6,
+      "discrepancy_count": 0,
+      "reliability_score": 98.7,
+      "rank": 4
+    },
+    {
+      "outlet": "NewsLubuski.pl",
+      "articles_count": 6,
+      "multi_source_count": 6,
+      "primary_count": 2,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 97.7,
+      "discrepancy_count": 0,
+      "reliability_score": 98.7,
+      "rank": 5
+    },
+    {
+      "outlet": "Polsat News",
+      "articles_count": 44,
+      "multi_source_count": 44,
+      "primary_count": 17,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
       "avg_agreement_pct": 97.4,
       "discrepancy_count": 0,
       "reliability_score": 98.6,
-      "rank": 4
+      "rank": 6
+    },
+    {
+      "outlet": "Interia Wydarzenia",
+      "articles_count": 41,
+      "multi_source_count": 41,
+      "primary_count": 2,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 97.5,
+      "discrepancy_count": 0,
+      "reliability_score": 98.6,
+      "rank": 7
     },
     {
       "outlet": "Defence24",
-      "articles_count": 16,
-      "multi_source_count": 16,
+      "articles_count": 17,
+      "multi_source_count": 17,
       "primary_count": 3,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
       "avg_agreement_pct": 97.5,
       "discrepancy_count": 0,
       "reliability_score": 98.6,
-      "rank": 5
+      "rank": 8
+    },
+    {
+      "outlet": "Onet Wiadomości",
+      "articles_count": 62,
+      "multi_source_count": 62,
+      "primary_count": 5,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 97.2,
+      "discrepancy_count": 0,
+      "reliability_score": 98.5,
+      "rank": 9
     },
     {
       "outlet": "TVN24",
-      "articles_count": 52,
-      "multi_source_count": 52,
+      "articles_count": 51,
+      "multi_source_count": 51,
       "primary_count": 17,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
       "avg_agreement_pct": 97.2,
       "discrepancy_count": 0,
       "reliability_score": 98.5,
-      "rank": 6
-    },
-    {
-      "outlet": "Polsat News",
-      "articles_count": 42,
-      "multi_source_count": 42,
-      "primary_count": 16,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 97.3,
-      "discrepancy_count": 0,
-      "reliability_score": 98.5,
-      "rank": 7
-    },
-    {
-      "outlet": "Interia Wydarzenia",
-      "articles_count": 39,
-      "multi_source_count": 39,
-      "primary_count": 2,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 97.3,
-      "discrepancy_count": 0,
-      "reliability_score": 98.5,
-      "rank": 8
+      "rank": 10
     },
     {
       "outlet": "Dziennik.pl",
@@ -111,31 +135,43 @@
       "avg_agreement_pct": 97.2,
       "discrepancy_count": 0,
       "reliability_score": 98.5,
-      "rank": 9
+      "rank": 11
     },
     {
       "outlet": "Kresy.pl",
-      "articles_count": 29,
-      "multi_source_count": 29,
+      "articles_count": 28,
+      "multi_source_count": 28,
       "primary_count": 1,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
       "avg_agreement_pct": 97.3,
       "discrepancy_count": 0,
       "reliability_score": 98.5,
-      "rank": 10
+      "rank": 12
     },
     {
-      "outlet": "Onet Wiadomości",
-      "articles_count": 64,
-      "multi_source_count": 64,
-      "primary_count": 5,
+      "outlet": "Radio 90",
+      "articles_count": 8,
+      "multi_source_count": 8,
+      "primary_count": 0,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
-      "avg_agreement_pct": 97.1,
+      "avg_agreement_pct": 97.2,
       "discrepancy_count": 0,
-      "reliability_score": 98.4,
-      "rank": 11
+      "reliability_score": 98.5,
+      "rank": 13
+    },
+    {
+      "outlet": "Instalki.pl",
+      "articles_count": 6,
+      "multi_source_count": 6,
+      "primary_count": 1,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 97.3,
+      "discrepancy_count": 0,
+      "reliability_score": 98.5,
+      "rank": 14
     },
     {
       "outlet": "WP SportoweFakty",
@@ -147,7 +183,7 @@
       "avg_agreement_pct": 97.1,
       "discrepancy_count": 0,
       "reliability_score": 98.4,
-      "rank": 12
+      "rank": 15
     },
     {
       "outlet": "Kaszuby24.pl",
@@ -159,31 +195,7 @@
       "avg_agreement_pct": 97.1,
       "discrepancy_count": 1,
       "reliability_score": 98.4,
-      "rank": 13
-    },
-    {
-      "outlet": "Radio 90",
-      "articles_count": 7,
-      "multi_source_count": 7,
-      "primary_count": 0,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 97.1,
-      "discrepancy_count": 0,
-      "reliability_score": 98.4,
-      "rank": 14
-    },
-    {
-      "outlet": "Rzeczpospolita",
-      "articles_count": 56,
-      "multi_source_count": 56,
-      "primary_count": 23,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 96.9,
-      "discrepancy_count": 0,
-      "reliability_score": 98.3,
-      "rank": 15
+      "rank": 16
     },
     {
       "outlet": "Business Insider PL",
@@ -195,7 +207,7 @@
       "avg_agreement_pct": 97.0,
       "discrepancy_count": 0,
       "reliability_score": 98.3,
-      "rank": 16
+      "rank": 17
     },
     {
       "outlet": "o2.pl",
@@ -207,7 +219,19 @@
       "avg_agreement_pct": 97.0,
       "discrepancy_count": 0,
       "reliability_score": 98.3,
-      "rank": 17
+      "rank": 18
+    },
+    {
+      "outlet": "Radio Kraków",
+      "articles_count": 15,
+      "multi_source_count": 15,
+      "primary_count": 0,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 96.9,
+      "discrepancy_count": 0,
+      "reliability_score": 98.3,
+      "rank": 19
     },
     {
       "outlet": "TVP3 Bydgoszcz",
@@ -219,31 +243,31 @@
       "avg_agreement_pct": 96.9,
       "discrepancy_count": 0,
       "reliability_score": 98.3,
-      "rank": 18
+      "rank": 20
+    },
+    {
+      "outlet": "Rzeczpospolita",
+      "articles_count": 55,
+      "multi_source_count": 55,
+      "primary_count": 22,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 96.8,
+      "discrepancy_count": 0,
+      "reliability_score": 98.2,
+      "rank": 21
     },
     {
       "outlet": "TVP.info",
-      "articles_count": 51,
-      "multi_source_count": 51,
+      "articles_count": 52,
+      "multi_source_count": 52,
       "primary_count": 5,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
       "avg_agreement_pct": 96.8,
       "discrepancy_count": 0,
       "reliability_score": 98.2,
-      "rank": 19
-    },
-    {
-      "outlet": "Radio Kraków",
-      "articles_count": 15,
-      "multi_source_count": 15,
-      "primary_count": 0,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 96.8,
-      "discrepancy_count": 0,
-      "reliability_score": 98.2,
-      "rank": 20
+      "rank": 22
     },
     {
       "outlet": "TVP3 Łódź",
@@ -255,7 +279,7 @@
       "avg_agreement_pct": 96.7,
       "discrepancy_count": 0,
       "reliability_score": 98.2,
-      "rank": 21
+      "rank": 23
     },
     {
       "outlet": "Polsat Sport",
@@ -267,7 +291,19 @@
       "avg_agreement_pct": 96.8,
       "discrepancy_count": 0,
       "reliability_score": 98.2,
-      "rank": 22
+      "rank": 24
+    },
+    {
+      "outlet": "Radio Lublin",
+      "articles_count": 9,
+      "multi_source_count": 9,
+      "primary_count": 2,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 96.7,
+      "discrepancy_count": 0,
+      "reliability_score": 98.2,
+      "rank": 25
     },
     {
       "outlet": "TVP3 Szczecin",
@@ -279,7 +315,19 @@
       "avg_agreement_pct": 96.7,
       "discrepancy_count": 0,
       "reliability_score": 98.2,
-      "rank": 23
+      "rank": 26
+    },
+    {
+      "outlet": "Lublin112.pl",
+      "articles_count": 20,
+      "multi_source_count": 20,
+      "primary_count": 6,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 96.6,
+      "discrepancy_count": 0,
+      "reliability_score": 98.1,
+      "rank": 27
     },
     {
       "outlet": "TVP3 Warszawa",
@@ -291,55 +339,31 @@
       "avg_agreement_pct": 96.6,
       "discrepancy_count": 0,
       "reliability_score": 98.1,
-      "rank": 24
+      "rank": 28
     },
     {
       "outlet": "Wirtualnemedia.pl",
-      "articles_count": 9,
-      "multi_source_count": 9,
+      "articles_count": 10,
+      "multi_source_count": 10,
       "primary_count": 4,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
-      "avg_agreement_pct": 96.4,
+      "avg_agreement_pct": 96.6,
       "discrepancy_count": 0,
-      "reliability_score": 98.0,
-      "rank": 25
+      "reliability_score": 98.1,
+      "rank": 29
     },
     {
-      "outlet": "NewsLubuski.pl",
-      "articles_count": 7,
-      "multi_source_count": 7,
-      "primary_count": 2,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 96.3,
-      "discrepancy_count": 0,
-      "reliability_score": 98.0,
-      "rank": 26
-    },
-    {
-      "outlet": "Lublin112.pl",
-      "articles_count": 20,
-      "multi_source_count": 20,
-      "primary_count": 6,
+      "outlet": "Biznes Interia",
+      "articles_count": 16,
+      "multi_source_count": 16,
+      "primary_count": 1,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
       "avg_agreement_pct": 96.2,
       "discrepancy_count": 0,
       "reliability_score": 97.9,
-      "rank": 27
-    },
-    {
-      "outlet": "GazetaPrawna.pl (DGP)",
-      "articles_count": 11,
-      "multi_source_count": 11,
-      "primary_count": 4,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 96.2,
-      "discrepancy_count": 0,
-      "reliability_score": 97.9,
-      "rank": 28
+      "rank": 30
     },
     {
       "outlet": "Gol24.pl",
@@ -351,19 +375,55 @@
       "avg_agreement_pct": 96.2,
       "discrepancy_count": 0,
       "reliability_score": 97.9,
-      "rank": 29
+      "rank": 31
+    },
+    {
+      "outlet": "TVP3 Kraków",
+      "articles_count": 11,
+      "multi_source_count": 11,
+      "primary_count": 5,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 96.2,
+      "discrepancy_count": 0,
+      "reliability_score": 97.9,
+      "rank": 32
+    },
+    {
+      "outlet": "WNP.pl",
+      "articles_count": 11,
+      "multi_source_count": 11,
+      "primary_count": 3,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 96.2,
+      "discrepancy_count": 0,
+      "reliability_score": 97.9,
+      "rank": 33
+    },
+    {
+      "outlet": "GazetaPrawna.pl (DGP)",
+      "articles_count": 10,
+      "multi_source_count": 10,
+      "primary_count": 4,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 96.2,
+      "discrepancy_count": 0,
+      "reliability_score": 97.9,
+      "rank": 34
     },
     {
       "outlet": "WP Wiadomości",
-      "articles_count": 57,
-      "multi_source_count": 57,
+      "articles_count": 56,
+      "multi_source_count": 56,
       "primary_count": 9,
       "clickbait_count": 1,
       "clickbait_pct": 1.8,
-      "avg_agreement_pct": 97.3,
+      "avg_agreement_pct": 97.4,
       "discrepancy_count": 0,
       "reliability_score": 97.9,
-      "rank": 30
+      "rank": 35
     },
     {
       "outlet": "Weszło.com",
@@ -375,55 +435,31 @@
       "avg_agreement_pct": 96.0,
       "discrepancy_count": 0,
       "reliability_score": 97.8,
-      "rank": 31
+      "rank": 36
     },
     {
-      "outlet": "TVP3 Kraków",
-      "articles_count": 11,
-      "multi_source_count": 11,
-      "primary_count": 5,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 96.0,
-      "discrepancy_count": 0,
-      "reliability_score": 97.8,
-      "rank": 32
-    },
-    {
-      "outlet": "Radio Lublin",
-      "articles_count": 10,
-      "multi_source_count": 10,
+      "outlet": "ePoznan.pl",
+      "articles_count": 8,
+      "multi_source_count": 8,
       "primary_count": 2,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
       "avg_agreement_pct": 96.0,
       "discrepancy_count": 0,
       "reliability_score": 97.8,
-      "rank": 33
+      "rank": 37
     },
     {
-      "outlet": "WNP.pl",
-      "articles_count": 10,
-      "multi_source_count": 10,
+      "outlet": "Radio Białystok",
+      "articles_count": 7,
+      "multi_source_count": 7,
       "primary_count": 3,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
       "avg_agreement_pct": 96.0,
       "discrepancy_count": 0,
       "reliability_score": 97.8,
-      "rank": 34
-    },
-    {
-      "outlet": "ePoznan.pl",
-      "articles_count": 7,
-      "multi_source_count": 7,
-      "primary_count": 2,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 96.0,
-      "discrepancy_count": 0,
-      "reliability_score": 97.8,
-      "rank": 35
+      "rank": 38
     },
     {
       "outlet": "PulsHR",
@@ -435,7 +471,7 @@
       "avg_agreement_pct": 96.0,
       "discrepancy_count": 0,
       "reliability_score": 97.8,
-      "rank": 36
+      "rank": 39
     },
     {
       "outlet": "Radio Szczecin",
@@ -447,7 +483,7 @@
       "avg_agreement_pct": 96.0,
       "discrepancy_count": 0,
       "reliability_score": 97.8,
-      "rank": 37
+      "rank": 40
     },
     {
       "outlet": "TVP3 Opole",
@@ -459,43 +495,31 @@
       "avg_agreement_pct": 96.0,
       "discrepancy_count": 0,
       "reliability_score": 97.8,
-      "rank": 38
+      "rank": 41
     },
     {
-      "outlet": "Radio Białystok",
-      "articles_count": 8,
-      "multi_source_count": 8,
-      "primary_count": 3,
+      "outlet": "TVP3 Wrocław",
+      "articles_count": 12,
+      "multi_source_count": 12,
+      "primary_count": 0,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
       "avg_agreement_pct": 95.8,
       "discrepancy_count": 0,
       "reliability_score": 97.7,
-      "rank": 39
+      "rank": 42
     },
     {
-      "outlet": "Biznes Interia",
-      "articles_count": 18,
-      "multi_source_count": 18,
-      "primary_count": 1,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 95.7,
-      "discrepancy_count": 1,
-      "reliability_score": 97.6,
-      "rank": 40
-    },
-    {
-      "outlet": "TVP3 Wrocław",
-      "articles_count": 11,
-      "multi_source_count": 11,
-      "primary_count": 0,
+      "outlet": "Bankier.pl",
+      "articles_count": 14,
+      "multi_source_count": 14,
+      "primary_count": 3,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
       "avg_agreement_pct": 95.6,
       "discrepancy_count": 0,
       "reliability_score": 97.6,
-      "rank": 41
+      "rank": 43
     },
     {
       "outlet": "TVP3 Lublin",
@@ -507,31 +531,43 @@
       "avg_agreement_pct": 95.6,
       "discrepancy_count": 0,
       "reliability_score": 97.6,
-      "rank": 42
+      "rank": 44
     },
     {
-      "outlet": "Bankier.pl",
-      "articles_count": 17,
-      "multi_source_count": 17,
+      "outlet": "Beskidzka24.pl",
+      "articles_count": 10,
+      "multi_source_count": 10,
+      "primary_count": 6,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 95.4,
+      "discrepancy_count": 0,
+      "reliability_score": 97.5,
+      "rank": 45
+    },
+    {
+      "outlet": "Radio Gdańsk",
+      "articles_count": 9,
+      "multi_source_count": 8,
+      "primary_count": 4,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 95.5,
+      "discrepancy_count": 0,
+      "reliability_score": 97.5,
+      "rank": 46
+    },
+    {
+      "outlet": "TVP3 Poznań",
+      "articles_count": 8,
+      "multi_source_count": 8,
       "primary_count": 3,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
       "avg_agreement_pct": 95.5,
       "discrepancy_count": 0,
       "reliability_score": 97.5,
-      "rank": 43
-    },
-    {
-      "outlet": "Money.pl",
-      "articles_count": 12,
-      "multi_source_count": 12,
-      "primary_count": 6,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 95.5,
-      "discrepancy_count": 0,
-      "reliability_score": 97.5,
-      "rank": 44
+      "rank": 47
     },
     {
       "outlet": "Radio Poznań",
@@ -543,54 +579,18 @@
       "avg_agreement_pct": 95.4,
       "discrepancy_count": 0,
       "reliability_score": 97.5,
-      "rank": 45
-    },
-    {
-      "outlet": "TVP3 Poznań",
-      "articles_count": 7,
-      "multi_source_count": 7,
-      "primary_count": 2,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 95.4,
-      "discrepancy_count": 0,
-      "reliability_score": 97.5,
-      "rank": 46
-    },
-    {
-      "outlet": "Niezależna.pl",
-      "articles_count": 49,
-      "multi_source_count": 49,
-      "primary_count": 10,
-      "clickbait_count": 1,
-      "clickbait_pct": 2.0,
-      "avg_agreement_pct": 96.8,
-      "discrepancy_count": 0,
-      "reliability_score": 97.5,
-      "rank": 47
-    },
-    {
-      "outlet": "Radio Gdańsk",
-      "articles_count": 10,
-      "multi_source_count": 9,
-      "primary_count": 4,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 95.3,
-      "discrepancy_count": 0,
-      "reliability_score": 97.4,
       "rank": 48
     },
     {
-      "outlet": "Beskidzka24.pl",
-      "articles_count": 11,
-      "multi_source_count": 11,
-      "primary_count": 7,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 95.1,
+      "outlet": "Niezależna.pl",
+      "articles_count": 48,
+      "multi_source_count": 48,
+      "primary_count": 10,
+      "clickbait_count": 1,
+      "clickbait_pct": 2.1,
+      "avg_agreement_pct": 96.8,
       "discrepancy_count": 0,
-      "reliability_score": 97.3,
+      "reliability_score": 97.5,
       "rank": 49
     },
     {
@@ -606,38 +606,38 @@
       "rank": 50
     },
     {
-      "outlet": "Puls Biznesu",
-      "articles_count": 10,
-      "multi_source_count": 10,
-      "primary_count": 7,
+      "outlet": "Comparic.pl",
+      "articles_count": 9,
+      "multi_source_count": 9,
+      "primary_count": 0,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
-      "avg_agreement_pct": 95.0,
+      "avg_agreement_pct": 94.9,
       "discrepancy_count": 0,
       "reliability_score": 97.2,
       "rank": 51
     },
     {
-      "outlet": "Parkiet",
+      "outlet": "Money.pl",
+      "articles_count": 9,
+      "multi_source_count": 9,
+      "primary_count": 5,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 94.9,
+      "discrepancy_count": 0,
+      "reliability_score": 97.2,
+      "rank": 52
+    },
+    {
+      "outlet": "WP Finanse",
       "articles_count": 6,
       "multi_source_count": 6,
       "primary_count": 1,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
       "avg_agreement_pct": 95.0,
-      "discrepancy_count": 0,
-      "reliability_score": 97.2,
-      "rank": 52
-    },
-    {
-      "outlet": "TVP3 Rzeszów",
-      "articles_count": 6,
-      "multi_source_count": 6,
-      "primary_count": 0,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 95.0,
-      "discrepancy_count": 0,
+      "discrepancy_count": 1,
       "reliability_score": 97.2,
       "rank": 53
     },
@@ -666,10 +666,10 @@
       "rank": 55
     },
     {
-      "outlet": "TVP3 Kielce",
-      "articles_count": 12,
-      "multi_source_count": 12,
-      "primary_count": 3,
+      "outlet": "TVP3 Katowice",
+      "articles_count": 11,
+      "multi_source_count": 11,
+      "primary_count": 0,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
       "avg_agreement_pct": 94.7,
@@ -678,10 +678,10 @@
       "rank": 56
     },
     {
-      "outlet": "TVP3 Katowice",
+      "outlet": "TVP3 Kielce",
       "articles_count": 11,
       "multi_source_count": 11,
-      "primary_count": 0,
+      "primary_count": 3,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
       "avg_agreement_pct": 94.7,
@@ -702,18 +702,6 @@
       "rank": 58
     },
     {
-      "outlet": "Radio Olsztyn",
-      "articles_count": 8,
-      "multi_source_count": 7,
-      "primary_count": 3,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 94.6,
-      "discrepancy_count": 0,
-      "reliability_score": 97.0,
-      "rank": 59
-    },
-    {
       "outlet": "TVP3 Gdańsk",
       "articles_count": 7,
       "multi_source_count": 7,
@@ -723,19 +711,7 @@
       "avg_agreement_pct": 94.6,
       "discrepancy_count": 0,
       "reliability_score": 97.0,
-      "rank": 60
-    },
-    {
-      "outlet": "WP Finanse",
-      "articles_count": 7,
-      "multi_source_count": 7,
-      "primary_count": 2,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 94.6,
-      "discrepancy_count": 1,
-      "reliability_score": 97.0,
-      "rank": 61
+      "rank": 59
     },
     {
       "outlet": "Niedziela.pl",
@@ -747,79 +723,43 @@
       "avg_agreement_pct": 97.6,
       "discrepancy_count": 0,
       "reliability_score": 97.0,
-      "rank": 62
-    },
-    {
-      "outlet": "Comparic.pl",
-      "articles_count": 7,
-      "multi_source_count": 7,
-      "primary_count": 0,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 94.3,
-      "discrepancy_count": 0,
-      "reliability_score": 96.9,
-      "rank": 63
+      "rank": 60
     },
     {
       "outlet": "Radio Wrocław",
-      "articles_count": 11,
-      "multi_source_count": 11,
+      "articles_count": 10,
+      "multi_source_count": 10,
       "primary_count": 4,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
       "avg_agreement_pct": 94.2,
       "discrepancy_count": 0,
       "reliability_score": 96.8,
-      "rank": 64
+      "rank": 61
     },
     {
-      "outlet": "Instalki.pl",
-      "articles_count": 5,
-      "multi_source_count": 5,
-      "primary_count": 1,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 97.2,
-      "discrepancy_count": 0,
-      "reliability_score": 96.8,
-      "rank": 65
-    },
-    {
-      "outlet": "Warszawa w Pigułce",
-      "articles_count": 28,
-      "multi_source_count": 28,
-      "primary_count": 5,
-      "clickbait_count": 1,
-      "clickbait_pct": 3.6,
-      "avg_agreement_pct": 96.5,
-      "discrepancy_count": 1,
-      "reliability_score": 96.8,
-      "rank": 66
-    },
-    {
-      "outlet": "Rzeszow-News.pl",
-      "articles_count": 12,
-      "multi_source_count": 12,
-      "primary_count": 5,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 93.7,
-      "discrepancy_count": 0,
-      "reliability_score": 96.5,
-      "rank": 67
-    },
-    {
-      "outlet": "Farmer.pl",
-      "articles_count": 7,
-      "multi_source_count": 7,
+      "outlet": "Radio Olsztyn",
+      "articles_count": 9,
+      "multi_source_count": 8,
       "primary_count": 3,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
-      "avg_agreement_pct": 93.7,
+      "avg_agreement_pct": 94.2,
       "discrepancy_count": 0,
-      "reliability_score": 96.5,
-      "rank": 68
+      "reliability_score": 96.8,
+      "rank": 62
+    },
+    {
+      "outlet": "Warszawa w Pigułce",
+      "articles_count": 27,
+      "multi_source_count": 27,
+      "primary_count": 5,
+      "clickbait_count": 1,
+      "clickbait_pct": 3.7,
+      "avg_agreement_pct": 96.5,
+      "discrepancy_count": 1,
+      "reliability_score": 96.8,
+      "rank": 63
     },
     {
       "outlet": "Fakt.pl",
@@ -828,10 +768,22 @@
       "primary_count": 3,
       "clickbait_count": 1,
       "clickbait_pct": 5.0,
-      "avg_agreement_pct": 96.8,
+      "avg_agreement_pct": 97.1,
+      "discrepancy_count": 0,
+      "reliability_score": 96.7,
+      "rank": 64
+    },
+    {
+      "outlet": "Rzeszow-News.pl",
+      "articles_count": 11,
+      "multi_source_count": 11,
+      "primary_count": 5,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 93.6,
       "discrepancy_count": 0,
       "reliability_score": 96.5,
-      "rank": 69
+      "rank": 65
     },
     {
       "outlet": "Radio Index",
@@ -843,7 +795,7 @@
       "avg_agreement_pct": 96.4,
       "discrepancy_count": 0,
       "reliability_score": 96.4,
-      "rank": 70
+      "rank": 66
     },
     {
       "outlet": "Radio Piekary",
@@ -855,7 +807,19 @@
       "avg_agreement_pct": 96.4,
       "discrepancy_count": 0,
       "reliability_score": 96.4,
-      "rank": 71
+      "rank": 67
+    },
+    {
+      "outlet": "Tabletowo.pl",
+      "articles_count": 5,
+      "multi_source_count": 5,
+      "primary_count": 1,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 96.4,
+      "discrepancy_count": 0,
+      "reliability_score": 96.4,
+      "rank": 68
     },
     {
       "outlet": "Przegląd Sportowy",
@@ -867,34 +831,70 @@
       "avg_agreement_pct": 97.0,
       "discrepancy_count": 0,
       "reliability_score": 96.4,
-      "rank": 72
+      "rank": 69
+    },
+    {
+      "outlet": "Farmer.pl",
+      "articles_count": 6,
+      "multi_source_count": 6,
+      "primary_count": 2,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 93.3,
+      "discrepancy_count": 0,
+      "reliability_score": 96.3,
+      "rank": 70
+    },
+    {
+      "outlet": "Pościgi.pl",
+      "articles_count": 17,
+      "multi_source_count": 17,
+      "primary_count": 6,
+      "clickbait_count": 1,
+      "clickbait_pct": 5.9,
+      "avg_agreement_pct": 96.7,
+      "discrepancy_count": 0,
+      "reliability_score": 96.1,
+      "rank": 71
     },
     {
       "outlet": "Forsal.pl",
-      "articles_count": 24,
-      "multi_source_count": 24,
+      "articles_count": 26,
+      "multi_source_count": 26,
       "primary_count": 10,
       "clickbait_count": 1,
-      "clickbait_pct": 4.2,
-      "avg_agreement_pct": 95.3,
+      "clickbait_pct": 3.8,
+      "avg_agreement_pct": 95.2,
       "discrepancy_count": 1,
+      "reliability_score": 96.0,
+      "rank": 72
+    },
+    {
+      "outlet": "Parkiet",
+      "articles_count": 5,
+      "multi_source_count": 5,
+      "primary_count": 1,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 95.6,
+      "discrepancy_count": 0,
       "reliability_score": 95.9,
       "rank": 73
     },
     {
-      "outlet": "CyberDefence24",
+      "outlet": "Słowo Polskie (Żytomierz)",
       "articles_count": 5,
-      "multi_source_count": 5,
-      "primary_count": 3,
+      "multi_source_count": 4,
+      "primary_count": 2,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
-      "avg_agreement_pct": 95.2,
-      "discrepancy_count": 1,
-      "reliability_score": 95.7,
+      "avg_agreement_pct": 95.5,
+      "discrepancy_count": 0,
+      "reliability_score": 95.9,
       "rank": 74
     },
     {
-      "outlet": "Wroclaw.pl",
+      "outlet": "CyberDefence24",
       "articles_count": 5,
       "multi_source_count": 5,
       "primary_count": 2,
@@ -906,19 +906,43 @@
       "rank": 75
     },
     {
-      "outlet": "Słowo Polskie (Żytomierz)",
+      "outlet": "TVP3 Rzeszów",
       "articles_count": 5,
-      "multi_source_count": 4,
-      "primary_count": 2,
+      "multi_source_count": 5,
+      "primary_count": 0,
       "clickbait_count": 0,
       "clickbait_pct": 0.0,
-      "avg_agreement_pct": 95.0,
+      "avg_agreement_pct": 95.2,
       "discrepancy_count": 0,
-      "reliability_score": 95.6,
+      "reliability_score": 95.7,
       "rank": 76
     },
     {
-      "outlet": "Świdnica24.pl",
+      "outlet": "Wroclaw.pl",
+      "articles_count": 5,
+      "multi_source_count": 5,
+      "primary_count": 2,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 95.2,
+      "discrepancy_count": 0,
+      "reliability_score": 95.7,
+      "rank": 77
+    },
+    {
+      "outlet": "Opolska360.pl",
+      "articles_count": 6,
+      "multi_source_count": 4,
+      "primary_count": 5,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 92.0,
+      "discrepancy_count": 0,
+      "reliability_score": 95.6,
+      "rank": 78
+    },
+    {
+      "outlet": "Biełsat",
       "articles_count": 4,
       "multi_source_count": 4,
       "primary_count": 0,
@@ -927,19 +951,19 @@
       "avg_agreement_pct": 98.0,
       "discrepancy_count": 0,
       "reliability_score": 95.6,
-      "rank": 77
+      "rank": 79
     },
     {
-      "outlet": "Pościgi.pl",
-      "articles_count": 14,
-      "multi_source_count": 14,
-      "primary_count": 6,
-      "clickbait_count": 1,
-      "clickbait_pct": 7.1,
-      "avg_agreement_pct": 96.4,
+      "outlet": "LRT.lt po polsku",
+      "articles_count": 4,
+      "multi_source_count": 4,
+      "primary_count": 0,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 98.0,
       "discrepancy_count": 0,
-      "reliability_score": 95.5,
-      "rank": 78
+      "reliability_score": 95.6,
+      "rank": 80
     },
     {
       "outlet": "Radio PiK",
@@ -948,10 +972,34 @@
       "primary_count": 1,
       "clickbait_count": 1,
       "clickbait_pct": 7.7,
-      "avg_agreement_pct": 96.8,
+      "avg_agreement_pct": 96.6,
       "discrepancy_count": 0,
-      "reliability_score": 95.5,
-      "rank": 79
+      "reliability_score": 95.4,
+      "rank": 81
+    },
+    {
+      "outlet": "Telepolis.pl",
+      "articles_count": 4,
+      "multi_source_count": 4,
+      "primary_count": 0,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 97.5,
+      "discrepancy_count": 0,
+      "reliability_score": 95.3,
+      "rank": 82
+    },
+    {
+      "outlet": "Puls Biznesu",
+      "articles_count": 12,
+      "multi_source_count": 12,
+      "primary_count": 7,
+      "clickbait_count": 1,
+      "clickbait_pct": 8.3,
+      "avg_agreement_pct": 96.3,
+      "discrepancy_count": 0,
+      "reliability_score": 95.1,
+      "rank": 83
     },
     {
       "outlet": "Podhale24.pl",
@@ -963,19 +1011,7 @@
       "avg_agreement_pct": 94.0,
       "discrepancy_count": 0,
       "reliability_score": 95.0,
-      "rank": 80
-    },
-    {
-      "outlet": "4Lomza.pl",
-      "articles_count": 4,
-      "multi_source_count": 4,
-      "primary_count": 0,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 96.5,
-      "discrepancy_count": 0,
-      "reliability_score": 94.7,
-      "rank": 81
+      "rank": 84
     },
     {
       "outlet": "Energetyka24",
@@ -987,7 +1023,7 @@
       "avg_agreement_pct": 96.0,
       "discrepancy_count": 1,
       "reliability_score": 94.5,
-      "rank": 82
+      "rank": 85
     },
     {
       "outlet": "TVP3 Białystok",
@@ -999,19 +1035,7 @@
       "avg_agreement_pct": 96.0,
       "discrepancy_count": 0,
       "reliability_score": 94.5,
-      "rank": 83
-    },
-    {
-      "outlet": "Tabletowo.pl",
-      "articles_count": 4,
-      "multi_source_count": 4,
-      "primary_count": 1,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 96.0,
-      "discrepancy_count": 0,
-      "reliability_score": 94.5,
-      "rank": 84
+      "rank": 86
     },
     {
       "outlet": "Interia Sport",
@@ -1023,19 +1047,7 @@
       "avg_agreement_pct": 96.4,
       "discrepancy_count": 0,
       "reliability_score": 94.5,
-      "rank": 85
-    },
-    {
-      "outlet": "Gorzowianin.com",
-      "articles_count": 4,
-      "multi_source_count": 4,
-      "primary_count": 1,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 95.5,
-      "discrepancy_count": 0,
-      "reliability_score": 94.2,
-      "rank": 86
+      "rank": 87
     },
     {
       "outlet": "Sport.pl",
@@ -1047,18 +1059,6 @@
       "avg_agreement_pct": 96.1,
       "discrepancy_count": 0,
       "reliability_score": 94.0,
-      "rank": 87
-    },
-    {
-      "outlet": "Opolska360.pl",
-      "articles_count": 5,
-      "multi_source_count": 4,
-      "primary_count": 4,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 92.0,
-      "discrepancy_count": 0,
-      "reliability_score": 93.9,
       "rank": 88
     },
     {
@@ -1086,19 +1086,7 @@
       "rank": 90
     },
     {
-      "outlet": "TKO Olsztyn",
-      "articles_count": 4,
-      "multi_source_count": 4,
-      "primary_count": 1,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 95.0,
-      "discrepancy_count": 0,
-      "reliability_score": 93.9,
-      "rank": 91
-    },
-    {
-      "outlet": "Biełsat",
+      "outlet": "Auto Świat",
       "articles_count": 3,
       "multi_source_count": 3,
       "primary_count": 0,
@@ -1107,7 +1095,7 @@
       "avg_agreement_pct": 98.0,
       "discrepancy_count": 0,
       "reliability_score": 93.9,
-      "rank": 92
+      "rank": 91
     },
     {
       "outlet": "CoZaDzień.pl",
@@ -1119,10 +1107,10 @@
       "avg_agreement_pct": 98.0,
       "discrepancy_count": 1,
       "reliability_score": 93.9,
-      "rank": 93
+      "rank": 92
     },
     {
-      "outlet": "LRT.lt po polsku",
+      "outlet": "Świdnica24.pl",
       "articles_count": 3,
       "multi_source_count": 3,
       "primary_count": 0,
@@ -1131,7 +1119,7 @@
       "avg_agreement_pct": 98.0,
       "discrepancy_count": 0,
       "reliability_score": 93.9,
-      "rank": 94
+      "rank": 93
     },
     {
       "outlet": "Benchmark.pl",
@@ -1143,7 +1131,7 @@
       "avg_agreement_pct": 94.5,
       "discrepancy_count": 0,
       "reliability_score": 93.6,
-      "rank": 95
+      "rank": 94
     },
     {
       "outlet": "TVP3 Olsztyn",
@@ -1155,6 +1143,18 @@
       "avg_agreement_pct": 94.5,
       "discrepancy_count": 0,
       "reliability_score": 93.6,
+      "rank": 95
+    },
+    {
+      "outlet": "4Lomza.pl",
+      "articles_count": 3,
+      "multi_source_count": 3,
+      "primary_count": 0,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 97.3,
+      "discrepancy_count": 0,
+      "reliability_score": 93.5,
       "rank": 96
     },
     {
@@ -1170,18 +1170,6 @@
       "rank": 97
     },
     {
-      "outlet": "Telepolis.pl",
-      "articles_count": 3,
-      "multi_source_count": 3,
-      "primary_count": 0,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 97.3,
-      "discrepancy_count": 0,
-      "reliability_score": 93.5,
-      "rank": 98
-    },
-    {
       "outlet": "TylkoTorun.pl",
       "articles_count": 3,
       "multi_source_count": 3,
@@ -1191,7 +1179,7 @@
       "avg_agreement_pct": 97.3,
       "discrepancy_count": 0,
       "reliability_score": 93.5,
-      "rank": 99
+      "rank": 98
     },
     {
       "outlet": "Znad Niemna",
@@ -1203,7 +1191,43 @@
       "avg_agreement_pct": 97.0,
       "discrepancy_count": 0,
       "reliability_score": 93.3,
+      "rank": 99
+    },
+    {
+      "outlet": "TKO Olsztyn",
+      "articles_count": 4,
+      "multi_source_count": 4,
+      "primary_count": 2,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 93.5,
+      "discrepancy_count": 0,
+      "reliability_score": 93.1,
       "rank": 100
+    },
+    {
+      "outlet": "Wiadomości Handlowe",
+      "articles_count": 4,
+      "multi_source_count": 4,
+      "primary_count": 2,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 93.5,
+      "discrepancy_count": 0,
+      "reliability_score": 93.1,
+      "rank": 101
+    },
+    {
+      "outlet": "CzasNaOpole.pl",
+      "articles_count": 3,
+      "multi_source_count": 3,
+      "primary_count": 0,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 96.0,
+      "discrepancy_count": 0,
+      "reliability_score": 92.8,
+      "rank": 102
     },
     {
       "outlet": "Newsweek Polska",
@@ -1215,7 +1239,19 @@
       "avg_agreement_pct": 95.3,
       "discrepancy_count": 0,
       "reliability_score": 92.4,
-      "rank": 101
+      "rank": 103
+    },
+    {
+      "outlet": "Space24",
+      "articles_count": 3,
+      "multi_source_count": 3,
+      "primary_count": 2,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 95.3,
+      "discrepancy_count": 0,
+      "reliability_score": 92.4,
+      "rank": 104
     },
     {
       "outlet": "info.elblag.pl",
@@ -1227,19 +1263,7 @@
       "avg_agreement_pct": 95.3,
       "discrepancy_count": 0,
       "reliability_score": 92.4,
-      "rank": 102
-    },
-    {
-      "outlet": "Auto Świat",
-      "articles_count": 2,
-      "multi_source_count": 2,
-      "primary_count": 0,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 98.0,
-      "discrepancy_count": 0,
-      "reliability_score": 92.2,
-      "rank": 103
+      "rank": 105
     },
     {
       "outlet": "Gazeta Krakowska",
@@ -1251,7 +1275,19 @@
       "avg_agreement_pct": 98.0,
       "discrepancy_count": 0,
       "reliability_score": 92.2,
-      "rank": 104
+      "rank": 106
+    },
+    {
+      "outlet": "Gorzowianin.com",
+      "articles_count": 2,
+      "multi_source_count": 2,
+      "primary_count": 1,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 98.0,
+      "discrepancy_count": 0,
+      "reliability_score": 92.2,
+      "rank": 107
     },
     {
       "outlet": "PetroNews.pl",
@@ -1263,7 +1299,19 @@
       "avg_agreement_pct": 98.0,
       "discrepancy_count": 0,
       "reliability_score": 92.2,
-      "rank": 105
+      "rank": 108
+    },
+    {
+      "outlet": "Radio Ostrowiec",
+      "articles_count": 2,
+      "multi_source_count": 1,
+      "primary_count": 1,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 98.0,
+      "discrepancy_count": 0,
+      "reliability_score": 92.2,
+      "rank": 109
     },
     {
       "outlet": "XYZ.pl",
@@ -1275,19 +1323,7 @@
       "avg_agreement_pct": 98.0,
       "discrepancy_count": 0,
       "reliability_score": 92.2,
-      "rank": 106
-    },
-    {
-      "outlet": "Radio Kielce",
-      "articles_count": 9,
-      "multi_source_count": 9,
-      "primary_count": 1,
-      "clickbait_count": 1,
-      "clickbait_pct": 11.1,
-      "avg_agreement_pct": 92.7,
-      "discrepancy_count": 0,
-      "reliability_score": 92.1,
-      "rank": 107
+      "rank": 110
     },
     {
       "outlet": "TVS Śląsk",
@@ -1299,7 +1335,43 @@
       "avg_agreement_pct": 91.5,
       "discrepancy_count": 0,
       "reliability_score": 92.0,
-      "rank": 108
+      "rank": 111
+    },
+    {
+      "outlet": "300Gospodarka",
+      "articles_count": 2,
+      "multi_source_count": 2,
+      "primary_count": 0,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 97.0,
+      "discrepancy_count": 0,
+      "reliability_score": 91.7,
+      "rank": 112
+    },
+    {
+      "outlet": "WysokieNapiecie.pl",
+      "articles_count": 3,
+      "multi_source_count": 3,
+      "primary_count": 2,
+      "clickbait_count": 0,
+      "clickbait_pct": 0.0,
+      "avg_agreement_pct": 93.3,
+      "discrepancy_count": 0,
+      "reliability_score": 91.3,
+      "rank": 113
+    },
+    {
+      "outlet": "Radio Kielce",
+      "articles_count": 8,
+      "multi_source_count": 8,
+      "primary_count": 1,
+      "clickbait_count": 1,
+      "clickbait_pct": 12.5,
+      "avg_agreement_pct": 92.0,
+      "discrepancy_count": 0,
+      "reliability_score": 91.2,
+      "rank": 114
     },
     {
       "outlet": "Kurier Wileński",
@@ -1311,7 +1383,7 @@
       "avg_agreement_pct": 96.0,
       "discrepancy_count": 0,
       "reliability_score": 91.1,
-      "rank": 109
+      "rank": 115
     },
     {
       "outlet": "Radio Impuls",
@@ -1323,31 +1395,7 @@
       "avg_agreement_pct": 96.0,
       "discrepancy_count": 0,
       "reliability_score": 91.1,
-      "rank": 110
-    },
-    {
-      "outlet": "Suwałki24.pl",
-      "articles_count": 2,
-      "multi_source_count": 2,
-      "primary_count": 0,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 96.0,
-      "discrepancy_count": 1,
-      "reliability_score": 91.1,
-      "rank": 111
-    },
-    {
-      "outlet": "WysokieNapiecie.pl",
-      "articles_count": 2,
-      "multi_source_count": 2,
-      "primary_count": 1,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 96.0,
-      "discrepancy_count": 0,
-      "reliability_score": 91.1,
-      "rank": 112
+      "rank": 116
     },
     {
       "outlet": "Asta24.pl",
@@ -1359,31 +1407,7 @@
       "avg_agreement_pct": 95.0,
       "discrepancy_count": 0,
       "reliability_score": 90.6,
-      "rank": 113
-    },
-    {
-      "outlet": "Space24",
-      "articles_count": 2,
-      "multi_source_count": 2,
-      "primary_count": 1,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 95.0,
-      "discrepancy_count": 0,
-      "reliability_score": 90.6,
-      "rank": 114
-    },
-    {
-      "outlet": "Wiadomości Handlowe",
-      "articles_count": 2,
-      "multi_source_count": 2,
-      "primary_count": 1,
-      "clickbait_count": 0,
-      "clickbait_pct": 0.0,
-      "avg_agreement_pct": 95.0,
-      "discrepancy_count": 0,
-      "reliability_score": 90.6,
-      "rank": 115
+      "rank": 117
     },
     {
       "outlet": "Kurier Galicyjski",
@@ -1395,7 +1419,7 @@
       "avg_agreement_pct": 94.0,
       "discrepancy_count": 0,
       "reliability_score": 90.0,
-      "rank": 116
+      "rank": 118
     },
     {
       "outlet": "Studio Wschód",
@@ -1407,7 +1431,7 @@
       "avg_agreement_pct": 94.0,
       "discrepancy_count": 0,
       "reliability_score": 90.0,
-      "rank": 117
+      "rank": 119
     },
     {
       "outlet": "Medonet.pl",
@@ -1419,7 +1443,7 @@
       "avg_agreement_pct": 96.8,
       "discrepancy_count": 0,
       "reliability_score": 89.6,
-      "rank": 118
+      "rank": 120
     },
     {
       "outlet": "CHIP.pl",
@@ -1431,7 +1455,7 @@
       "avg_agreement_pct": 92.0,
       "discrepancy_count": 0,
       "reliability_score": 88.9,
-      "rank": 119
+      "rank": 121
     },
     {
       "outlet": "InfoSecurity24",
@@ -1443,7 +1467,7 @@
       "avg_agreement_pct": 92.0,
       "discrepancy_count": 0,
       "reliability_score": 88.9,
-      "rank": 120
+      "rank": 122
     },
     {
       "outlet": "PurePC",
@@ -1455,7 +1479,7 @@
       "avg_agreement_pct": 92.0,
       "discrepancy_count": 0,
       "reliability_score": 88.9,
-      "rank": 121
+      "rank": 123
     },
     {
       "outlet": "Radio ZW",
@@ -1467,7 +1491,7 @@
       "avg_agreement_pct": 92.0,
       "discrepancy_count": 0,
       "reliability_score": 88.9,
-      "rank": 122
+      "rank": 124
     },
     {
       "outlet": "Subiektywnie o Finansach",
@@ -1479,19 +1503,7 @@
       "avg_agreement_pct": 92.0,
       "discrepancy_count": 0,
       "reliability_score": 88.9,
-      "rank": 123
-    },
-    {
-      "outlet": "CzasNaOpole.pl",
-      "articles_count": 4,
-      "multi_source_count": 3,
-      "primary_count": 1,
-      "clickbait_count": 1,
-      "clickbait_pct": 25.0,
-      "avg_agreement_pct": 96.0,
-      "discrepancy_count": 0,
-      "reliability_score": 85.7,
-      "rank": 124
+      "rank": 125
     },
     {
       "outlet": "Kurier Poranny",
@@ -1503,40 +1515,47 @@
       "avg_agreement_pct": 85.0,
       "discrepancy_count": 0,
       "reliability_score": 85.1,
-      "rank": 125
-    },
-    {
-      "outlet": "Bochnianin.pl",
-      "articles_count": 3,
-      "multi_source_count": 3,
-      "primary_count": 1,
-      "clickbait_count": 1,
-      "clickbait_pct": 33.3,
-      "avg_agreement_pct": 98.0,
-      "discrepancy_count": 0,
-      "reliability_score": 82.2,
       "rank": 126
     },
     {
-      "outlet": "Bielsko.biala.pl",
-      "articles_count": 6,
-      "multi_source_count": 6,
+      "outlet": "Bochnianin.pl",
+      "articles_count": 2,
+      "multi_source_count": 2,
       "primary_count": 1,
-      "clickbait_count": 3,
+      "clickbait_count": 1,
       "clickbait_pct": 50.0,
-      "avg_agreement_pct": 94.3,
+      "avg_agreement_pct": 98.0,
       "discrepancy_count": 0,
-      "reliability_score": 79.4,
+      "reliability_score": 74.7,
       "rank": 127
+    },
+    {
+      "outlet": "Bielsko.biala.pl",
+      "articles_count": 5,
+      "multi_source_count": 5,
+      "primary_count": 0,
+      "clickbait_count": 3,
+      "clickbait_pct": 60.0,
+      "avg_agreement_pct": 94.4,
+      "discrepancy_count": 0,
+      "reliability_score": 74.3,
+      "rank": 128
     }
   ],
   "clickbait_examples": [
     {
-      "outlet": "CzasNaOpole.pl",
-      "original": "Minął tydzień",
-      "fact": "W Korei Płd. były prezydent Han Duck-son został skazany na trzy lata więzienia za nadużycie władzy",
-      "seo_url": "/Polska/Regiony/Opolskie/w-korei-pld-byly-prezydent-han-duck-son-zostal-skazany-na-trzy-lata",
-      "display_date": "07.12.2026, 11:58"
+      "outlet": "rc.fm",
+      "original": "Pożar chlewni",
+      "fact": "Pożar w gospodarstwie. W akcji ponad 20 zastępów straży",
+      "seo_url": "/Polska/Regiony/Wielkopolskie/pozar-w-gospodarstwie-w-akcji-ponad-20-zastepow-strazy",
+      "display_date": "07.12.2026, 15:02"
+    },
+    {
+      "outlet": "Puls Biznesu",
+      "original": "Akcje Tesli mocno tanieją. Zaskakujące zakończenie rozmów o fuzji ze SpaceX",
+      "fact": "Tesla i SpaceX zrywają rozmowy o fuzji. Akcje Tesli tracą ponad 9%",
+      "seo_url": "/Swiat/tesla-i-spacex-zrywaja-rozmowy-o-fuzji-akcje-tesli-traca-ponad-9",
+      "display_date": "07.12.2026, 15:02"
     },
     {
       "outlet": "Sport.pl",
