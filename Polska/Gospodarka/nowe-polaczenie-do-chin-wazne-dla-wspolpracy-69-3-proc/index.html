@@ -78,6 +78,15 @@
           "@type": "Organization",
           "name": "Warszawa w Pigułce"
         }
+      },
+      {
+        "@type": "NewsArticle",
+        "headline": "Polska rozwija współpracę handlową z Chinami. W Pekinie podpisano protokół określający warunki eksportu do Chin polskich produktów paszowych z przetworzonego białka pochodzenia drobiowego",
+        "url": "https://www.radiomaryja.pl/informacje/polska-rozwija-wspolprace-handlowa-z-chinami-w-pekinie-podpisano-protokol-okreslajacy-warunki-eksportu-do-chin-polskich-produktow-paszowych-z-przetworzonego-bialka-pochodzenia-drobiowego/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "RadioMaryja.pl"
+        }
       }
     ]
   },
@@ -136,7 +145,7 @@
         "name": "Kogo dotyczy i w jakim obszarze wywołuje skutki?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Dotyczy grupy: Obywatele i instytucje w Polsce (obszar: Portfel, podatki i rynek). Status: Potwierdzone (2 źródła)."
+          "text": "Dotyczy grupy: Obywatele i instytucje w Polsce (obszar: Portfel, podatki i rynek). Status: Potwierdzone (3 źródła)."
         }
       }
     ]
@@ -171,7 +180,7 @@
           Konto
         </button>
         <button class="queue-btn" onclick="switchView(currentView === 'public' ? 'editorial' : 'public')">
-          <span class="btn-label-full">Kolejka redakcyjna</span><span class="btn-label-short">Kolejka</span> <span id="pendingBadge" class="queue-count">1</span>
+          <span class="btn-label-full">Kolejka redakcyjna</span><span class="btn-label-short">Kolejka</span> <span id="pendingBadge" class="queue-count">2</span>
         </button>
       </div>
     </div>
@@ -188,7 +197,7 @@
           </div>
         </a>
 
-        <a id="weatherBubble" class="weather-bubble" href="../../../pogoda/" onclick="return fixFileHref(event)" title="Warszawa: Opady deszczu, 1.5°C — kliknij, aby otworzyć mapę pogody" aria-label="Pogoda: Warszawa, 2°C, Opady deszczu. Otwórz mapę pogody."><span class="wb-ico" aria-hidden="true">🌧️</span><span class="wb-city">Warszawa</span><span class="wb-temp">2°C</span></a>
+        <a id="weatherBubble" class="weather-bubble" href="../../../pogoda/" onclick="return fixFileHref(event)" title="Warszawa: Opady deszczu, 0.8°C — kliknij, aby otworzyć mapę pogody" aria-label="Pogoda: Warszawa, 1°C, Opady deszczu. Otwórz mapę pogody."><span class="wb-ico" aria-hidden="true">🌧️</span><span class="wb-city">Warszawa</span><span class="wb-temp">1°C</span></a>
 
         <div class="header-controls">
           <div class="search-box">
@@ -267,7 +276,7 @@
     </div>
     </div>
   </header>
-  <div class="market-ticker" role="region" aria-label="Notowania rynkowe"><div class="container market-ticker-inner"><div class="ticker-track"><span class="ticker-pill"><span class="tk-lbl">EUR/PLN</span><span class="tk-val">4.44</span><span class="mkt-chg chg-down">▼ -0.03%</span></span><span class="ticker-pill"><span class="tk-lbl">USD/PLN</span><span class="tk-val">4.09</span><span class="mkt-chg chg-down">▼ -0.01%</span></span><span class="ticker-pill"><span class="tk-lbl">NOK/PLN</span><span class="tk-val">0.41</span><span class="mkt-chg chg-down">▼ -0.17%</span></span><span class="ticker-pill"><span class="tk-lbl">CHF/PLN</span><span class="tk-val">4.78</span><span class="mkt-chg chg-down">▼ -0.43%</span></span><span class="ticker-pill"><span class="tk-lbl">WIG20</span><span class="tk-val">4 143</span><span class="mkt-chg chg-down">▼ -1.55%</span></span><span class="ticker-pill"><span class="tk-lbl">S&amp;P 500</span><span class="tk-val">7 208</span><span class="mkt-chg chg-down">▼ -0.20%</span></span><span class="ticker-pill"><span class="tk-lbl">OBX Oslo</span><span class="tk-val">2 051</span><span class="mkt-chg chg-down">▼ -0.20%</span></span><span class="ticker-pill"><span class="tk-lbl">BTC</span><span class="tk-val">$46 316</span><span class="mkt-chg chg-down">▼ -3.17%</span></span></div><a class="ticker-more" href="../../../rynki/" onclick="return fixFileHref(event)"><span class="tk-more-full">Wszystkie notowania →</span><span class="tk-more-short">Rynki →</span></a></div></div>
+  <div class="market-ticker" role="region" aria-label="Notowania rynkowe"><div class="container market-ticker-inner"><div class="ticker-track"><span class="ticker-pill"><span class="tk-lbl">EUR/PLN</span><span class="tk-val">4.44</span><span class="mkt-chg chg-down">▼ -0.03%</span></span><span class="ticker-pill"><span class="tk-lbl">USD/PLN</span><span class="tk-val">4.09</span><span class="mkt-chg chg-down">▼ -0.01%</span></span><span class="ticker-pill"><span class="tk-lbl">NOK/PLN</span><span class="tk-val">0.41</span><span class="mkt-chg chg-down">▼ -0.17%</span></span><span class="ticker-pill"><span class="tk-lbl">CHF/PLN</span><span class="tk-val">4.78</span><span class="mkt-chg chg-down">▼ -0.43%</span></span><span class="ticker-pill"><span class="tk-lbl">WIG20</span><span class="tk-val">4 139</span><span class="mkt-chg chg-down">▼ -1.64%</span></span><span class="ticker-pill"><span class="tk-lbl">S&amp;P 500</span><span class="tk-val">7 244</span><span class="mkt-chg chg-up">▲ +0.30%</span></span><span class="ticker-pill"><span class="tk-lbl">OBX Oslo</span><span class="tk-val">2 051</span><span class="mkt-chg chg-down">▼ -0.20%</span></span><span class="ticker-pill"><span class="tk-lbl">BTC</span><span class="tk-val">$46 831</span><span class="mkt-chg chg-down">▼ -1.23%</span></span></div><a class="ticker-more" href="../../../rynki/" onclick="return fixFileHref(event)"><span class="tk-more-full">Wszystkie notowania →</span><span class="tk-more-short">Rynki →</span></a></div></div>
 
   <main class="container main-content">
     <section id="viewPublic">
@@ -285,7 +294,7 @@
             </div>
             <h1 class="article-title">Nowe połączenie do Chin. &quot;Ważne dla współpracy&quot; (69,3 proc.)</h1>
             <p class="article-lede">Uruchomienie nowego połączenia szef PLL LOT ogłosił we wtorek podczas inaugurującego posiedzenia polsko-chińskiej Rady Biznesu w obecności m.in. wicepremiera, ministra finansów i gospodarki Andrzeja Domańskiego, wiceministra infrastruktury Arkadiusza Marchewki oraz ministra handlu Chin Wang Wentao. Rada odbywa się w ramach wizyty premiera Donalda Tuska w Chinach.</p>
-            <div class="impact-strip" aria-label="Kogo dotyczy i jaki ma status"><span class="impact-pill"><strong>Kogo dotyczy:</strong> Obywatele i instytucje w Polsce</span><span class="impact-pill"><strong>Obszar:</strong> Portfel, podatki i rynek</span><span class="impact-pill"><strong>Status:</strong> Potwierdzone (2 źródła)</span></div>
+            <div class="impact-strip" aria-label="Kogo dotyczy i jaki ma status"><span class="impact-pill"><strong>Kogo dotyczy:</strong> Obywatele i instytucje w Polsce</span><span class="impact-pill"><strong>Obszar:</strong> Portfel, podatki i rynek</span><span class="impact-pill"><strong>Status:</strong> Potwierdzone (3 źródła)</span></div>
             
           </header>
 
@@ -296,22 +305,22 @@
           </div>
           <figcaption class="article-hero-caption">Fot. ilustracyjne: Leonard J. DeFrancisci (CC BY-SA 4.0, Wikimedia Commons) · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">Licencja CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Delta_Sky_Club_at_New_York_LaGuardia_Airport_with_passengers_from_Delta_Air_Lines_Flight_1086_on_05_March_2015_Picture_001.jpg" target="_blank" rel="noopener noreferrer">Źródło zdjęcia ↗</a></figcaption>
         </figure>
-          <div class="facts-strip"><div class="fact-box"><div class="fact-label">Liczba źródeł</div><div class="fact-val">2 redakcje</div></div><div class="fact-box"><div class="fact-label">Kategoria</div><div class="fact-val">/<wbr>Polska/<wbr>Gospodarka</div></div><div class="fact-box"><div class="fact-label">Główne źródło</div><div class="fact-val">TVN24</div></div><div class="fact-box"><div class="fact-label">Weryfikacja</div><div class="fact-val">Potwierdzone (2 źródła)</div></div></div>
+          <div class="facts-strip"><div class="fact-box"><div class="fact-label">Liczba źródeł</div><div class="fact-val">3 redakcje</div></div><div class="fact-box"><div class="fact-label">Kategoria</div><div class="fact-val">/<wbr>Polska/<wbr>Gospodarka</div></div><div class="fact-box"><div class="fact-label">Główne źródło</div><div class="fact-val">TVN24</div></div><div class="fact-box"><div class="fact-label">Weryfikacja</div><div class="fact-val">Potwierdzone (3 źródła)</div></div></div>
           
           
           
           
           
-          <div class="source-filter-bar" role="region" aria-label="Filtruj relacje według redakcji"><div class="source-filter-head"><span class="source-filter-label">Filtruj wg redakcji</span><span class="source-filter-hint">Kliknij źródło, aby wyróżnić jego ustalenia w tekście</span></div><div class="source-filter-pills"><button type="button" class="source-filter-chip active" data-outlet-filter="" aria-pressed="true" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">Wszystkie <span class="source-chip-count">(4)</span></button><button type="button" class="source-filter-chip" data-outlet-filter="TVN24" aria-pressed="false" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">TVN24 <span class="source-chip-count">(3)</span></button><button type="button" class="source-filter-chip" data-outlet-filter="Warszawa w Pigułce" aria-pressed="false" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">Warszawa w Pigułce <span class="source-chip-count">(2)</span></button></div><div id="sourceFilterStatus" class="source-filter-status hidden" aria-live="polite"></div></div>
+          <div class="source-filter-bar" role="region" aria-label="Filtruj relacje według redakcji"><div class="source-filter-head"><span class="source-filter-label">Filtruj wg redakcji</span><span class="source-filter-hint">Kliknij źródło, aby wyróżnić jego ustalenia w tekście</span></div><div class="source-filter-pills"><button type="button" class="source-filter-chip active" data-outlet-filter="" aria-pressed="true" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">Wszystkie <span class="source-chip-count">(4)</span></button><button type="button" class="source-filter-chip" data-outlet-filter="TVN24" aria-pressed="false" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">TVN24 <span class="source-chip-count">(3)</span></button><button type="button" class="source-filter-chip" data-outlet-filter="Warszawa w Pigułce" aria-pressed="false" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">Warszawa w Pigułce <span class="source-chip-count">(2)</span></button><button type="button" class="source-filter-chip" data-outlet-filter="RadioMaryja.pl" aria-pressed="false" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">RadioMaryja.pl <span class="source-chip-count">(1)</span></button></div><div id="sourceFilterStatus" class="source-filter-status hidden" aria-live="polite"></div></div>
 
           <div class="article-sections">
-            <section data-sec-idx="0"><h2 class="section-heading" id="sec_833666712_0">Ustalenia wspólne (2 redakcje)</h2><blockquote class="section-paragraph source-quote" cite="https://tvn24.pl/biznes/z-kraju/nowe-polaczenie-do-chin-wazne-dla-wspolpracy-st9377551?source=rss" data-outlets="TVN24">&quot;Jesteśmy w Pekinie, za nami inauguracyjne posiedzenie polsko-chińskiej Rady Biznesu. Towarzyszy nam ponad 40 polskich przedsiębiorców. Od naszych chińskich partnerów usłyszeliśmy gotowość na zwiększanie importu produktów z Polski. <a class="cite-tag cite-link" href="https://tvn24.pl/biznes/z-kraju/nowe-polaczenie-do-chin-wazne-dla-wspolpracy-st9377551?source=rss" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: TVN24">TVN24 ↗</a></blockquote><p class="section-paragraph has-dropcap" data-outlets="TVN24|Warszawa w Pigułce">Ważna deklaracja dotycząca uruchomienia pierwszego połączenia lotniczego bezpośredniego pomiędzy Warszawą a Szanghajem realizowanego przez polski LOT. To ważne dla budowy współpracy gospodarczej&quot; – przekazał. 💬 Wicepremier @Domanski_Andrz w #Pekin ⤵️ pic.twitter.com/pyzXzaZfog W pierwszych trzech tygodniach połączenie będzie obsługiwane trzy razy w tygodniu. <a class="cite-tag cite-link" href="https://tvn24.pl/biznes/z-kraju/nowe-polaczenie-do-chin-wazne-dla-wspolpracy-st9377551?source=rss" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: TVN24">TVN24 ↗</a> <span class="cite-tag">Warszawa w Pigułce</span></p><blockquote class="section-paragraph source-quote" cite="https://tvn24.pl/biznes/z-kraju/nowe-polaczenie-do-chin-wazne-dla-wspolpracy-st9377551?source=rss" data-outlets="TVN24">Głównym akcjonariuszem PLL LOT jest Skarb Państwa, który ma 69,3 proc. udziałów; drugim akcjonariuszem, z pakietem 30,7 proc., jest Polska Grupa Lotnicza, należąca w 100 proc. do Skarbu Państwa. <a class="cite-tag cite-link" href="https://tvn24.pl/biznes/z-kraju/nowe-polaczenie-do-chin-wazne-dla-wspolpracy-st9377551?source=rss" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: TVN24">TVN24 ↗</a></blockquote></section><section data-sec-idx="1"><h2 class="section-heading" id="sec_833666712_1">Dodatkowe szczegóły i kontekst ze źródeł</h2><blockquote class="section-paragraph source-quote" cite="https://warszawawpigulce.pl/nowe-bezposrednie-polaczenie-z-warszawy-do-chin-polecimy-do-szanghaju-nawet-cztery-razy-w-tygodniu-bilety-trafia-do-sprzedazy/" data-outlets="Warszawa w Pigułce">Świetna wiadomość dla pasażerów podróżujących z Warszawy do Azji. Rejsy będą realizowane przez cały rok, nawet cztery razy w tygodniu. Pasażerowie nie będą musieli korzystać z przesiadek, aby dotrzeć do jednej z największych metropolii Chin. <span class="cite-tag">Warszawa w Pigułce</span></blockquote></section>
+            <section data-sec-idx="0"><h2 class="section-heading" id="sec_833666712_0">Ustalenia wspólne (3 redakcje)</h2><p class="section-paragraph" data-outlets="TVN24|RadioMaryja.pl">&quot;Jesteśmy w Pekinie, za nami inauguracyjne posiedzenie polsko-chińskiej Rady Biznesu. Towarzyszy nam ponad 40 polskich przedsiębiorców. Od naszych chińskich partnerów usłyszeliśmy gotowość na zwiększanie importu produktów z Polski. <a class="cite-tag cite-link" href="https://tvn24.pl/biznes/z-kraju/nowe-polaczenie-do-chin-wazne-dla-wspolpracy-st9377551?source=rss" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: TVN24">TVN24 ↗</a> <a class="cite-tag cite-link" href="https://www.radiomaryja.pl/informacje/polska-rozwija-wspolprace-handlowa-z-chinami-w-pekinie-podpisano-protokol-okreslajacy-warunki-eksportu-do-chin-polskich-produktow-paszowych-z-przetworzonego-bialka-pochodzenia-drobiowego/" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: RadioMaryja.pl">RadioMaryja.pl ↗</a></p><p class="section-paragraph has-dropcap" data-outlets="TVN24|Warszawa w Pigułce">Ważna deklaracja dotycząca uruchomienia pierwszego połączenia lotniczego bezpośredniego pomiędzy Warszawą a Szanghajem realizowanego przez polski LOT. To ważne dla budowy współpracy gospodarczej&quot; – przekazał. 💬 Wicepremier @Domanski_Andrz w #Pekin ⤵️ pic.twitter.com/pyzXzaZfog W pierwszych trzech tygodniach połączenie będzie obsługiwane trzy razy w tygodniu. <a class="cite-tag cite-link" href="https://tvn24.pl/biznes/z-kraju/nowe-polaczenie-do-chin-wazne-dla-wspolpracy-st9377551?source=rss" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: TVN24">TVN24 ↗</a> <span class="cite-tag">Warszawa w Pigułce</span></p><blockquote class="section-paragraph source-quote" cite="https://tvn24.pl/biznes/z-kraju/nowe-polaczenie-do-chin-wazne-dla-wspolpracy-st9377551?source=rss" data-outlets="TVN24">Głównym akcjonariuszem PLL LOT jest Skarb Państwa, który ma 69,3 proc. udziałów; drugim akcjonariuszem, z pakietem 30,7 proc., jest Polska Grupa Lotnicza, należąca w 100 proc. do Skarbu Państwa. <a class="cite-tag cite-link" href="https://tvn24.pl/biznes/z-kraju/nowe-polaczenie-do-chin-wazne-dla-wspolpracy-st9377551?source=rss" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: TVN24">TVN24 ↗</a></blockquote></section><section data-sec-idx="1"><h2 class="section-heading" id="sec_833666712_1">Dodatkowe szczegóły i kontekst ze źródeł</h2><blockquote class="section-paragraph source-quote" cite="https://warszawawpigulce.pl/nowe-bezposrednie-polaczenie-z-warszawy-do-chin-polecimy-do-szanghaju-nawet-cztery-razy-w-tygodniu-bilety-trafia-do-sprzedazy/" data-outlets="Warszawa w Pigułce">Świetna wiadomość dla pasażerów podróżujących z Warszawy do Azji. Rejsy będą realizowane przez cały rok, nawet cztery razy w tygodniu. Pasażerowie nie będą musieli korzystać z przesiadek, aby dotrzeć do jednej z największych metropolii Chin. <span class="cite-tag">Warszawa w Pigułce</span></blockquote></section>
           </div>
 
           <div class="perspectives-box">
             <div class="perspectives-header">
               <span class="perspectives-title">Kto jak to przedstawia?</span>
-              <span class="perspectives-sources">2 źródła · kliknij wybraną, by wyróżnić jej ustalenia</span>
+              <span class="perspectives-sources">3 źródła · kliknij wybraną, by wyróżnić jej ustalenia</span>
             </div>
             <div class="perspectives-grid"><div class="perspective-col" data-outlet="TVN24">
           <div class="perspective-head">
@@ -322,7 +331,7 @@
             </div>
           </div>
           <p class="perspective-summary">Nowe połączenie do Chin. &quot;Ważne dla współpracy&quot;</p>
-          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Eksponuje dane (69,3 proc., 30,7 proc.) oraz wątki: Jesteśmy, Pekinie.</div><div><strong>Pomija:</strong> Pomija kontekst (podróżujących, największych, przesiadek) rozwijany w Warszawa w Pigułce.</div></div>
+          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Eksponuje dane (69,3 proc., 30,7 proc.) oraz wątki: Głównym, akcjonariuszem.</div><div><strong>Pomija:</strong> Pomija kontekst (przetworzonego, podróżujących, największych) rozwijany w RadioMaryja.pl, Warszawa w Pigułce.</div></div>
           <div class="perspective-actions"><a class="perspective-link" href="https://tvn24.pl/biznes/z-kraju/nowe-polaczenie-do-chin-wazne-dla-wspolpracy-st9377551?source=rss" target="_blank" rel="noopener noreferrer">Otwórz artykuł źródłowy ↗</a><button type="button" class="perspective-filter-btn" data-outlet-btn="TVN24" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-btn'))">Wyróżnij w tekście</button></div>
         </div><div class="perspective-col" data-outlet="Warszawa w Pigułce">
           <div class="perspective-head">
@@ -335,12 +344,23 @@
           <p class="perspective-summary">Nowe bezpośrednie połączenie z Warszawy do Chin! Polecimy do Szanghaju nawet cztery razy w tygodniu. Bilety trafią do sprzedaży</p>
           <div class="perspective-diff"><div><strong>Eksponuje:</strong> Wyróżnia własne wątki i pojęcia: Polecimy, nawet, cztery.</div><div><strong>Pomija:</strong> Pomija wyliczenia (69,3 proc., 30,7 proc.) przytaczane przez TVN24.</div></div>
           <div class="perspective-actions"><a class="perspective-link" href="https://warszawawpigulce.pl/nowe-bezposrednie-polaczenie-z-warszawy-do-chin-polecimy-do-szanghaju-nawet-cztery-razy-w-tygodniu-bilety-trafia-do-sprzedazy/" target="_blank" rel="noopener noreferrer">Otwórz artykuł źródłowy ↗</a><button type="button" class="perspective-filter-btn" data-outlet-btn="Warszawa w Pigułce" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-btn'))">Wyróżnij w tekście</button></div>
+        </div><div class="perspective-col" data-outlet="RadioMaryja.pl">
+          <div class="perspective-head">
+            <span class="outlet-mono" aria-hidden="true">RP</span>
+            <div>
+              <div class="perspective-outlet">RadioMaryja.pl</div>
+              <div class="perspective-angle">Relacja uzupełniająca</div>
+            </div>
+          </div>
+          <p class="perspective-summary">Polska rozwija współpracę handlową z Chinami. W Pekinie podpisano protokół określający warunki eksportu do Chin polskich produktów paszowych z przetworzonego białka pochodzenia drobiowego</p>
+          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Wyróżnia własne wątki i pojęcia: rozwija, handlową, Chinami.</div><div><strong>Pomija:</strong> Pomija wyliczenia (69,3 proc., 30,7 proc.) przytaczane przez TVN24.</div></div>
+          <div class="perspective-actions"><a class="perspective-link" href="https://www.radiomaryja.pl/informacje/polska-rozwija-wspolprace-handlowa-z-chinami-w-pekinie-podpisano-protokol-okreslajacy-warunki-eksportu-do-chin-polskich-produktow-paszowych-z-przetworzonego-bialka-pochodzenia-drobiowego/" target="_blank" rel="noopener noreferrer">Otwórz artykuł źródłowy ↗</a><button type="button" class="perspective-filter-btn" data-outlet-btn="RadioMaryja.pl" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-btn'))">Wyróżnij w tekście</button></div>
         </div></div>
             
           </div>
-          <section class="faq-box" aria-label="Pytania i odpowiedzi"><details class="faq-item" open><summary class="faq-q">Co wiadomo w sprawie: Nowe połączenie do Chin. &quot;Ważne dla współpracy&quot; (69,3 proc.)?</summary><div class="faq-a">Rada odbywa się w ramach wizyty premiera Donalda Tuska w Chinach.</div></details><details class="faq-item"><summary class="faq-q">Jakie konkretne liczby, terminy lub dane podają źródła?</summary><div class="faq-a">Głównym akcjonariuszem PLL LOT jest Skarb Państwa, który ma 69,3 proc. udziałów; drugim akcjonariuszem, z pakietem 30,7 proc., jest Polska Grupa Lotnicza, należąca w 100 proc. do Skarbu Państwa.</div></details><details class="faq-item"><summary class="faq-q">Kogo dotyczy i w jakim obszarze wywołuje skutki?</summary><div class="faq-a">Dotyczy grupy: Obywatele i instytucje w Polsce (obszar: Portfel, podatki i rynek). Status: Potwierdzone (2 źródła).</div></details></section>
+          <section class="faq-box" aria-label="Pytania i odpowiedzi"><details class="faq-item" open><summary class="faq-q">Co wiadomo w sprawie: Nowe połączenie do Chin. &quot;Ważne dla współpracy&quot; (69,3 proc.)?</summary><div class="faq-a">Rada odbywa się w ramach wizyty premiera Donalda Tuska w Chinach.</div></details><details class="faq-item"><summary class="faq-q">Jakie konkretne liczby, terminy lub dane podają źródła?</summary><div class="faq-a">Głównym akcjonariuszem PLL LOT jest Skarb Państwa, który ma 69,3 proc. udziałów; drugim akcjonariuszem, z pakietem 30,7 proc., jest Polska Grupa Lotnicza, należąca w 100 proc. do Skarbu Państwa.</div></details><details class="faq-item"><summary class="faq-q">Kogo dotyczy i w jakim obszarze wywołuje skutki?</summary><div class="faq-a">Dotyczy grupy: Obywatele i instytucje w Polsce (obszar: Portfel, podatki i rynek). Status: Potwierdzone (3 źródła).</div></details></section>
 
-          
+          <div class="callout callout-success"><strong>Zweryfikowane uzupełnienia czytelników (1):</strong><div>• Dopisano źródło: RadioMaryja.pl (aktualizacja wieloźródłowa) (<a href="https://www.radiomaryja.pl/informacje/polska-rozwija-wspolprace-handlowa-z-chinami-w-pekinie-podpisano-protokol-okreslajacy-warunki-eksportu-do-chin-polskich-produktow-paszowych-z-przetworzonego-bialka-pochodzenia-drobiowego/" target="_blank" rel="noopener noreferrer">link</a>)</div></div>
 
           <div class="article-footer">
             <div class="permalink-wrap">
@@ -365,28 +385,28 @@
         <aside class="article-aside">
           <div class="aside-card">
             <div class="aside-title">Zgodność danych</div>
-            <div class="big-meter meter ok">92%<small>2 źródła</small></div>
-            <div class="meter-bar wide"><span class="meter-fill" style="width:92%"></span></div>
+            <div class="big-meter meter ok">96%<small>3 źródła</small></div>
+            <div class="meter-bar wide"><span class="meter-fill" style="width:96%"></span></div>
           </div>
-          <div class="aside-card"><div class="aside-title">W tym artykule</div><ul class="aside-list"><li><button class="toc-btn" onclick="document.getElementById('sec_833666712_0').scrollIntoView({behavior:'smooth'})"><span>Ustalenia wspólne (2 redakcje)</span><span>↓</span></button></li><li><button class="toc-btn" onclick="document.getElementById('sec_833666712_1').scrollIntoView({behavior:'smooth'})"><span>Dodatkowe szczegóły i kontekst ze źródeł</span><span>↓</span></button></li></ul></div>
-          <div class="aside-card"><div class="aside-title">Źródła do przeczytania</div><ul class="aside-list"><li><a href="https://tvn24.pl/biznes/z-kraju/nowe-polaczenie-do-chin-wazne-dla-wspolpracy-st9377551?source=rss" target="_blank" rel="noopener noreferrer"><span>TVN24</span><span>↗</span></a></li><li><a href="https://warszawawpigulce.pl/nowe-bezposrednie-polaczenie-z-warszawy-do-chin-polecimy-do-szanghaju-nawet-cztery-razy-w-tygodniu-bilety-trafia-do-sprzedazy/" target="_blank" rel="noopener noreferrer"><span>Warszawa w Pigułce</span><span>↗</span></a></li></ul></div>
+          <div class="aside-card"><div class="aside-title">W tym artykule</div><ul class="aside-list"><li><button class="toc-btn" onclick="document.getElementById('sec_833666712_0').scrollIntoView({behavior:'smooth'})"><span>Ustalenia wspólne (3 redakcje)</span><span>↓</span></button></li><li><button class="toc-btn" onclick="document.getElementById('sec_833666712_1').scrollIntoView({behavior:'smooth'})"><span>Dodatkowe szczegóły i kontekst ze źródeł</span><span>↓</span></button></li></ul></div>
+          <div class="aside-card"><div class="aside-title">Źródła do przeczytania</div><ul class="aside-list"><li><a href="https://tvn24.pl/biznes/z-kraju/nowe-polaczenie-do-chin-wazne-dla-wspolpracy-st9377551?source=rss" target="_blank" rel="noopener noreferrer"><span>TVN24</span><span>↗</span></a></li><li><a href="https://warszawawpigulce.pl/nowe-bezposrednie-polaczenie-z-warszawy-do-chin-polecimy-do-szanghaju-nawet-cztery-razy-w-tygodniu-bilety-trafia-do-sprzedazy/" target="_blank" rel="noopener noreferrer"><span>Warszawa w Pigułce</span><span>↗</span></a></li><li><a href="https://www.radiomaryja.pl/informacje/polska-rozwija-wspolprace-handlowa-z-chinami-w-pekinie-podpisano-protokol-okreslajacy-warunki-eksportu-do-chin-polskich-produktow-paszowych-z-przetworzonego-bialka-pochodzenia-drobiowego/" target="_blank" rel="noopener noreferrer"><span>RadioMaryja.pl</span><span>↗</span></a></li></ul></div>
         </aside>
       </div>
       
-      <section class="related"><h2>Czytaj dalej</h2><div class="cards-grid"><article class="cat" style="--h:150" data-id="1338559645">
+      <section class="related"><h2>Czytaj dalej</h2><div class="cards-grid"><article class="cat" style="--h:150" data-id="550851256">
       <div class="story-card">
-        <a class="card-media-link" href="../../../Polska/Gospodarka/zdrada-stanu-za-38-dolarow-66-letnia-rosjanka-skazana-na-12-lat/" onclick="return openArticleLink(event, 1338559645, '/Polska/Gospodarka/zdrada-stanu-za-38-dolarow-66-letnia-rosjanka-skazana-na-12-lat')" tabindex="-1" aria-hidden="true">
+        <a class="card-media-link" href="../../../Polska/Gospodarka/cpk-zawiadomila-prokurature-ws-decyzji-z-lat-2022-2023-o-ograniczeniu/" onclick="return openArticleLink(event, 550851256, '/Polska/Gospodarka/cpk-zawiadomila-prokurature-ws-decyzji-z-lat-2022-2023-o-ograniczeniu')" tabindex="-1" aria-hidden="true">
           <div class="story-thumb-wrap">
             <div class="thumb-fallback" aria-hidden="true"><span class="thumb-fallback-label">Gospodarka</span><span class="thumb-fallback-mark">V</span></div>
-            <img src="../../../media/topic-finance-3.jpg" alt="Zdrada stanu za 38 dolarów. 66-letnia Rosjanka skazana na 12 lat" class="story-thumb" loading="lazy" onerror="this.parentElement.classList.add('no-thumb');this.remove()" />
+            <img src="../../../media/topic-military.jpg" alt="CPK zawiadomiła prokuraturę ws. decyzji z lat 2022-2023 o ograniczeniu wielkości lotniska" class="story-thumb" loading="lazy" onerror="this.parentElement.classList.add('no-thumb');this.remove()" />
           </div>
         </a>
         <div class="story-body">
-          <div class="story-top"><span class="cat-badge">Gospodarka</span><span class="story-date">08.12.2026, 16:09</span></div>
-          <h2 class="story-title"><a class="story-title-link" href="../../../Polska/Gospodarka/zdrada-stanu-za-38-dolarow-66-letnia-rosjanka-skazana-na-12-lat/" onclick="return openArticleLink(event, 1338559645, '/Polska/Gospodarka/zdrada-stanu-za-38-dolarow-66-letnia-rosjanka-skazana-na-12-lat')">Zdrada stanu za 38 dolarów. 66-letnia Rosjanka skazana na 12 lat</a></h2>
-          <p class="story-lede">Wpłaciła równowartość 38 dolarów na potrzeby ukraińskiej armii, teraz słono za to zapłaci. Za swój czyn 66-letnia mieszkanka rosyjskiego miasta Armawir została skazana na 12 lat kolonii karnej – poinformował we…</p>
-          <div class="story-chips"><span class="chip" title="Liczba źródeł">3 redakcje</span><span class="chip" title="Kategoria">/Polska/Gospodarka</span></div>
-          <div class="story-foot"><span class="meter ok"><span class="meter-bar"><span class="meter-fill" style="width:96%"></span></span>96% zgodności</span><span>3 źródła · 1 min</span></div>
+          <div class="story-top"><span class="cat-badge">Gospodarka</span><span class="story-date">08.12.2026, 17:55</span></div>
+          <h2 class="story-title"><a class="story-title-link" href="../../../Polska/Gospodarka/cpk-zawiadomila-prokurature-ws-decyzji-z-lat-2022-2023-o-ograniczeniu/" onclick="return openArticleLink(event, 550851256, '/Polska/Gospodarka/cpk-zawiadomila-prokurature-ws-decyzji-z-lat-2022-2023-o-ograniczeniu')">CPK zawiadomiła prokuraturę ws. decyzji z lat 2022-2023 o ograniczeniu wielkości lotniska</a></h2>
+          <p class="story-lede">Spółka Centralny Port Komunikacyjny złożyła do Prokuratury Krajowej zawiadomienie o podejrzeniu popełnienia przestępstwa.</p>
+          <div class="story-chips"><span class="chip" title="Liczba źródeł">4 redakcje</span><span class="chip" title="Kategoria">/Polska/Gospodarka</span></div>
+          <div class="story-foot"><span class="meter ok"><span class="meter-bar"><span class="meter-fill" style="width:98%"></span></span>98% zgodności</span><span>4 źródła · 1 min</span></div>
         </div>
       </div>
     </article><article class="cat" style="--h:150" data-id="1409465532">
@@ -401,8 +421,8 @@
           <div class="story-top"><span class="cat-badge">Gospodarka</span><span class="story-date">08.12.2026, 13:20</span></div>
           <h2 class="story-title"><a class="story-title-link" href="../../../Polska/Gospodarka/podpisano-umowe-na-wazna-inwestycje-tramwajow-slaskich-20-mln-zl/" onclick="return openArticleLink(event, 1409465532, '/Polska/Gospodarka/podpisano-umowe-na-wazna-inwestycje-tramwajow-slaskich-20-mln-zl')">Podpisano umowę na ważną inwestycję Tramwajów Śląskich (20 mln zł)</a></h2>
           <p class="story-lede">Tramwaje Śląskie i spółka Spaw-Tor podpisały umowę na przebudowę infrastruktury tramwajowej na odcinku od pętli Chebzie do osiedla Kaufhaus w Rudzie Śląskiej. Wartość kontraktu to prawie 20 mln zł.</p>
-          <div class="story-chips"><span class="chip" title="Liczba źródeł">5 redakcji</span><span class="chip" title="Kategoria">/Polska/Gospodarka</span></div>
-          <div class="story-foot"><span class="meter ok"><span class="meter-bar"><span class="meter-fill" style="width:98%"></span></span>98% zgodności</span><span>5 źródeł · 1 min</span></div>
+          <div class="story-chips"><span class="chip" title="Liczba źródeł">4 redakcje</span><span class="chip" title="Kategoria">/Polska/Gospodarka</span></div>
+          <div class="story-foot"><span class="meter ok"><span class="meter-bar"><span class="meter-fill" style="width:98%"></span></span>98% zgodności</span><span>4 źródła · 1 min</span></div>
         </div>
       </div>
     </article></div></section>

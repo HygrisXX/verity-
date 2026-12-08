@@ -87,6 +87,24 @@
           "@type": "Organization",
           "name": "Radio Kraków"
         }
+      },
+      {
+        "@type": "NewsArticle",
+        "headline": "Nowe gniazdo groźnego szerszenia w Polsce. Alarm w Krakowie",
+        "url": "https://www.polsatnews.pl/wiadomosc/2026-12-08/szerszen-z-azji-w-natarciu-polscy-naukowcy-wpadli-na-kolejny-trop/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Polsat News"
+        }
+      },
+      {
+        "@type": "NewsArticle",
+        "headline": "Niebezpieczny szerszeń żółtonogi rozprzestrzenia się w Polsce. Znaleziono nowe gniazdo",
+        "url": "https://www.fakt.pl/wydarzenia/polska/krakow/szerszen-zoltonogi-w-krakowie-odkryto-drugie-gniazdo-inwazyjnego-gatunku/zxq79le",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Fakt.pl"
+        }
       }
     ]
   },
@@ -145,7 +163,7 @@
         "name": "Kogo dotyczy i w jakim obszarze wywołuje skutki?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Dotyczy grupy: Obywatele i instytucje w Polsce (obszar: Prawo i decyzje publiczne). Status: Potwierdzone (3 źródła)."
+          "text": "Dotyczy grupy: Obywatele i instytucje w Polsce (obszar: Prawo i decyzje publiczne). Status: Potwierdzone (5 źródeł)."
         }
       }
     ]
@@ -180,7 +198,7 @@
           Konto
         </button>
         <button class="queue-btn" onclick="switchView(currentView === 'public' ? 'editorial' : 'public')">
-          <span class="btn-label-full">Kolejka redakcyjna</span><span class="btn-label-short">Kolejka</span> <span id="pendingBadge" class="queue-count">1</span>
+          <span class="btn-label-full">Kolejka redakcyjna</span><span class="btn-label-short">Kolejka</span> <span id="pendingBadge" class="queue-count">2</span>
         </button>
       </div>
     </div>
@@ -197,7 +215,7 @@
           </div>
         </a>
 
-        <a id="weatherBubble" class="weather-bubble" href="../../../pogoda/" onclick="return fixFileHref(event)" title="Warszawa: Opady deszczu, 1.5°C — kliknij, aby otworzyć mapę pogody" aria-label="Pogoda: Warszawa, 2°C, Opady deszczu. Otwórz mapę pogody."><span class="wb-ico" aria-hidden="true">🌧️</span><span class="wb-city">Warszawa</span><span class="wb-temp">2°C</span></a>
+        <a id="weatherBubble" class="weather-bubble" href="../../../pogoda/" onclick="return fixFileHref(event)" title="Warszawa: Opady deszczu, 0.8°C — kliknij, aby otworzyć mapę pogody" aria-label="Pogoda: Warszawa, 1°C, Opady deszczu. Otwórz mapę pogody."><span class="wb-ico" aria-hidden="true">🌧️</span><span class="wb-city">Warszawa</span><span class="wb-temp">1°C</span></a>
 
         <div class="header-controls">
           <div class="search-box">
@@ -276,7 +294,7 @@
     </div>
     </div>
   </header>
-  <div class="market-ticker" role="region" aria-label="Notowania rynkowe"><div class="container market-ticker-inner"><div class="ticker-track"><span class="ticker-pill"><span class="tk-lbl">EUR/PLN</span><span class="tk-val">4.44</span><span class="mkt-chg chg-down">▼ -0.03%</span></span><span class="ticker-pill"><span class="tk-lbl">USD/PLN</span><span class="tk-val">4.09</span><span class="mkt-chg chg-down">▼ -0.01%</span></span><span class="ticker-pill"><span class="tk-lbl">NOK/PLN</span><span class="tk-val">0.41</span><span class="mkt-chg chg-down">▼ -0.17%</span></span><span class="ticker-pill"><span class="tk-lbl">CHF/PLN</span><span class="tk-val">4.78</span><span class="mkt-chg chg-down">▼ -0.43%</span></span><span class="ticker-pill"><span class="tk-lbl">WIG20</span><span class="tk-val">4 143</span><span class="mkt-chg chg-down">▼ -1.55%</span></span><span class="ticker-pill"><span class="tk-lbl">S&amp;P 500</span><span class="tk-val">7 208</span><span class="mkt-chg chg-down">▼ -0.20%</span></span><span class="ticker-pill"><span class="tk-lbl">OBX Oslo</span><span class="tk-val">2 051</span><span class="mkt-chg chg-down">▼ -0.20%</span></span><span class="ticker-pill"><span class="tk-lbl">BTC</span><span class="tk-val">$46 316</span><span class="mkt-chg chg-down">▼ -3.17%</span></span></div><a class="ticker-more" href="../../../rynki/" onclick="return fixFileHref(event)"><span class="tk-more-full">Wszystkie notowania →</span><span class="tk-more-short">Rynki →</span></a></div></div>
+  <div class="market-ticker" role="region" aria-label="Notowania rynkowe"><div class="container market-ticker-inner"><div class="ticker-track"><span class="ticker-pill"><span class="tk-lbl">EUR/PLN</span><span class="tk-val">4.44</span><span class="mkt-chg chg-down">▼ -0.03%</span></span><span class="ticker-pill"><span class="tk-lbl">USD/PLN</span><span class="tk-val">4.09</span><span class="mkt-chg chg-down">▼ -0.01%</span></span><span class="ticker-pill"><span class="tk-lbl">NOK/PLN</span><span class="tk-val">0.41</span><span class="mkt-chg chg-down">▼ -0.17%</span></span><span class="ticker-pill"><span class="tk-lbl">CHF/PLN</span><span class="tk-val">4.78</span><span class="mkt-chg chg-down">▼ -0.43%</span></span><span class="ticker-pill"><span class="tk-lbl">WIG20</span><span class="tk-val">4 139</span><span class="mkt-chg chg-down">▼ -1.64%</span></span><span class="ticker-pill"><span class="tk-lbl">S&amp;P 500</span><span class="tk-val">7 244</span><span class="mkt-chg chg-up">▲ +0.30%</span></span><span class="ticker-pill"><span class="tk-lbl">OBX Oslo</span><span class="tk-val">2 051</span><span class="mkt-chg chg-down">▼ -0.20%</span></span><span class="ticker-pill"><span class="tk-lbl">BTC</span><span class="tk-val">$46 831</span><span class="mkt-chg chg-down">▼ -1.23%</span></span></div><a class="ticker-more" href="../../../rynki/" onclick="return fixFileHref(event)"><span class="tk-more-full">Wszystkie notowania →</span><span class="tk-more-short">Rynki →</span></a></div></div>
 
   <main class="container main-content">
     <section id="viewPublic">
@@ -294,33 +312,33 @@
             </div>
             <h1 class="article-title">Ostrzega przed nim ministerstwo. W Krakowie znaleziono drugie gniazdo</h1>
             <p class="article-lede">W Krakowie znaleziono drugie w Polsce gniazdo szerszenia żółtonogiego. Nietypowo powstało nie na drzewie, lecz na porośniętej pnączami ścianie budynku. Szerszeń żółtonogi jest gatunkiem inwazyjnym, który zagraża pszczołom miodnym.</p>
-            <div class="impact-strip" aria-label="Kogo dotyczy i jaki ma status"><span class="impact-pill"><strong>Kogo dotyczy:</strong> Obywatele i instytucje w Polsce</span><span class="impact-pill"><strong>Obszar:</strong> Prawo i decyzje publiczne</span><span class="impact-pill"><strong>Status:</strong> Potwierdzone (3 źródła)</span></div>
+            <div class="impact-strip" aria-label="Kogo dotyczy i jaki ma status"><span class="impact-pill"><strong>Kogo dotyczy:</strong> Obywatele i instytucje w Polsce</span><span class="impact-pill"><strong>Obszar:</strong> Prawo i decyzje publiczne</span><span class="impact-pill"><strong>Status:</strong> Potwierdzone (5 źródeł)</span></div>
             
           </header>
 
           <figure class="article-hero-figure">
           <div class="article-hero-wrap">
             <div class="thumb-fallback" aria-hidden="true"><span class="thumb-fallback-label">Polityka</span><span class="thumb-fallback-mark">V</span></div>
-            <img src="../../../media/topic-sejm-2.jpg" alt="Ostrzega przed nim ministerstwo. W Krakowie znaleziono drugie gniazdo" class="article-hero-img" loading="eager" onerror="this.closest('.article-hero-figure')?.remove()" />
+            <img src="../../../media/topic-sejm-5.jpg" alt="Ostrzega przed nim ministerstwo. W Krakowie znaleziono drugie gniazdo" class="article-hero-img" loading="eager" onerror="this.closest('.article-hero-figure')?.remove()" />
           </div>
-          <figcaption class="article-hero-caption">Fot. ilustracyjne: Magnus Franklin from Brussels, Belgium (CC BY 2.0, Wikimedia Commons) · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">Licencja CC BY 2.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Presidential_Palace_Warsaw_by_night.jpg" target="_blank" rel="noopener noreferrer">Źródło zdjęcia ↗</a></figcaption>
+          <figcaption class="article-hero-caption">Fot. ilustracyjne: Leon Jarumski (1887-1947) (Public domain, Wikimedia Commons) · <a href="https://commons.wikimedia.org/wiki/Commons:Licensing" target="_blank" rel="noopener noreferrer">Licencja Public domain</a> · <a href="https://commons.wikimedia.org/wiki/File:Budynek_Senatu_RP_w_1932_roku.jpg" target="_blank" rel="noopener noreferrer">Źródło zdjęcia ↗</a></figcaption>
         </figure>
-          <div class="facts-strip"><div class="fact-box"><div class="fact-label">Liczba źródeł</div><div class="fact-val">3 redakcje</div></div><div class="fact-box"><div class="fact-label">Kategoria</div><div class="fact-val">/<wbr>Polska/<wbr>Polityka</div></div><div class="fact-box"><div class="fact-label">Główne źródło</div><div class="fact-val">WP Finanse</div></div><div class="fact-box"><div class="fact-label">Weryfikacja</div><div class="fact-val">Potwierdzone (3 źródła)</div></div></div>
+          <div class="facts-strip"><div class="fact-box"><div class="fact-label">Liczba źródeł</div><div class="fact-val">5 redakcji</div></div><div class="fact-box"><div class="fact-label">Kategoria</div><div class="fact-val">/<wbr>Polska/<wbr>Polityka</div></div><div class="fact-box"><div class="fact-label">Główne źródło</div><div class="fact-val">WP Finanse</div></div><div class="fact-box"><div class="fact-label">Weryfikacja</div><div class="fact-val">Potwierdzone (5 źródeł)</div></div></div>
           
           
           
           
           
-          <div class="source-filter-bar" role="region" aria-label="Filtruj relacje według redakcji"><div class="source-filter-head"><span class="source-filter-label">Filtruj wg redakcji</span><span class="source-filter-hint">Kliknij źródło, aby wyróżnić jego ustalenia w tekście</span></div><div class="source-filter-pills"><button type="button" class="source-filter-chip active" data-outlet-filter="" aria-pressed="true" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">Wszystkie <span class="source-chip-count">(4)</span></button><button type="button" class="source-filter-chip" data-outlet-filter="WP Finanse" aria-pressed="false" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">WP Finanse <span class="source-chip-count">(2)</span></button><button type="button" class="source-filter-chip" data-outlet-filter="TVP3 Kraków" aria-pressed="false" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">TVP3 Kraków <span class="source-chip-count">(3)</span></button><button type="button" class="source-filter-chip" data-outlet-filter="Radio Kraków" aria-pressed="false" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">Radio Kraków <span class="source-chip-count">(3)</span></button></div><div id="sourceFilterStatus" class="source-filter-status hidden" aria-live="polite"></div></div>
+          <div class="source-filter-bar" role="region" aria-label="Filtruj relacje według redakcji"><div class="source-filter-head"><span class="source-filter-label">Filtruj wg redakcji</span><span class="source-filter-hint">Kliknij źródło, aby wyróżnić jego ustalenia w tekście</span></div><div class="source-filter-pills"><button type="button" class="source-filter-chip active" data-outlet-filter="" aria-pressed="true" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">Wszystkie <span class="source-chip-count">(6)</span></button><button type="button" class="source-filter-chip" data-outlet-filter="WP Finanse" aria-pressed="false" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">WP Finanse <span class="source-chip-count">(2)</span></button><button type="button" class="source-filter-chip" data-outlet-filter="TVP3 Kraków" aria-pressed="false" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">TVP3 Kraków <span class="source-chip-count">(3)</span></button><button type="button" class="source-filter-chip" data-outlet-filter="Radio Kraków" aria-pressed="false" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">Radio Kraków <span class="source-chip-count">(3)</span></button><button type="button" class="source-filter-chip" data-outlet-filter="Polsat News" aria-pressed="false" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">Polsat News <span class="source-chip-count">(1)</span></button><button type="button" class="source-filter-chip" data-outlet-filter="Fakt.pl" aria-pressed="false" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">Fakt.pl <span class="source-chip-count">(1)</span></button></div><div id="sourceFilterStatus" class="source-filter-status hidden" aria-live="polite"></div></div>
 
           <div class="article-sections">
-            <section data-sec-idx="0"><h2 class="section-heading" id="sec_1845088561_0">Ustalenia wspólne (3 redakcje)</h2><p class="section-paragraph has-dropcap" data-outlets="WP Finanse|TVP3 Kraków|Radio Kraków">W październiku w Polsce odkryto jego pierwsze gniazdo, a później obserwowano pojedyncze osobniki w Krakowie. Najnowsze znalezisko jest kolejnym potwierdzeniem obecności tego owada w kraju. Szerszeń żółtonogi pochodzi z Azji, a w Europie uznaje się go za gatunek inwazyjny. <a class="cite-tag cite-link" href="https://finanse.wp.pl/ostrzega-przed-nim-ministerstwo-w-krakowie-znaleziono-drugie-gniazdo-7359414530472320a" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: WP Finanse">WP Finanse ↗</a> <a class="cite-tag cite-link" href="https://krakow.tvp.pl/96935027/inwazyjny-szerszen-zoltonogi-znaleziony-w-krakowie" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: TVP3 Kraków">TVP3 Kraków ↗</a> <a class="cite-tag cite-link" href="https://radiokrakow.pl/wiadomosci/krakow/drugie-gniazdo-szerszenia-zoltonogiego-w-polsce-znaleziono-je-w-bronowicach/188717" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Radio Kraków">Radio Kraków ↗</a></p><p class="section-paragraph" data-outlets="WP Finanse|TVP3 Kraków|Radio Kraków">Przedstawiciele Uniwersytetu Rolniczego wskazują, że aktywnie poluje na rodzime owady, przede wszystkim pszczoły miodne. Dr inż. Jerzy Kowal z Katedry Zoologii i Dobrostanu Zwierząt Uniwersytetu Rolniczego w Krakowie odnalazł gniazdo szerszenia żółtonogiego na terenie osiedla Bronowice. <a class="cite-tag cite-link" href="https://finanse.wp.pl/ostrzega-przed-nim-ministerstwo-w-krakowie-znaleziono-drugie-gniazdo-7359414530472320a" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: WP Finanse">WP Finanse ↗</a> <a class="cite-tag cite-link" href="https://krakow.tvp.pl/96935027/inwazyjny-szerszen-zoltonogi-znaleziony-w-krakowie" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: TVP3 Kraków">TVP3 Kraków ↗</a> <a class="cite-tag cite-link" href="https://radiokrakow.pl/wiadomosci/krakow/drugie-gniazdo-szerszenia-zoltonogiego-w-polsce-znaleziono-je-w-bronowicach/188717" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Radio Kraków">Radio Kraków ↗</a></p></section><section data-sec-idx="1"><h2 class="section-heading" id="sec_1845088561_1">Dodatkowe szczegóły i kontekst ze źródeł</h2><blockquote class="section-paragraph source-quote" cite="https://krakow.tvp.pl/96935027/inwazyjny-szerszen-zoltonogi-znaleziony-w-krakowie" data-outlets="TVP3 Kraków">To dopiero drugie potwierdzone gniazdo tego owada na terenie Polski. W przeciwieństwie do typowych stanowisk szerszenia żółtonogiego gniazdo nie znajdowało się na drzewie. Gniazdo zostało zabezpieczone przez pracowników Zarządu Zieleni Miejskiej w Krakowie pod nadzorem Regionalnej Dyrekcji Ochrony Środowiska. <a class="cite-tag cite-link" href="https://krakow.tvp.pl/96935027/inwazyjny-szerszen-zoltonogi-znaleziony-w-krakowie" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: TVP3 Kraków">TVP3 Kraków ↗</a></blockquote><blockquote class="section-paragraph source-quote" cite="https://radiokrakow.pl/wiadomosci/krakow/drugie-gniazdo-szerszenia-zoltonogiego-w-polsce-znaleziono-je-w-bronowicach/188717" data-outlets="Radio Kraków">Naukowcy apelują o zgłaszanie podejrzanych owadów i gniazd. Nie kierujmy się mitami, lecz faktami. <a class="cite-tag cite-link" href="https://radiokrakow.pl/wiadomosci/krakow/drugie-gniazdo-szerszenia-zoltonogiego-w-polsce-znaleziono-je-w-bronowicach/188717" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Radio Kraków">Radio Kraków ↗</a></blockquote></section>
+            <section data-sec-idx="0"><h2 class="section-heading" id="sec_1845088561_0">Ustalenia wspólne (5 redakcji)</h2><p class="section-paragraph has-dropcap" data-outlets="WP Finanse|TVP3 Kraków|Radio Kraków">W październiku w Polsce odkryto jego pierwsze gniazdo, a później obserwowano pojedyncze osobniki w Krakowie. Najnowsze znalezisko jest kolejnym potwierdzeniem obecności tego owada w kraju. Szerszeń żółtonogi pochodzi z Azji, a w Europie uznaje się go za gatunek inwazyjny. <a class="cite-tag cite-link" href="https://finanse.wp.pl/ostrzega-przed-nim-ministerstwo-w-krakowie-znaleziono-drugie-gniazdo-7359414530472320a" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: WP Finanse">WP Finanse ↗</a> <a class="cite-tag cite-link" href="https://krakow.tvp.pl/96935027/inwazyjny-szerszen-zoltonogi-znaleziony-w-krakowie" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: TVP3 Kraków">TVP3 Kraków ↗</a> <a class="cite-tag cite-link" href="https://radiokrakow.pl/wiadomosci/krakow/drugie-gniazdo-szerszenia-zoltonogiego-w-polsce-znaleziono-je-w-bronowicach/188717" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Radio Kraków">Radio Kraków ↗</a></p><p class="section-paragraph" data-outlets="WP Finanse|TVP3 Kraków|Radio Kraków">Przedstawiciele Uniwersytetu Rolniczego wskazują, że aktywnie poluje na rodzime owady, przede wszystkim pszczoły miodne. <a class="cite-tag cite-link" href="https://finanse.wp.pl/ostrzega-przed-nim-ministerstwo-w-krakowie-znaleziono-drugie-gniazdo-7359414530472320a" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: WP Finanse">WP Finanse ↗</a> <a class="cite-tag cite-link" href="https://krakow.tvp.pl/96935027/inwazyjny-szerszen-zoltonogi-znaleziony-w-krakowie" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: TVP3 Kraków">TVP3 Kraków ↗</a> <a class="cite-tag cite-link" href="https://radiokrakow.pl/wiadomosci/krakow/drugie-gniazdo-szerszenia-zoltonogiego-w-polsce-znaleziono-je-w-bronowicach/188717" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Radio Kraków">Radio Kraków ↗</a></p></section><section data-sec-idx="1"><h2 class="section-heading" id="sec_1845088561_1">Dodatkowe szczegóły i kontekst ze źródeł</h2><blockquote class="section-paragraph source-quote" cite="https://krakow.tvp.pl/96935027/inwazyjny-szerszen-zoltonogi-znaleziony-w-krakowie" data-outlets="TVP3 Kraków">To dopiero drugie potwierdzone gniazdo tego owada na terenie Polski. W przeciwieństwie do typowych stanowisk szerszenia żółtonogiego gniazdo nie znajdowało się na drzewie. Gniazdo zostało zabezpieczone przez pracowników Zarządu Zieleni Miejskiej w Krakowie pod nadzorem Regionalnej Dyrekcji Ochrony Środowiska. <a class="cite-tag cite-link" href="https://krakow.tvp.pl/96935027/inwazyjny-szerszen-zoltonogi-znaleziony-w-krakowie" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: TVP3 Kraków">TVP3 Kraków ↗</a></blockquote><blockquote class="section-paragraph source-quote" cite="https://radiokrakow.pl/wiadomosci/krakow/drugie-gniazdo-szerszenia-zoltonogiego-w-polsce-znaleziono-je-w-bronowicach/188717" data-outlets="Radio Kraków">Naukowcy apelują o zgłaszanie podejrzanych owadów i gniazd. Nie kierujmy się mitami, lecz faktami. <a class="cite-tag cite-link" href="https://radiokrakow.pl/wiadomosci/krakow/drugie-gniazdo-szerszenia-zoltonogiego-w-polsce-znaleziono-je-w-bronowicach/188717" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Radio Kraków">Radio Kraków ↗</a></blockquote><blockquote class="section-paragraph source-quote" cite="https://www.polsatnews.pl/wiadomosc/2026-12-08/szerszen-z-azji-w-natarciu-polscy-naukowcy-wpadli-na-kolejny-trop/" data-outlets="Polsat News">Owady z Azji założyły kolonię na elewacji budynku mieszkalnego. Stanowią one śmiertelne zagrożenie dla pszczół miodnych, ich głównego pożywienia. <a class="cite-tag cite-link" href="https://www.polsatnews.pl/wiadomosc/2026-12-08/szerszen-z-azji-w-natarciu-polscy-naukowcy-wpadli-na-kolejny-trop/" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Polsat News">Polsat News ↗</a></blockquote><blockquote class="section-paragraph source-quote" cite="https://www.fakt.pl/wydarzenia/polska/krakow/szerszen-zoltonogi-w-krakowie-odkryto-drugie-gniazdo-inwazyjnego-gatunku/zxq79le" data-outlets="Fakt.pl">To drugi przypadek znalezienia gniazda tego inwazyjnego gatunku w Polsce. Odkrycia dokonał naukowiec z Uniwersytetu Rolniczego w Krakowie. <a class="cite-tag cite-link" href="https://www.fakt.pl/wydarzenia/polska/krakow/szerszen-zoltonogi-w-krakowie-odkryto-drugie-gniazdo-inwazyjnego-gatunku/zxq79le" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Fakt.pl">Fakt.pl ↗</a></blockquote></section>
           </div>
 
           <div class="perspectives-box">
             <div class="perspectives-header">
               <span class="perspectives-title">Kto jak to przedstawia?</span>
-              <span class="perspectives-sources">3 źródła · kliknij wybraną, by wyróżnić jej ustalenia</span>
+              <span class="perspectives-sources">5 źródeł · kliknij wybraną, by wyróżnić jej ustalenia</span>
             </div>
             <div class="perspectives-grid"><div class="perspective-col" data-outlet="WP Finanse">
           <div class="perspective-head">
@@ -331,7 +349,7 @@
             </div>
           </div>
           <p class="perspective-summary">Ostrzega przed nim ministerstwo. W Krakowie znaleziono drugie gniazdo</p>
-          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Wyróżnia własne wątki i pojęcia: Ostrzega, ministerstwo, Azjatycki.</div><div><strong>Pomija:</strong> Pomija kontekst (owadów, rozprzestrzeniania, przeciwieństwie) rozwijany w TVP3 Kraków, Radio Kraków.</div></div>
+          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Wyróżnia własne wątki i pojęcia: Ostrzega, ministerstwo.</div><div><strong>Pomija:</strong> Pomija kontekst (Bronowicach, stanowisk, przeciwieństwie) rozwijany w Radio Kraków, Fakt.pl.</div></div>
           <div class="perspective-actions"><a class="perspective-link" href="https://finanse.wp.pl/ostrzega-przed-nim-ministerstwo-w-krakowie-znaleziono-drugie-gniazdo-7359414530472320a" target="_blank" rel="noopener noreferrer">Otwórz artykuł źródłowy ↗</a><button type="button" class="perspective-filter-btn" data-outlet-btn="WP Finanse" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-btn'))">Wyróżnij w tekście</button></div>
         </div><div class="perspective-col" data-outlet="TVP3 Kraków">
           <div class="perspective-head">
@@ -342,7 +360,7 @@
             </div>
           </div>
           <p class="perspective-summary">W Krakowie znaleziono gniazdo szerszenia żółtonogiego</p>
-          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Wyróżnia własne wątki i pojęcia: krakowskich, uznawanego, dopiero.</div><div><strong>Pomija:</strong> Pomija kontekst (pasiekach, dziennikarstwem, funkcjonowanie) rozwijany w WP Finanse, Radio Kraków.</div></div>
+          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Wyróżnia własne wątki i pojęcia: dopiero, terenie, przeciwieństwie.</div><div><strong>Pomija:</strong> Pomija kontekst (Bronowicach, rozprzestrzenia, Niebezpieczny) rozwijany w Radio Kraków, Fakt.pl.</div></div>
           <div class="perspective-actions"><a class="perspective-link" href="https://krakow.tvp.pl/96935027/inwazyjny-szerszen-zoltonogi-znaleziony-w-krakowie" target="_blank" rel="noopener noreferrer">Otwórz artykuł źródłowy ↗</a><button type="button" class="perspective-filter-btn" data-outlet-btn="TVP3 Kraków" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-btn'))">Wyróżnij w tekście</button></div>
         </div><div class="perspective-col" data-outlet="Radio Kraków">
           <div class="perspective-head">
@@ -353,14 +371,36 @@
             </div>
           </div>
           <p class="perspective-summary">Drugie gniazdo szerszenia żółtonogiego w Polsce. Znaleziono je w Bronowicach</p>
-          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Wyróżnia własne wątki i pojęcia: poinformował, Naukowcy, znalazł.</div><div><strong>Pomija:</strong> Pomija kontekst (szczególnie, Specjaliści, negatywnie) rozwijany w WP Finanse, TVP3 Kraków.</div></div>
+          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Wyróżnia własne wątki i pojęcia: Naukowcy, apelują, zgłaszanie.</div><div><strong>Pomija:</strong> Pomija kontekst (stanowisk, przeciwieństwie, rozprzestrzenia) rozwijany w TVP3 Kraków, Polsat News.</div></div>
           <div class="perspective-actions"><a class="perspective-link" href="https://radiokrakow.pl/wiadomosci/krakow/drugie-gniazdo-szerszenia-zoltonogiego-w-polsce-znaleziono-je-w-bronowicach/188717" target="_blank" rel="noopener noreferrer">Otwórz artykuł źródłowy ↗</a><button type="button" class="perspective-filter-btn" data-outlet-btn="Radio Kraków" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-btn'))">Wyróżnij w tekście</button></div>
-        </div></div>
-            
+        </div><div class="perspective-col" data-outlet="Polsat News">
+          <div class="perspective-head">
+            <span class="outlet-mono" aria-hidden="true">PN</span>
+            <div>
+              <div class="perspective-outlet">Polsat News</div>
+              <div class="perspective-angle">Relacja uzupełniająca</div>
+            </div>
           </div>
-          <section class="faq-box" aria-label="Pytania i odpowiedzi"><details class="faq-item" open><summary class="faq-q">Co wiadomo w sprawie: Ostrzega przed nim ministerstwo. W Krakowie znaleziono drugie gniazdo?</summary><div class="faq-a">W październiku w Polsce odkryto jego pierwsze gniazdo, a później obserwowano pojedyncze osobniki w Krakowie.</div></details><details class="faq-item"><summary class="faq-q">Jakie dodatkowe szczegóły przekazują relacje źródłowe?</summary><div class="faq-a">Najnowsze znalezisko jest kolejnym potwierdzeniem obecności tego owada w kraju.</div></details><details class="faq-item"><summary class="faq-q">Kogo dotyczy i w jakim obszarze wywołuje skutki?</summary><div class="faq-a">Dotyczy grupy: Obywatele i instytucje w Polsce (obszar: Prawo i decyzje publiczne). Status: Potwierdzone (3 źródła).</div></details></section>
+          <p class="perspective-summary">Nowe gniazdo groźnego szerszenia w Polsce. Alarm w Krakowie</p>
+          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Wyróżnia własne wątki i pojęcia: groźnego, Alarm, założyły.</div><div><strong>Pomija:</strong> Pomija kontekst (Uniwersytetu, Rolniczego, odkryto) rozwijany w WP Finanse, TVP3 Kraków.</div></div>
+          <div class="perspective-actions"><a class="perspective-link" href="https://www.polsatnews.pl/wiadomosc/2026-12-08/szerszen-z-azji-w-natarciu-polscy-naukowcy-wpadli-na-kolejny-trop/" target="_blank" rel="noopener noreferrer">Otwórz artykuł źródłowy ↗</a><button type="button" class="perspective-filter-btn" data-outlet-btn="Polsat News" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-btn'))">Wyróżnij w tekście</button></div>
+        </div><div class="perspective-col is-collapsed-persp" data-outlet="Fakt.pl">
+          <div class="perspective-head">
+            <span class="outlet-mono" aria-hidden="true">FP</span>
+            <div>
+              <div class="perspective-outlet">Fakt.pl</div>
+              <div class="perspective-angle">Relacja uzupełniająca</div>
+            </div>
+          </div>
+          <p class="perspective-summary">Niebezpieczny szerszeń żółtonogi rozprzestrzenia się w Polsce. Znaleziono nowe gniazdo</p>
+          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Wyróżnia własne wątki i pojęcia: Niebezpieczny, rozprzestrzenia, krakowskich.</div><div><strong>Pomija:</strong> Pomija kontekst (Przedstawiciele, potwierdzeniem, październiku) rozwijany w WP Finanse, TVP3 Kraków.</div></div>
+          <div class="perspective-actions"><a class="perspective-link" href="https://www.fakt.pl/wydarzenia/polska/krakow/szerszen-zoltonogi-w-krakowie-odkryto-drugie-gniazdo-inwazyjnego-gatunku/zxq79le" target="_blank" rel="noopener noreferrer">Otwórz artykuł źródłowy ↗</a><button type="button" class="perspective-filter-btn" data-outlet-btn="Fakt.pl" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-btn'))">Wyróżnij w tekście</button></div>
+        </div></div>
+            <div class="perspectives-more-wrap"><button type="button" class="perspectives-expand-btn" aria-expanded="false" data-total="5" onclick="toggleAllPerspectives(this)">Pokaż wszystkie ujęcia (5)</button></div>
+          </div>
+          <section class="faq-box" aria-label="Pytania i odpowiedzi"><details class="faq-item" open><summary class="faq-q">Co wiadomo w sprawie: Ostrzega przed nim ministerstwo. W Krakowie znaleziono drugie gniazdo?</summary><div class="faq-a">W październiku w Polsce odkryto jego pierwsze gniazdo, a później obserwowano pojedyncze osobniki w Krakowie.</div></details><details class="faq-item"><summary class="faq-q">Jakie dodatkowe szczegóły przekazują relacje źródłowe?</summary><div class="faq-a">Najnowsze znalezisko jest kolejnym potwierdzeniem obecności tego owada w kraju.</div></details><details class="faq-item"><summary class="faq-q">Kogo dotyczy i w jakim obszarze wywołuje skutki?</summary><div class="faq-a">Dotyczy grupy: Obywatele i instytucje w Polsce (obszar: Prawo i decyzje publiczne). Status: Potwierdzone (5 źródeł).</div></details></section>
 
-          
+          <div class="callout callout-success"><strong>Zweryfikowane uzupełnienia czytelników (2):</strong><div>• Dopisano źródło: Polsat News (aktualizacja wieloźródłowa) (<a href="https://www.polsatnews.pl/wiadomosc/2026-12-08/szerszen-z-azji-w-natarciu-polscy-naukowcy-wpadli-na-kolejny-trop/" target="_blank" rel="noopener noreferrer">link</a>)</div><div>• Dopisano źródło: Fakt.pl (aktualizacja wieloźródłowa) (<a href="https://www.fakt.pl/wydarzenia/polska/krakow/szerszen-zoltonogi-w-krakowie-odkryto-drugie-gniazdo-inwazyjnego-gatunku/zxq79le" target="_blank" rel="noopener noreferrer">link</a>)</div></div>
 
           <div class="article-footer">
             <div class="permalink-wrap">
@@ -385,44 +425,44 @@
         <aside class="article-aside">
           <div class="aside-card">
             <div class="aside-title">Zgodność danych</div>
-            <div class="big-meter meter ok">96%<small>3 źródła</small></div>
-            <div class="meter-bar wide"><span class="meter-fill" style="width:96%"></span></div>
+            <div class="big-meter meter ok">98%<small>5 źródeł</small></div>
+            <div class="meter-bar wide"><span class="meter-fill" style="width:98%"></span></div>
           </div>
-          <div class="aside-card"><div class="aside-title">W tym artykule</div><ul class="aside-list"><li><button class="toc-btn" onclick="document.getElementById('sec_1845088561_0').scrollIntoView({behavior:'smooth'})"><span>Ustalenia wspólne (3 redakcje)</span><span>↓</span></button></li><li><button class="toc-btn" onclick="document.getElementById('sec_1845088561_1').scrollIntoView({behavior:'smooth'})"><span>Dodatkowe szczegóły i kontekst ze źródeł</span><span>↓</span></button></li></ul></div>
-          <div class="aside-card"><div class="aside-title">Źródła do przeczytania</div><ul class="aside-list"><li><a href="https://finanse.wp.pl/ostrzega-przed-nim-ministerstwo-w-krakowie-znaleziono-drugie-gniazdo-7359414530472320a" target="_blank" rel="noopener noreferrer"><span>WP Finanse</span><span>↗</span></a></li><li><a href="https://krakow.tvp.pl/96935027/inwazyjny-szerszen-zoltonogi-znaleziony-w-krakowie" target="_blank" rel="noopener noreferrer"><span>TVP3 Kraków</span><span>↗</span></a></li><li><a href="https://radiokrakow.pl/wiadomosci/krakow/drugie-gniazdo-szerszenia-zoltonogiego-w-polsce-znaleziono-je-w-bronowicach/188717" target="_blank" rel="noopener noreferrer"><span>Radio Kraków</span><span>↗</span></a></li></ul></div>
+          <div class="aside-card"><div class="aside-title">W tym artykule</div><ul class="aside-list"><li><button class="toc-btn" onclick="document.getElementById('sec_1845088561_0').scrollIntoView({behavior:'smooth'})"><span>Ustalenia wspólne (5 redakcji)</span><span>↓</span></button></li><li><button class="toc-btn" onclick="document.getElementById('sec_1845088561_1').scrollIntoView({behavior:'smooth'})"><span>Dodatkowe szczegóły i kontekst ze źródeł</span><span>↓</span></button></li></ul></div>
+          <div class="aside-card"><div class="aside-title">Źródła do przeczytania</div><ul class="aside-list"><li><a href="https://finanse.wp.pl/ostrzega-przed-nim-ministerstwo-w-krakowie-znaleziono-drugie-gniazdo-7359414530472320a" target="_blank" rel="noopener noreferrer"><span>WP Finanse</span><span>↗</span></a></li><li><a href="https://krakow.tvp.pl/96935027/inwazyjny-szerszen-zoltonogi-znaleziony-w-krakowie" target="_blank" rel="noopener noreferrer"><span>TVP3 Kraków</span><span>↗</span></a></li><li><a href="https://radiokrakow.pl/wiadomosci/krakow/drugie-gniazdo-szerszenia-zoltonogiego-w-polsce-znaleziono-je-w-bronowicach/188717" target="_blank" rel="noopener noreferrer"><span>Radio Kraków</span><span>↗</span></a></li><li><a href="https://www.polsatnews.pl/wiadomosc/2026-12-08/szerszen-z-azji-w-natarciu-polscy-naukowcy-wpadli-na-kolejny-trop/" target="_blank" rel="noopener noreferrer"><span>Polsat News</span><span>↗</span></a></li><li><a href="https://www.fakt.pl/wydarzenia/polska/krakow/szerszen-zoltonogi-w-krakowie-odkryto-drugie-gniazdo-inwazyjnego-gatunku/zxq79le" target="_blank" rel="noopener noreferrer"><span>Fakt.pl</span><span>↗</span></a></li></ul></div>
         </aside>
       </div>
       
-      <section class="related"><h2>Czytaj dalej</h2><div class="cards-grid"><article class="cat" style="--h:215" data-id="971604771">
+      <section class="related"><h2>Czytaj dalej</h2><div class="cards-grid"><article class="cat" style="--h:215" data-id="1489298573">
       <div class="story-card">
-        <a class="card-media-link" href="../../../Polska/Polityka/w-przeszczepionej-nerce-rozwijal-sie-guz-lekarze-z-lublina-wykonali/" onclick="return openArticleLink(event, 971604771, '/Polska/Polityka/w-przeszczepionej-nerce-rozwijal-sie-guz-lekarze-z-lublina-wykonali')" tabindex="-1" aria-hidden="true">
+        <a class="card-media-link" href="../../../Polska/Polityka/tusk-przegral-w-sadzie-z-sakiewiczem-poszlo-o-okladke-gazety-polskiej/" onclick="return openArticleLink(event, 1489298573, '/Polska/Polityka/tusk-przegral-w-sadzie-z-sakiewiczem-poszlo-o-okladke-gazety-polskiej')" tabindex="-1" aria-hidden="true">
           <div class="story-thumb-wrap">
             <div class="thumb-fallback" aria-hidden="true"><span class="thumb-fallback-label">Polityka</span><span class="thumb-fallback-mark">V</span></div>
-            <img src="../../../media/topic-hospital.jpg" alt="W przeszczepionej nerce rozwijał się guz. Lekarze z Lublina wykonali rzadki zabieg" class="story-thumb" loading="lazy" onerror="this.parentElement.classList.add('no-thumb');this.remove()" />
+            <img src="../../../media/topic-sejm-2.jpg" alt="Tusk przegrał w sądzie z Sakiewiczem. Poszło o okładkę &quot;Gazety Polskiej Codziennie&quot;" class="story-thumb" loading="lazy" onerror="this.parentElement.classList.add('no-thumb');this.remove()" />
           </div>
         </a>
         <div class="story-body">
-          <div class="story-top"><span class="cat-badge">Polityka</span><span class="story-date">08.12.2026, 16:09</span></div>
-          <h2 class="story-title"><a class="story-title-link" href="../../../Polska/Polityka/w-przeszczepionej-nerce-rozwijal-sie-guz-lekarze-z-lublina-wykonali/" onclick="return openArticleLink(event, 971604771, '/Polska/Polityka/w-przeszczepionej-nerce-rozwijal-sie-guz-lekarze-z-lublina-wykonali')">W przeszczepionej nerce rozwijał się guz. Lekarze z Lublina wykonali rzadki zabieg</a></h2>
-          <p class="story-lede">&quot;Lekarze mnie uprzedzili&quot; Pani Anna przeszła transplantację nerki w 2020 r. Nowy narząd, pobrany od zmarłego dawcy, przejął funkcje zniszczonych przez kłębuszkowe zapalenie nerek własnych organów kobiety.</p>
-          <div class="story-chips"><span class="chip" title="Liczba źródeł">2 redakcje</span><span class="chip" title="Kategoria">/Polska/Polityka</span></div>
-          <div class="story-foot"><span class="meter ok"><span class="meter-bar"><span class="meter-fill" style="width:92%"></span></span>92% zgodności</span><span>2 źródła · 1 min</span></div>
+          <div class="story-top"><span class="cat-badge">Polityka</span><span class="story-date">08.12.2026, 17:55</span></div>
+          <h2 class="story-title"><a class="story-title-link" href="../../../Polska/Polityka/tusk-przegral-w-sadzie-z-sakiewiczem-poszlo-o-okladke-gazety-polskiej/" onclick="return openArticleLink(event, 1489298573, '/Polska/Polityka/tusk-przegral-w-sadzie-z-sakiewiczem-poszlo-o-okladke-gazety-polskiej')">Tusk przegrał w sądzie z Sakiewiczem. Poszło o okładkę &quot;Gazety Polskiej Codziennie&quot;</a></h2>
+          <p class="story-lede">Sprawa dotyczy wydania &quot; Gazety Polskiej Codziennie &quot; z 21 września 2022 roku. Na okładce dziennika znalazło się przerobione zdjęcie Donalda Tuska – wówczas przewodniczącego opozycyjnej Platformy Obywatelskiej…</p>
+          <div class="story-chips"><span class="chip" title="Liczba źródeł">3 redakcje</span><span class="chip" title="Kategoria">/Polska/Polityka</span></div>
+          <div class="story-foot"><span class="meter ok"><span class="meter-bar"><span class="meter-fill" style="width:96%"></span></span>96% zgodności</span><span>3 źródła · 1 min</span></div>
         </div>
       </div>
-    </article><article class="cat" style="--h:215" data-id="1905163716">
+    </article><article class="cat" style="--h:215" data-id="1420316703">
       <div class="story-card">
-        <a class="card-media-link" href="../../../Polska/Polityka/dzis-kluczowe-rozmowy-w-chinach-tusk-i-krajewski-walcza-o-dostep-dla/" onclick="return openArticleLink(event, 1905163716, '/Polska/Polityka/dzis-kluczowe-rozmowy-w-chinach-tusk-i-krajewski-walcza-o-dostep-dla')" tabindex="-1" aria-hidden="true">
+        <a class="card-media-link" href="../../../Polska/Polityka/alexandria-ocasio-cortez-zmienia-plany-zamiast-bialego-domu-wybiera/" onclick="return openArticleLink(event, 1420316703, '/Polska/Polityka/alexandria-ocasio-cortez-zmienia-plany-zamiast-bialego-domu-wybiera')" tabindex="-1" aria-hidden="true">
           <div class="story-thumb-wrap">
             <div class="thumb-fallback" aria-hidden="true"><span class="thumb-fallback-label">Polityka</span><span class="thumb-fallback-mark">V</span></div>
-            <img src="../../../media/topic-sejm.jpg" alt="Dziś kluczowe rozmowy w Chinach. Tusk i Krajewski walczą o dostęp dla polskiego mięsa" class="story-thumb" loading="lazy" onerror="this.parentElement.classList.add('no-thumb');this.remove()" />
+            <img src="../../../media/topic-sejm-4.jpg" alt="Alexandria Ocasio-Cortez zmienia plany. Zamiast Białego Domu wybiera Senat" class="story-thumb" loading="lazy" onerror="this.parentElement.classList.add('no-thumb');this.remove()" />
           </div>
         </a>
         <div class="story-body">
-          <div class="story-top"><span class="cat-badge">Polityka</span><span class="story-date">08.12.2026, 10:17</span></div>
-          <h2 class="story-title"><a class="story-title-link" href="../../../Polska/Polityka/dzis-kluczowe-rozmowy-w-chinach-tusk-i-krajewski-walcza-o-dostep-dla/" onclick="return openArticleLink(event, 1905163716, '/Polska/Polityka/dzis-kluczowe-rozmowy-w-chinach-tusk-i-krajewski-walcza-o-dostep-dla')">Dziś kluczowe rozmowy w Chinach. Tusk i Krajewski walczą o dostęp dla polskiego mięsa</a></h2>
-          <p class="story-lede">Wtorek, 8 grudnia, będzie najważniejszym dniem wizyty polskiej delegacji rządowej w Chinach. Premier Donald Tusk spotka się z chińskim przywódcą Xi Jinpingiem oraz premierem Li Qiangiem.</p>
-          <div class="story-chips"><span class="chip" title="Liczba źródeł">2 redakcje</span><span class="chip" title="Kategoria">/Polska/Polityka</span></div>
-          <div class="story-foot"><span class="meter ok"><span class="meter-bar"><span class="meter-fill" style="width:92%"></span></span>92% zgodności</span><span>2 źródła · 1 min</span></div>
+          <div class="story-top"><span class="cat-badge">Polityka</span><span class="story-date">08.12.2026, 17:55</span></div>
+          <h2 class="story-title"><a class="story-title-link" href="../../../Polska/Polityka/alexandria-ocasio-cortez-zmienia-plany-zamiast-bialego-domu-wybiera/" onclick="return openArticleLink(event, 1420316703, '/Polska/Polityka/alexandria-ocasio-cortez-zmienia-plany-zamiast-bialego-domu-wybiera')">Alexandria Ocasio-Cortez zmienia plany. Zamiast Białego Domu wybiera Senat</a></h2>
+          <p class="story-lede">Demokratyczna kongresmenka Alexandria Ocasio-Cortez zapowiedziała start w wyborach do Senatu USA w 2028 roku. Decyzja wiąże się z zapowiedzią Chucka Schumera, który nie będzie ubiegał się o kolejną kadencję.</p>
+          <div class="story-chips"><span class="chip" title="Liczba źródeł">3 redakcje</span><span class="chip" title="Kategoria">/Polska/Polityka</span></div>
+          <div class="story-foot"><span class="meter ok"><span class="meter-bar"><span class="meter-fill" style="width:94%"></span></span>94% zgodności</span><span>3 źródła · 1 min</span></div>
         </div>
       </div>
     </article></div></section>

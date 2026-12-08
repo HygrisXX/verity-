@@ -171,7 +171,7 @@
           Konto
         </button>
         <button class="queue-btn" onclick="switchView(currentView === 'public' ? 'editorial' : 'public')">
-          <span class="btn-label-full">Kolejka redakcyjna</span><span class="btn-label-short">Kolejka</span> <span id="pendingBadge" class="queue-count">1</span>
+          <span class="btn-label-full">Kolejka redakcyjna</span><span class="btn-label-short">Kolejka</span> <span id="pendingBadge" class="queue-count">2</span>
         </button>
       </div>
     </div>
@@ -188,7 +188,7 @@
           </div>
         </a>
 
-        <a id="weatherBubble" class="weather-bubble" href="../../../pogoda/" onclick="return fixFileHref(event)" title="Warszawa: Opady deszczu, 1.5°C — kliknij, aby otworzyć mapę pogody" aria-label="Pogoda: Warszawa, 2°C, Opady deszczu. Otwórz mapę pogody."><span class="wb-ico" aria-hidden="true">🌧️</span><span class="wb-city">Warszawa</span><span class="wb-temp">2°C</span></a>
+        <a id="weatherBubble" class="weather-bubble" href="../../../pogoda/" onclick="return fixFileHref(event)" title="Warszawa: Opady deszczu, 0.8°C — kliknij, aby otworzyć mapę pogody" aria-label="Pogoda: Warszawa, 1°C, Opady deszczu. Otwórz mapę pogody."><span class="wb-ico" aria-hidden="true">🌧️</span><span class="wb-city">Warszawa</span><span class="wb-temp">1°C</span></a>
 
         <div class="header-controls">
           <div class="search-box">
@@ -267,7 +267,7 @@
     </div>
     </div>
   </header>
-  <div class="market-ticker" role="region" aria-label="Notowania rynkowe"><div class="container market-ticker-inner"><div class="ticker-track"><span class="ticker-pill"><span class="tk-lbl">EUR/PLN</span><span class="tk-val">4.44</span><span class="mkt-chg chg-down">▼ -0.03%</span></span><span class="ticker-pill"><span class="tk-lbl">USD/PLN</span><span class="tk-val">4.09</span><span class="mkt-chg chg-down">▼ -0.01%</span></span><span class="ticker-pill"><span class="tk-lbl">NOK/PLN</span><span class="tk-val">0.41</span><span class="mkt-chg chg-down">▼ -0.17%</span></span><span class="ticker-pill"><span class="tk-lbl">CHF/PLN</span><span class="tk-val">4.78</span><span class="mkt-chg chg-down">▼ -0.43%</span></span><span class="ticker-pill"><span class="tk-lbl">WIG20</span><span class="tk-val">4 143</span><span class="mkt-chg chg-down">▼ -1.55%</span></span><span class="ticker-pill"><span class="tk-lbl">S&amp;P 500</span><span class="tk-val">7 208</span><span class="mkt-chg chg-down">▼ -0.20%</span></span><span class="ticker-pill"><span class="tk-lbl">OBX Oslo</span><span class="tk-val">2 051</span><span class="mkt-chg chg-down">▼ -0.20%</span></span><span class="ticker-pill"><span class="tk-lbl">BTC</span><span class="tk-val">$46 316</span><span class="mkt-chg chg-down">▼ -3.17%</span></span></div><a class="ticker-more" href="../../../rynki/" onclick="return fixFileHref(event)"><span class="tk-more-full">Wszystkie notowania →</span><span class="tk-more-short">Rynki →</span></a></div></div>
+  <div class="market-ticker" role="region" aria-label="Notowania rynkowe"><div class="container market-ticker-inner"><div class="ticker-track"><span class="ticker-pill"><span class="tk-lbl">EUR/PLN</span><span class="tk-val">4.44</span><span class="mkt-chg chg-down">▼ -0.03%</span></span><span class="ticker-pill"><span class="tk-lbl">USD/PLN</span><span class="tk-val">4.09</span><span class="mkt-chg chg-down">▼ -0.01%</span></span><span class="ticker-pill"><span class="tk-lbl">NOK/PLN</span><span class="tk-val">0.41</span><span class="mkt-chg chg-down">▼ -0.17%</span></span><span class="ticker-pill"><span class="tk-lbl">CHF/PLN</span><span class="tk-val">4.78</span><span class="mkt-chg chg-down">▼ -0.43%</span></span><span class="ticker-pill"><span class="tk-lbl">WIG20</span><span class="tk-val">4 139</span><span class="mkt-chg chg-down">▼ -1.64%</span></span><span class="ticker-pill"><span class="tk-lbl">S&amp;P 500</span><span class="tk-val">7 244</span><span class="mkt-chg chg-up">▲ +0.30%</span></span><span class="ticker-pill"><span class="tk-lbl">OBX Oslo</span><span class="tk-val">2 051</span><span class="mkt-chg chg-down">▼ -0.20%</span></span><span class="ticker-pill"><span class="tk-lbl">BTC</span><span class="tk-val">$46 831</span><span class="mkt-chg chg-down">▼ -1.23%</span></span></div><a class="ticker-more" href="../../../rynki/" onclick="return fixFileHref(event)"><span class="tk-more-full">Wszystkie notowania →</span><span class="tk-more-short">Rynki →</span></a></div></div>
 
   <main class="container main-content">
     <section id="viewPublic">
@@ -292,9 +292,9 @@
           <figure class="article-hero-figure">
           <div class="article-hero-wrap">
             <div class="thumb-fallback" aria-hidden="true"><span class="thumb-fallback-label">Gospodarka</span><span class="thumb-fallback-mark">V</span></div>
-            <img src="../../../media/topic-sejm.jpg" alt="Michał Hull dołączył do zarządu Currency One i jest nowym CFO" class="article-hero-img" loading="eager" onerror="this.closest('.article-hero-figure')?.remove()" />
+            <img src="../../../media/topic-sejm-4.jpg" alt="Michał Hull dołączył do zarządu Currency One i jest nowym CFO" class="article-hero-img" loading="eager" onerror="this.closest('.article-hero-figure')?.remove()" />
           </div>
-          <figcaption class="article-hero-caption">Fot. ilustracyjne: Tadeusz Rudzki (CC BY-SA 4.0, Wikimedia Commons) · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">Licencja CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:POL_Warszawa_Sejm_reliefs_outside_01.jpg" target="_blank" rel="noopener noreferrer">Źródło zdjęcia ↗</a></figcaption>
+          <figcaption class="article-hero-caption">Fot. ilustracyjne: Marek and Ewa Wojciechowscy (CC BY-SA 3.0, Wikimedia Commons) · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">Licencja CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:5_Warszawa_083.jpg" target="_blank" rel="noopener noreferrer">Źródło zdjęcia ↗</a></figcaption>
         </figure>
           <div class="facts-strip"><div class="fact-box"><div class="fact-label">Liczba źródeł</div><div class="fact-val">2 redakcje</div></div><div class="fact-box"><div class="fact-label">Kategoria</div><div class="fact-val">/<wbr>Polska/<wbr>Gospodarka</div></div><div class="fact-box"><div class="fact-label">Główne źródło</div><div class="fact-val">Cashless.pl</div></div><div class="fact-box"><div class="fact-label">Weryfikacja</div><div class="fact-val">Potwierdzone (2 źródła)</div></div></div>
           
@@ -373,20 +373,20 @@
         </aside>
       </div>
       
-      <section class="related"><h2>Czytaj dalej</h2><div class="cards-grid"><article class="cat" style="--h:150" data-id="1338559645">
+      <section class="related"><h2>Czytaj dalej</h2><div class="cards-grid"><article class="cat" style="--h:150" data-id="550851256">
       <div class="story-card">
-        <a class="card-media-link" href="../../../Polska/Gospodarka/zdrada-stanu-za-38-dolarow-66-letnia-rosjanka-skazana-na-12-lat/" onclick="return openArticleLink(event, 1338559645, '/Polska/Gospodarka/zdrada-stanu-za-38-dolarow-66-letnia-rosjanka-skazana-na-12-lat')" tabindex="-1" aria-hidden="true">
+        <a class="card-media-link" href="../../../Polska/Gospodarka/cpk-zawiadomila-prokurature-ws-decyzji-z-lat-2022-2023-o-ograniczeniu/" onclick="return openArticleLink(event, 550851256, '/Polska/Gospodarka/cpk-zawiadomila-prokurature-ws-decyzji-z-lat-2022-2023-o-ograniczeniu')" tabindex="-1" aria-hidden="true">
           <div class="story-thumb-wrap">
             <div class="thumb-fallback" aria-hidden="true"><span class="thumb-fallback-label">Gospodarka</span><span class="thumb-fallback-mark">V</span></div>
-            <img src="../../../media/topic-finance-3.jpg" alt="Zdrada stanu za 38 dolarów. 66-letnia Rosjanka skazana na 12 lat" class="story-thumb" loading="lazy" onerror="this.parentElement.classList.add('no-thumb');this.remove()" />
+            <img src="../../../media/topic-military.jpg" alt="CPK zawiadomiła prokuraturę ws. decyzji z lat 2022-2023 o ograniczeniu wielkości lotniska" class="story-thumb" loading="lazy" onerror="this.parentElement.classList.add('no-thumb');this.remove()" />
           </div>
         </a>
         <div class="story-body">
-          <div class="story-top"><span class="cat-badge">Gospodarka</span><span class="story-date">08.12.2026, 16:09</span></div>
-          <h2 class="story-title"><a class="story-title-link" href="../../../Polska/Gospodarka/zdrada-stanu-za-38-dolarow-66-letnia-rosjanka-skazana-na-12-lat/" onclick="return openArticleLink(event, 1338559645, '/Polska/Gospodarka/zdrada-stanu-za-38-dolarow-66-letnia-rosjanka-skazana-na-12-lat')">Zdrada stanu za 38 dolarów. 66-letnia Rosjanka skazana na 12 lat</a></h2>
-          <p class="story-lede">Wpłaciła równowartość 38 dolarów na potrzeby ukraińskiej armii, teraz słono za to zapłaci. Za swój czyn 66-letnia mieszkanka rosyjskiego miasta Armawir została skazana na 12 lat kolonii karnej – poinformował we…</p>
-          <div class="story-chips"><span class="chip" title="Liczba źródeł">3 redakcje</span><span class="chip" title="Kategoria">/Polska/Gospodarka</span></div>
-          <div class="story-foot"><span class="meter ok"><span class="meter-bar"><span class="meter-fill" style="width:96%"></span></span>96% zgodności</span><span>3 źródła · 1 min</span></div>
+          <div class="story-top"><span class="cat-badge">Gospodarka</span><span class="story-date">08.12.2026, 17:55</span></div>
+          <h2 class="story-title"><a class="story-title-link" href="../../../Polska/Gospodarka/cpk-zawiadomila-prokurature-ws-decyzji-z-lat-2022-2023-o-ograniczeniu/" onclick="return openArticleLink(event, 550851256, '/Polska/Gospodarka/cpk-zawiadomila-prokurature-ws-decyzji-z-lat-2022-2023-o-ograniczeniu')">CPK zawiadomiła prokuraturę ws. decyzji z lat 2022-2023 o ograniczeniu wielkości lotniska</a></h2>
+          <p class="story-lede">Spółka Centralny Port Komunikacyjny złożyła do Prokuratury Krajowej zawiadomienie o podejrzeniu popełnienia przestępstwa.</p>
+          <div class="story-chips"><span class="chip" title="Liczba źródeł">4 redakcje</span><span class="chip" title="Kategoria">/Polska/Gospodarka</span></div>
+          <div class="story-foot"><span class="meter ok"><span class="meter-bar"><span class="meter-fill" style="width:98%"></span></span>98% zgodności</span><span>4 źródła · 1 min</span></div>
         </div>
       </div>
     </article><article class="cat" style="--h:150" data-id="1409465532">
@@ -401,8 +401,8 @@
           <div class="story-top"><span class="cat-badge">Gospodarka</span><span class="story-date">08.12.2026, 13:20</span></div>
           <h2 class="story-title"><a class="story-title-link" href="../../../Polska/Gospodarka/podpisano-umowe-na-wazna-inwestycje-tramwajow-slaskich-20-mln-zl/" onclick="return openArticleLink(event, 1409465532, '/Polska/Gospodarka/podpisano-umowe-na-wazna-inwestycje-tramwajow-slaskich-20-mln-zl')">Podpisano umowę na ważną inwestycję Tramwajów Śląskich (20 mln zł)</a></h2>
           <p class="story-lede">Tramwaje Śląskie i spółka Spaw-Tor podpisały umowę na przebudowę infrastruktury tramwajowej na odcinku od pętli Chebzie do osiedla Kaufhaus w Rudzie Śląskiej. Wartość kontraktu to prawie 20 mln zł.</p>
-          <div class="story-chips"><span class="chip" title="Liczba źródeł">5 redakcji</span><span class="chip" title="Kategoria">/Polska/Gospodarka</span></div>
-          <div class="story-foot"><span class="meter ok"><span class="meter-bar"><span class="meter-fill" style="width:98%"></span></span>98% zgodności</span><span>5 źródeł · 1 min</span></div>
+          <div class="story-chips"><span class="chip" title="Liczba źródeł">4 redakcje</span><span class="chip" title="Kategoria">/Polska/Gospodarka</span></div>
+          <div class="story-foot"><span class="meter ok"><span class="meter-bar"><span class="meter-fill" style="width:98%"></span></span>98% zgodności</span><span>4 źródła · 1 min</span></div>
         </div>
       </div>
     </article></div></section>
