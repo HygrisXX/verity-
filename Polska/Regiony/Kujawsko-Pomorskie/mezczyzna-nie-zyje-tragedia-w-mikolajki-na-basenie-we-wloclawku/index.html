@@ -213,7 +213,7 @@
           Konto
         </button>
         <button class="queue-btn" onclick="switchView(currentView === 'public' ? 'editorial' : 'public')">
-          <span class="btn-label-full">Kolejka redakcyjna</span><span class="btn-label-short">Kolejka</span> <span id="pendingBadge" class="queue-count">2</span>
+          <span class="btn-label-full">Kolejka redakcyjna</span><span class="btn-label-short">Kolejka</span> <span id="pendingBadge" class="queue-count">1</span>
         </button>
       </div>
     </div>
@@ -230,7 +230,7 @@
           </div>
         </a>
 
-        <a id="weatherBubble" class="weather-bubble" href="../../../../pogoda/" onclick="return fixFileHref(event)" title="Warszawa: Opady deszczu, 0.8°C — kliknij, aby otworzyć mapę pogody" aria-label="Pogoda: Warszawa, 1°C, Opady deszczu. Otwórz mapę pogody."><span class="wb-ico" aria-hidden="true">🌧️</span><span class="wb-city">Warszawa</span><span class="wb-temp">1°C</span></a>
+        <a id="weatherBubble" class="weather-bubble" href="../../../../pogoda/" onclick="return fixFileHref(event)" title="Warszawa: Opady śniegu, 0.3°C — kliknij, aby otworzyć mapę pogody" aria-label="Pogoda: Warszawa, 0°C, Opady śniegu. Otwórz mapę pogody."><span class="wb-ico" aria-hidden="true">❄️</span><span class="wb-city">Warszawa</span><span class="wb-temp">0°C</span></a>
 
         <div class="header-controls">
           <div class="search-box">
@@ -309,7 +309,7 @@
     </div>
     </div>
   </header>
-  <div class="market-ticker" role="region" aria-label="Notowania rynkowe"><div class="container market-ticker-inner"><div class="ticker-track"><span class="ticker-pill"><span class="tk-lbl">EUR/PLN</span><span class="tk-val">4.44</span><span class="mkt-chg chg-down">▼ -0.03%</span></span><span class="ticker-pill"><span class="tk-lbl">USD/PLN</span><span class="tk-val">4.09</span><span class="mkt-chg chg-down">▼ -0.01%</span></span><span class="ticker-pill"><span class="tk-lbl">NOK/PLN</span><span class="tk-val">0.41</span><span class="mkt-chg chg-down">▼ -0.17%</span></span><span class="ticker-pill"><span class="tk-lbl">CHF/PLN</span><span class="tk-val">4.78</span><span class="mkt-chg chg-down">▼ -0.43%</span></span><span class="ticker-pill"><span class="tk-lbl">WIG20</span><span class="tk-val">4 139</span><span class="mkt-chg chg-down">▼ -1.64%</span></span><span class="ticker-pill"><span class="tk-lbl">S&amp;P 500</span><span class="tk-val">7 258</span><span class="mkt-chg chg-up">▲ +0.50%</span></span><span class="ticker-pill"><span class="tk-lbl">OBX Oslo</span><span class="tk-val">2 051</span><span class="mkt-chg chg-down">▼ -0.20%</span></span><span class="ticker-pill"><span class="tk-lbl">BTC</span><span class="tk-val">$47 647</span><span class="mkt-chg chg-down">▼ -0.07%</span></span></div><a class="ticker-more" href="../../../../rynki/" onclick="return fixFileHref(event)"><span class="tk-more-full">Wszystkie notowania →</span><span class="tk-more-short">Rynki →</span></a></div></div>
+  <div class="market-ticker" role="region" aria-label="Notowania rynkowe"><div class="container market-ticker-inner"><div class="ticker-track"><span class="ticker-pill"><span class="tk-lbl">EUR/PLN</span><span class="tk-val">4.44</span><span class="mkt-chg chg-down">▼ -0.03%</span></span><span class="ticker-pill"><span class="tk-lbl">USD/PLN</span><span class="tk-val">4.09</span><span class="mkt-chg chg-down">▼ -0.01%</span></span><span class="ticker-pill"><span class="tk-lbl">NOK/PLN</span><span class="tk-val">0.41</span><span class="mkt-chg chg-down">▼ -0.17%</span></span><span class="ticker-pill"><span class="tk-lbl">CHF/PLN</span><span class="tk-val">4.78</span><span class="mkt-chg chg-down">▼ -0.43%</span></span><span class="ticker-pill"><span class="tk-lbl">WIG20</span><span class="tk-val">4 139</span><span class="mkt-chg chg-down">▼ -1.64%</span></span><span class="ticker-pill"><span class="tk-lbl">S&amp;P 500</span><span class="tk-val">7 257</span><span class="mkt-chg chg-up">▲ +0.48%</span></span><span class="ticker-pill"><span class="tk-lbl">OBX Oslo</span><span class="tk-val">2 051</span><span class="mkt-chg chg-down">▼ -0.20%</span></span><span class="ticker-pill"><span class="tk-lbl">BTC</span><span class="tk-val">$47 452</span><span class="mkt-chg chg-down">▼ -0.40%</span></span></div><a class="ticker-more" href="../../../../rynki/" onclick="return fixFileHref(event)"><span class="tk-more-full">Wszystkie notowania →</span><span class="tk-more-short">Rynki →</span></a></div></div>
 
   <main class="container main-content">
     <section id="viewPublic">
@@ -334,9 +334,9 @@
           <figure class="article-hero-figure">
           <div class="article-hero-wrap">
             <div class="thumb-fallback" aria-hidden="true"><span class="thumb-fallback-label">Kujawsko-Pomorskie</span><span class="thumb-fallback-mark">V</span></div>
-            <img src="../../../../media/reg-kujawsko-pomorskie.jpg" alt="Mężczyzna nie żyje. Tragedia w mikołajki na basenie we Włocławku" class="article-hero-img" loading="eager" onerror="this.closest('.article-hero-figure')?.remove()" />
+            <img src="../../../../media/topic-agriculture-2.jpg" alt="Mężczyzna nie żyje. Tragedia w mikołajki na basenie we Włocławku" class="article-hero-img" loading="eager" onerror="this.closest('.article-hero-figure')?.remove()" />
           </div>
-          <figcaption class="article-hero-caption">Fot. ilustracyjne: Lestat (Jan Mehlich) (CC BY-SA 3.0, Wikimedia Commons) · <a href="http://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">Licencja CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Toru%C5%84_-_Old_Town_by_night_01.jpg" target="_blank" rel="noopener noreferrer">Źródło zdjęcia ↗</a></figcaption>
+          <figcaption class="article-hero-caption">Fot. ilustracyjne: Acabashi (CC BY-SA 4.0, Wikimedia Commons) · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">Licencja CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Outdoor_market_fruit_stall_Market_Place_Romford_London_01.jpg" target="_blank" rel="noopener noreferrer">Źródło zdjęcia ↗</a></figcaption>
         </figure>
           <div class="facts-strip"><div class="fact-box"><div class="fact-label">Liczba źródeł</div><div class="fact-val">6 redakcji</div></div><div class="fact-box"><div class="fact-label">Kategoria</div><div class="fact-val">/<wbr>Polska/<wbr>Regiony/<wbr>Kujawsko-Pomorskie</div></div><div class="fact-box"><div class="fact-label">Główne źródło</div><div class="fact-val">o2.pl</div></div><div class="fact-box"><div class="fact-label">Weryfikacja</div><div class="fact-val">Potwierdzone (6 źródeł)</div></div></div>
           
@@ -459,12 +459,28 @@
         </aside>
       </div>
       
-      <section class="related"><h2>Czytaj dalej</h2><div class="cards-grid"><article class="cat" style="--h:195" data-id="1567503889">
+      <section class="related"><h2>Czytaj dalej</h2><div class="cards-grid"><article class="cat" style="--h:195" data-id="855990313">
+      <div class="story-card">
+        <a class="card-media-link" href="../../../../Polska/Regiony/Kujawsko-Pomorskie/zoltaczka-w-toruniu-sa-zakazeni-uczniowie/" onclick="return openArticleLink(event, 855990313, '/Polska/Regiony/Kujawsko-Pomorskie/zoltaczka-w-toruniu-sa-zakazeni-uczniowie')" tabindex="-1" aria-hidden="true">
+          <div class="story-thumb-wrap">
+            <div class="thumb-fallback" aria-hidden="true"><span class="thumb-fallback-label">Kujawsko-Pomorskie</span><span class="thumb-fallback-mark">V</span></div>
+            <img src="../../../../media/reg-kujawsko-pomorskie-2.jpg" alt="Żółtaczka w Toruniu. Są zakażeni uczniowie" class="story-thumb" loading="lazy" onerror="this.parentElement.classList.add('no-thumb');this.remove()" />
+          </div>
+        </a>
+        <div class="story-body">
+          <div class="story-top"><span class="cat-badge">Kujawsko-Pomorskie</span><span class="story-date">08.12.2026, 21:55</span></div>
+          <h2 class="story-title"><a class="story-title-link" href="../../../../Polska/Regiony/Kujawsko-Pomorskie/zoltaczka-w-toruniu-sa-zakazeni-uczniowie/" onclick="return openArticleLink(event, 855990313, '/Polska/Regiony/Kujawsko-Pomorskie/zoltaczka-w-toruniu-sa-zakazeni-uczniowie')">Żółtaczka w Toruniu. Są zakażeni uczniowie</a></h2>
+          <p class="story-lede">Powiatowy inspektor sanitarny potwierdził podejrzenie wystąpienia ogniska żółtaczki, czyli wirusowego zapalenia wątroby typu A (WZW A) w Szkole Podstawowej nr 12 w Toruniu – poinformowała TVP 3 Bydgoszcz.</p>
+          <div class="story-chips"><span class="chip" title="Liczba źródeł">2 redakcje</span><span class="chip" title="Kategoria">/Polska/Regiony/Kujawsko-Pomorskie</span></div>
+          <div class="story-foot"><span class="meter ok"><span class="meter-bar"><span class="meter-fill" style="width:92%"></span></span>92% zgodności</span><span>2 źródła · 1 min</span></div>
+        </div>
+      </div>
+    </article><article class="cat" style="--h:195" data-id="1567503889">
       <div class="story-card">
         <a class="card-media-link" href="../../../../Polska/Regiony/Kujawsko-Pomorskie/mlodzi-nie-tylko-nie-chca-slubu-koscielnego-nie-chca-slubu-w-ogole/" onclick="return openArticleLink(event, 1567503889, '/Polska/Regiony/Kujawsko-Pomorskie/mlodzi-nie-tylko-nie-chca-slubu-koscielnego-nie-chca-slubu-w-ogole')" tabindex="-1" aria-hidden="true">
           <div class="story-thumb-wrap">
             <div class="thumb-fallback" aria-hidden="true"><span class="thumb-fallback-label">Kujawsko-Pomorskie</span><span class="thumb-fallback-mark">V</span></div>
-            <img src="../../../../media/reg-kujawsko-pomorskie-2.jpg" alt="Młodzi nie tylko nie chcą ślubu kościelnego, nie chcą ślubu w ogóle [Rozmowa Dnia]" class="story-thumb" loading="lazy" onerror="this.parentElement.classList.add('no-thumb');this.remove()" />
+            <img src="../../../../media/reg-kujawsko-pomorskie.jpg" alt="Młodzi nie tylko nie chcą ślubu kościelnego, nie chcą ślubu w ogóle [Rozmowa Dnia]" class="story-thumb" loading="lazy" onerror="this.parentElement.classList.add('no-thumb');this.remove()" />
           </div>
         </a>
         <div class="story-body">
@@ -473,22 +489,6 @@
           <p class="story-lede">Zawieranych jest coraz mniej ślubów kościelnych. Agnieszka Marszał pytała o to w Rozmowie Dnia ks. Wenancjusza Zmudę, proboszcza parafii Matki Boskiej Zwycięskiej w Bydgoszczy.</p>
           <div class="story-chips"><span class="chip" title="Liczba źródeł">1 redakcja</span><span class="chip" title="Kategoria">/Polska/Regiony/Kujawsko-Pomorskie</span></div>
           <div class="story-foot"><span class="meter neutral">Temat lokalny/niszowy</span><span>1 źródło · 1 min</span></div>
-        </div>
-      </div>
-    </article><article class="cat" style="--h:195" data-id="917265578">
-      <div class="story-card">
-        <a class="card-media-link" href="../../../../Polska/Regiony/Kujawsko-Pomorskie/losowanie-grup-eliminacji-euro-2028-z-kim-zagraja-polscy-pilkarze/" onclick="return openArticleLink(event, 917265578, '/Polska/Regiony/Kujawsko-Pomorskie/losowanie-grup-eliminacji-euro-2028-z-kim-zagraja-polscy-pilkarze')" tabindex="-1" aria-hidden="true">
-          <div class="story-thumb-wrap">
-            <div class="thumb-fallback" aria-hidden="true"><span class="thumb-fallback-label">Kujawsko-Pomorskie</span><span class="thumb-fallback-mark">V</span></div>
-            <img src="../../../../media/sport-football.jpg" alt="Losowanie grup eliminacji Euro 2028. Z kim zagrają polscy piłkarze [transmisja]" class="story-thumb" loading="lazy" onerror="this.parentElement.classList.add('no-thumb');this.remove()" />
-          </div>
-        </a>
-        <div class="story-body">
-          <div class="story-top"><span class="cat-badge">Kujawsko-Pomorskie</span><span class="story-date">06.12.2026, 17:44</span></div>
-          <h2 class="story-title"><a class="story-title-link" href="../../../../Polska/Regiony/Kujawsko-Pomorskie/losowanie-grup-eliminacji-euro-2028-z-kim-zagraja-polscy-pilkarze/" onclick="return openArticleLink(event, 917265578, '/Polska/Regiony/Kujawsko-Pomorskie/losowanie-grup-eliminacji-euro-2028-z-kim-zagraja-polscy-pilkarze')">Losowanie grup eliminacji Euro 2028. Z kim zagrają polscy piłkarze [transmisja]</a></h2>
-          <p class="story-lede">Reprezentacja Polski będzie wybierana z trzeciego koszyka podczas ceremonii w Belfaście. Losowanie 6 grudnia od godz. o 18:00 w TVP Sport.</p>
-          <div class="story-chips"><span class="chip" title="Liczba źródeł">6 redakcji</span><span class="chip" title="Kategoria">/Polska/Regiony/Kujawsko-Pomorskie</span></div>
-          <div class="story-foot"><span class="meter ok"><span class="meter-bar"><span class="meter-fill" style="width:98%"></span></span>98% zgodności</span><span>6 źródeł · 2 min</span></div>
         </div>
       </div>
     </article></div></section>

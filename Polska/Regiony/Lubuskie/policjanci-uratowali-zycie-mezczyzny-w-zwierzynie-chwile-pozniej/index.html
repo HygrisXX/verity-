@@ -78,6 +78,15 @@
           "@type": "Organization",
           "name": "Gorzowianin.com"
         }
+      },
+      {
+        "@type": "NewsArticle",
+        "headline": "Dramatyczna akcja na torach. Pociąg przejechał chwilę później",
+        "url": "https://newslubuski.pl/interwencje/130556-policja-uratowala-mezczyzne-na-torach-zwierzyn-pociag.html",
+        "publisher": {
+          "@type": "Organization",
+          "name": "NewsLubuski.pl"
+        }
       }
     ]
   },
@@ -142,7 +151,7 @@
         "name": "Kogo dotyczy i w jakim obszarze wywołuje skutki?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Dotyczy grupy: Kierowcy i pasażerowie (obszar: Sprawy lokalne i samorząd). Status: Potwierdzone (2 źródła)."
+          "text": "Dotyczy grupy: Kierowcy i pasażerowie (obszar: Sprawy lokalne i samorząd). Status: Potwierdzone (3 źródła)."
         }
       }
     ]
@@ -177,7 +186,7 @@
           Konto
         </button>
         <button class="queue-btn" onclick="switchView(currentView === 'public' ? 'editorial' : 'public')">
-          <span class="btn-label-full">Kolejka redakcyjna</span><span class="btn-label-short">Kolejka</span> <span id="pendingBadge" class="queue-count">2</span>
+          <span class="btn-label-full">Kolejka redakcyjna</span><span class="btn-label-short">Kolejka</span> <span id="pendingBadge" class="queue-count">1</span>
         </button>
       </div>
     </div>
@@ -194,7 +203,7 @@
           </div>
         </a>
 
-        <a id="weatherBubble" class="weather-bubble" href="../../../../pogoda/" onclick="return fixFileHref(event)" title="Warszawa: Opady deszczu, 0.8°C — kliknij, aby otworzyć mapę pogody" aria-label="Pogoda: Warszawa, 1°C, Opady deszczu. Otwórz mapę pogody."><span class="wb-ico" aria-hidden="true">🌧️</span><span class="wb-city">Warszawa</span><span class="wb-temp">1°C</span></a>
+        <a id="weatherBubble" class="weather-bubble" href="../../../../pogoda/" onclick="return fixFileHref(event)" title="Warszawa: Opady śniegu, 0.3°C — kliknij, aby otworzyć mapę pogody" aria-label="Pogoda: Warszawa, 0°C, Opady śniegu. Otwórz mapę pogody."><span class="wb-ico" aria-hidden="true">❄️</span><span class="wb-city">Warszawa</span><span class="wb-temp">0°C</span></a>
 
         <div class="header-controls">
           <div class="search-box">
@@ -273,7 +282,7 @@
     </div>
     </div>
   </header>
-  <div class="market-ticker" role="region" aria-label="Notowania rynkowe"><div class="container market-ticker-inner"><div class="ticker-track"><span class="ticker-pill"><span class="tk-lbl">EUR/PLN</span><span class="tk-val">4.44</span><span class="mkt-chg chg-down">▼ -0.03%</span></span><span class="ticker-pill"><span class="tk-lbl">USD/PLN</span><span class="tk-val">4.09</span><span class="mkt-chg chg-down">▼ -0.01%</span></span><span class="ticker-pill"><span class="tk-lbl">NOK/PLN</span><span class="tk-val">0.41</span><span class="mkt-chg chg-down">▼ -0.17%</span></span><span class="ticker-pill"><span class="tk-lbl">CHF/PLN</span><span class="tk-val">4.78</span><span class="mkt-chg chg-down">▼ -0.43%</span></span><span class="ticker-pill"><span class="tk-lbl">WIG20</span><span class="tk-val">4 139</span><span class="mkt-chg chg-down">▼ -1.64%</span></span><span class="ticker-pill"><span class="tk-lbl">S&amp;P 500</span><span class="tk-val">7 258</span><span class="mkt-chg chg-up">▲ +0.50%</span></span><span class="ticker-pill"><span class="tk-lbl">OBX Oslo</span><span class="tk-val">2 051</span><span class="mkt-chg chg-down">▼ -0.20%</span></span><span class="ticker-pill"><span class="tk-lbl">BTC</span><span class="tk-val">$47 647</span><span class="mkt-chg chg-down">▼ -0.07%</span></span></div><a class="ticker-more" href="../../../../rynki/" onclick="return fixFileHref(event)"><span class="tk-more-full">Wszystkie notowania →</span><span class="tk-more-short">Rynki →</span></a></div></div>
+  <div class="market-ticker" role="region" aria-label="Notowania rynkowe"><div class="container market-ticker-inner"><div class="ticker-track"><span class="ticker-pill"><span class="tk-lbl">EUR/PLN</span><span class="tk-val">4.44</span><span class="mkt-chg chg-down">▼ -0.03%</span></span><span class="ticker-pill"><span class="tk-lbl">USD/PLN</span><span class="tk-val">4.09</span><span class="mkt-chg chg-down">▼ -0.01%</span></span><span class="ticker-pill"><span class="tk-lbl">NOK/PLN</span><span class="tk-val">0.41</span><span class="mkt-chg chg-down">▼ -0.17%</span></span><span class="ticker-pill"><span class="tk-lbl">CHF/PLN</span><span class="tk-val">4.78</span><span class="mkt-chg chg-down">▼ -0.43%</span></span><span class="ticker-pill"><span class="tk-lbl">WIG20</span><span class="tk-val">4 139</span><span class="mkt-chg chg-down">▼ -1.64%</span></span><span class="ticker-pill"><span class="tk-lbl">S&amp;P 500</span><span class="tk-val">7 257</span><span class="mkt-chg chg-up">▲ +0.48%</span></span><span class="ticker-pill"><span class="tk-lbl">OBX Oslo</span><span class="tk-val">2 051</span><span class="mkt-chg chg-down">▼ -0.20%</span></span><span class="ticker-pill"><span class="tk-lbl">BTC</span><span class="tk-val">$47 452</span><span class="mkt-chg chg-down">▼ -0.40%</span></span></div><a class="ticker-more" href="../../../../rynki/" onclick="return fixFileHref(event)"><span class="tk-more-full">Wszystkie notowania →</span><span class="tk-more-short">Rynki →</span></a></div></div>
 
   <main class="container main-content">
     <section id="viewPublic">
@@ -291,7 +300,7 @@
             </div>
             <h1 class="article-title">Policjanci uratowali życie mężczyzny w Zwierzynie. Chwilę później przejechał pociąg</h1>
             <p class="article-lede">Szybka reakcja świadka oraz zdecydowane działania policjantów ze Strzelec Krajeńskich pozwoliły zapobiec tragedii w Zwierzynie. Funkcjonariusze pomogli mężczyźnie, który leżał na torach kolejowych.</p>
-            <div class="impact-strip" aria-label="Kogo dotyczy i jaki ma status"><span class="impact-pill"><strong>Kogo dotyczy:</strong> Kierowcy i pasażerowie</span><span class="impact-pill"><strong>Obszar:</strong> Sprawy lokalne i samorząd</span><span class="impact-pill"><strong>Status:</strong> Potwierdzone (2 źródła)</span></div>
+            <div class="impact-strip" aria-label="Kogo dotyczy i jaki ma status"><span class="impact-pill"><strong>Kogo dotyczy:</strong> Kierowcy i pasażerowie</span><span class="impact-pill"><strong>Obszar:</strong> Sprawy lokalne i samorząd</span><span class="impact-pill"><strong>Status:</strong> Potwierdzone (3 źródła)</span></div>
             
           </header>
 
@@ -302,22 +311,22 @@
           </div>
           <figcaption class="article-hero-caption">Fot. ilustracyjne: Wikimedia Commons (Public domain, Wikimedia Commons) · <a href="https://commons.wikimedia.org/wiki/Commons:Licensing" target="_blank" rel="noopener noreferrer">Licencja Public domain</a> · <a href="https://commons.wikimedia.org/wiki/File:Tramway_warsaw.jpg" target="_blank" rel="noopener noreferrer">Źródło zdjęcia ↗</a></figcaption>
         </figure>
-          <div class="facts-strip"><div class="fact-box"><div class="fact-label">Liczba źródeł</div><div class="fact-val">2 redakcje</div></div><div class="fact-box"><div class="fact-label">Kategoria</div><div class="fact-val">/<wbr>Polska/<wbr>Regiony/<wbr>Lubuskie</div></div><div class="fact-box"><div class="fact-label">Główne źródło</div><div class="fact-val">Pościgi.pl</div></div><div class="fact-box"><div class="fact-label">Weryfikacja</div><div class="fact-val">Potwierdzone (2 źródła)</div></div></div>
+          <div class="facts-strip"><div class="fact-box"><div class="fact-label">Liczba źródeł</div><div class="fact-val">3 redakcje</div></div><div class="fact-box"><div class="fact-label">Kategoria</div><div class="fact-val">/<wbr>Polska/<wbr>Regiony/<wbr>Lubuskie</div></div><div class="fact-box"><div class="fact-label">Główne źródło</div><div class="fact-val">Pościgi.pl</div></div><div class="fact-box"><div class="fact-label">Weryfikacja</div><div class="fact-val">Potwierdzone (3 źródła)</div></div></div>
           
           
           
           
           
-          <div class="source-filter-bar" role="region" aria-label="Filtruj relacje według redakcji"><div class="source-filter-head"><span class="source-filter-label">Filtruj wg redakcji</span><span class="source-filter-hint">Kliknij źródło, aby wyróżnić jego ustalenia w tekście</span></div><div class="source-filter-pills"><button type="button" class="source-filter-chip active" data-outlet-filter="" aria-pressed="true" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">Wszystkie <span class="source-chip-count">(4)</span></button><button type="button" class="source-filter-chip" data-outlet-filter="Pościgi.pl" aria-pressed="false" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">Pościgi.pl <span class="source-chip-count">(3)</span></button><button type="button" class="source-filter-chip" data-outlet-filter="Gorzowianin.com" aria-pressed="false" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">Gorzowianin.com <span class="source-chip-count">(4)</span></button></div><div id="sourceFilterStatus" class="source-filter-status hidden" aria-live="polite"></div></div>
+          <div class="source-filter-bar" role="region" aria-label="Filtruj relacje według redakcji"><div class="source-filter-head"><span class="source-filter-label">Filtruj wg redakcji</span><span class="source-filter-hint">Kliknij źródło, aby wyróżnić jego ustalenia w tekście</span></div><div class="source-filter-pills"><button type="button" class="source-filter-chip active" data-outlet-filter="" aria-pressed="true" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">Wszystkie <span class="source-chip-count">(5)</span></button><button type="button" class="source-filter-chip" data-outlet-filter="Pościgi.pl" aria-pressed="false" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">Pościgi.pl <span class="source-chip-count">(3)</span></button><button type="button" class="source-filter-chip" data-outlet-filter="Gorzowianin.com" aria-pressed="false" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">Gorzowianin.com <span class="source-chip-count">(4)</span></button><button type="button" class="source-filter-chip" data-outlet-filter="NewsLubuski.pl" aria-pressed="false" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-filter'))">NewsLubuski.pl <span class="source-chip-count">(3)</span></button></div><div id="sourceFilterStatus" class="source-filter-status hidden" aria-live="polite"></div></div>
 
           <div class="article-sections">
-            <section data-sec-idx="0"><h2 class="section-heading" id="sec_1357202286_0">Ustalenia wspólne (2 redakcje)</h2><p class="section-paragraph" data-outlets="Pościgi.pl|Gorzowianin.com">Zaledwie kilkadziesiąt sekund po przeniesieniu go w bezpieczne miejsce przez torowisko przejechał pociąg. <a class="cite-tag cite-link" href="https://poscigi.pl/policjanci-uratowali-mezczyzne-na-torach-zwierzyn/" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Pościgi.pl">Pościgi.pl ↗</a> <a class="cite-tag cite-link" href="https://gorzowianin.com/wiadomosc/30592-zwierzyn-policjanci-sciagneli-mezczyzne-z-torow.html" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Gorzowianin.com">Gorzowianin.com ↗</a></p><p class="section-paragraph has-dropcap" data-outlets="Pościgi.pl|Gorzowianin.com">Policjanci apelują do mieszkańców, aby nie pozostawali obojętni na widok osób potrzebujących pomocy. Do zdarzenia doszło w niedzielę, 6 grudnia 2026 r., w miejscowości Zwierzyn w powiecie strzelecko-drezdeneckim. Policjanci ze Strzelec Krajeńskich otrzymali zgłoszenie dotyczące mężczyzny leżącego na torach kolejowych. <a class="cite-tag cite-link" href="https://poscigi.pl/policjanci-uratowali-mezczyzne-na-torach-zwierzyn/" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Pościgi.pl">Pościgi.pl ↗</a> <a class="cite-tag cite-link" href="https://gorzowianin.com/wiadomosc/30592-zwierzyn-policjanci-sciagneli-mezczyzne-z-torow.html" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Gorzowianin.com">Gorzowianin.com ↗</a></p><p class="section-paragraph" data-outlets="Pościgi.pl|Gorzowianin.com">Funkcjonariusze patrolówki natychmiast udali się we wskazane miejsce. W przekazanym komunikacie nie podano informacji dotyczących przyczyn znalezienia się mężczyzny na torowisku ani jego dalszego stanu zdrowia. Policjanci ze Strzelec Krajeńskich zachęcają mieszkańców do reagowania na sytuacje, w których drugi człowiek może potrzebować wsparcia. <a class="cite-tag cite-link" href="https://poscigi.pl/policjanci-uratowali-mezczyzne-na-torach-zwierzyn/" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Pościgi.pl">Pościgi.pl ↗</a> <a class="cite-tag cite-link" href="https://gorzowianin.com/wiadomosc/30592-zwierzyn-policjanci-sciagneli-mezczyzne-z-torow.html" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Gorzowianin.com">Gorzowianin.com ↗</a></p></section><section data-sec-idx="1"><h2 class="section-heading" id="sec_1357202286_1">Dodatkowe szczegóły i kontekst ze źródeł</h2><blockquote class="section-paragraph source-quote" cite="https://gorzowianin.com/wiadomosc/30592-zwierzyn-policjanci-sciagneli-mezczyzne-z-torow.html" data-outlets="Gorzowianin.com">Następnie udzielili mu niezbędnej pomocy. Jak wskazują policjanci, interwencja w Zwierzynie pokazuje, jak duże znaczenie ma wrażliwość na los drugiego człowieka. Niskie temperatury zagrażają życiu. <a class="cite-tag cite-link" href="https://gorzowianin.com/wiadomosc/30592-zwierzyn-policjanci-sciagneli-mezczyzne-z-torow.html" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Gorzowianin.com">Gorzowianin.com ↗</a></blockquote></section>
+            <section data-sec-idx="0"><h2 class="section-heading" id="sec_1357202286_0">Ustalenia wspólne (3 redakcje)</h2><p class="section-paragraph" data-outlets="Pościgi.pl|Gorzowianin.com|NewsLubuski.pl">Zaledwie kilkadziesiąt sekund po przeniesieniu go w bezpieczne miejsce przez torowisko przejechał pociąg. <a class="cite-tag cite-link" href="https://poscigi.pl/policjanci-uratowali-mezczyzne-na-torach-zwierzyn/" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Pościgi.pl">Pościgi.pl ↗</a> <a class="cite-tag cite-link" href="https://gorzowianin.com/wiadomosc/30592-zwierzyn-policjanci-sciagneli-mezczyzne-z-torow.html" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Gorzowianin.com">Gorzowianin.com ↗</a> <a class="cite-tag cite-link" href="https://newslubuski.pl/interwencje/130556-policja-uratowala-mezczyzne-na-torach-zwierzyn-pociag.html" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: NewsLubuski.pl">NewsLubuski.pl ↗</a></p><p class="section-paragraph has-dropcap" data-outlets="Pościgi.pl|Gorzowianin.com|NewsLubuski.pl">Policjanci apelują do mieszkańców, aby nie pozostawali obojętni na widok osób potrzebujących pomocy. Do zdarzenia doszło w niedzielę, 6 grudnia 2026 r., w miejscowości Zwierzyn w powiecie strzelecko-drezdeneckim. Policjanci ze Strzelec Krajeńskich otrzymali zgłoszenie dotyczące mężczyzny leżącego na torach kolejowych. <a class="cite-tag cite-link" href="https://poscigi.pl/policjanci-uratowali-mezczyzne-na-torach-zwierzyn/" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Pościgi.pl">Pościgi.pl ↗</a> <a class="cite-tag cite-link" href="https://gorzowianin.com/wiadomosc/30592-zwierzyn-policjanci-sciagneli-mezczyzne-z-torow.html" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Gorzowianin.com">Gorzowianin.com ↗</a> <a class="cite-tag cite-link" href="https://newslubuski.pl/interwencje/130556-policja-uratowala-mezczyzne-na-torach-zwierzyn-pociag.html" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: NewsLubuski.pl">NewsLubuski.pl ↗</a></p><p class="section-paragraph" data-outlets="Pościgi.pl|Gorzowianin.com">Funkcjonariusze patrolówki natychmiast udali się we wskazane miejsce. W przekazanym komunikacie nie podano informacji dotyczących przyczyn znalezienia się mężczyzny na torowisku ani jego dalszego stanu zdrowia. Policjanci ze Strzelec Krajeńskich zachęcają mieszkańców do reagowania na sytuacje, w których drugi człowiek może potrzebować wsparcia. <a class="cite-tag cite-link" href="https://poscigi.pl/policjanci-uratowali-mezczyzne-na-torach-zwierzyn/" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Pościgi.pl">Pościgi.pl ↗</a> <a class="cite-tag cite-link" href="https://gorzowianin.com/wiadomosc/30592-zwierzyn-policjanci-sciagneli-mezczyzne-z-torow.html" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Gorzowianin.com">Gorzowianin.com ↗</a></p></section><section data-sec-idx="1"><h2 class="section-heading" id="sec_1357202286_1">Dodatkowe szczegóły i kontekst ze źródeł</h2><blockquote class="section-paragraph source-quote" cite="https://gorzowianin.com/wiadomosc/30592-zwierzyn-policjanci-sciagneli-mezczyzne-z-torow.html" data-outlets="Gorzowianin.com">Następnie udzielili mu niezbędnej pomocy. Jak wskazują policjanci, interwencja w Zwierzynie pokazuje, jak duże znaczenie ma wrażliwość na los drugiego człowieka. Niskie temperatury zagrażają życiu. <a class="cite-tag cite-link" href="https://gorzowianin.com/wiadomosc/30592-zwierzyn-policjanci-sciagneli-mezczyzne-z-torow.html" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: Gorzowianin.com">Gorzowianin.com ↗</a></blockquote><blockquote class="section-paragraph source-quote" cite="https://newslubuski.pl/interwencje/130556-policja-uratowala-mezczyzne-na-torach-zwierzyn-pociag.html" data-outlets="NewsLubuski.pl">Funkcjonariusze zdążyli zdjąć go z torowiska tuż przed przejazdem pociągu. Na miejsce natychmiast skierowano mundurowych z Ogniwa Patrolowo-Interwencyjnego. Kiedy funkcjonariusze dotarli we wskazane miejsce, sytuacja była bardzo poważna. <a class="cite-tag cite-link" href="https://newslubuski.pl/interwencje/130556-policja-uratowala-mezczyzne-na-torach-zwierzyn-pociag.html" target="_blank" rel="noopener noreferrer" title="Otwórz artykuł źródłowy w: NewsLubuski.pl">NewsLubuski.pl ↗</a></blockquote></section>
           </div>
 
           <div class="perspectives-box">
             <div class="perspectives-header">
               <span class="perspectives-title">Kto jak to przedstawia?</span>
-              <span class="perspectives-sources">2 źródła · kliknij wybraną, by wyróżnić jej ustalenia</span>
+              <span class="perspectives-sources">3 źródła · kliknij wybraną, by wyróżnić jej ustalenia</span>
             </div>
             <div class="perspectives-grid"><div class="perspective-col" data-outlet="Pościgi.pl">
           <div class="perspective-head">
@@ -328,7 +337,7 @@
             </div>
           </div>
           <p class="perspective-summary">Policjanci uratowali życie mężczyzny w Zwierzynie. Chwilę później przejechał pociąg</p>
-          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Podkreśla konkretne liczby (2026) w ujęciu: relacja wiodąca.</div><div><strong>Pomija:</strong> Pomija kontekst (interwencja, temperatury, niezbędnej) rozwijany w Gorzowianin.com.</div></div>
+          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Podkreśla konkretne liczby (2026) w ujęciu: relacja wiodąca.</div><div><strong>Pomija:</strong> Pomija kontekst (interwencja, niezbędnej, Ściągnęli) rozwijany w Gorzowianin.com, NewsLubuski.pl.</div></div>
           <div class="perspective-actions"><a class="perspective-link" href="https://poscigi.pl/policjanci-uratowali-mezczyzne-na-torach-zwierzyn/" target="_blank" rel="noopener noreferrer">Otwórz artykuł źródłowy ↗</a><button type="button" class="perspective-filter-btn" data-outlet-btn="Pościgi.pl" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-btn'))">Wyróżnij w tekście</button></div>
         </div><div class="perspective-col" data-outlet="Gorzowianin.com">
           <div class="perspective-head">
@@ -339,14 +348,25 @@
             </div>
           </div>
           <p class="perspective-summary">Ściągnęli mężczyznę z torów. Kilkadziesiąt sekund później przejechał pociąg</p>
-          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Podkreśla konkretne liczby (2026) w ujęciu: doniesienie regionalne.</div><div><strong>Pomija:</strong> Pomija kontekst (uratowali, Chwilę, życie) rozwijany w Pościgi.pl.</div></div>
+          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Podkreśla konkretne liczby (2026) w ujęciu: doniesienie regionalne.</div><div><strong>Pomija:</strong> Pomija kontekst (uratowali, Chwilę, życie) rozwijany w Pościgi.pl, NewsLubuski.pl.</div></div>
           <div class="perspective-actions"><a class="perspective-link" href="https://gorzowianin.com/wiadomosc/30592-zwierzyn-policjanci-sciagneli-mezczyzne-z-torow.html" target="_blank" rel="noopener noreferrer">Otwórz artykuł źródłowy ↗</a><button type="button" class="perspective-filter-btn" data-outlet-btn="Gorzowianin.com" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-btn'))">Wyróżnij w tekście</button></div>
+        </div><div class="perspective-col" data-outlet="NewsLubuski.pl">
+          <div class="perspective-head">
+            <span class="outlet-mono" aria-hidden="true">NP</span>
+            <div>
+              <div class="perspective-outlet">NewsLubuski.pl</div>
+              <div class="perspective-angle">Doniesienie regionalne</div>
+            </div>
+          </div>
+          <p class="perspective-summary">Dramatyczna akcja na torach. Pociąg przejechał chwilę później</p>
+          <div class="perspective-diff"><div><strong>Eksponuje:</strong> Podkreśla konkretne liczby (2026) w ujęciu: doniesienie regionalne.</div><div><strong>Pomija:</strong> Pomija kontekst (przekazanym, komunikacie, znalezienia) rozwijany w Pościgi.pl, Gorzowianin.com.</div></div>
+          <div class="perspective-actions"><a class="perspective-link" href="https://newslubuski.pl/interwencje/130556-policja-uratowala-mezczyzne-na-torach-zwierzyn-pociag.html" target="_blank" rel="noopener noreferrer">Otwórz artykuł źródłowy ↗</a><button type="button" class="perspective-filter-btn" data-outlet-btn="NewsLubuski.pl" onclick="setArticleOutletFilter(this.getAttribute('data-outlet-btn'))">Wyróżnij w tekście</button></div>
         </div></div>
             
           </div>
-          <section class="faq-box" aria-label="Pytania i odpowiedzi"><details class="faq-item" open><summary class="faq-q">Co wiadomo w sprawie: Policjanci uratowali życie mężczyzny w Zwierzynie. Chwilę później?</summary><div class="faq-a">Zaledwie kilkadziesiąt sekund po przeniesieniu go w bezpieczne miejsce przez torowisko przejechał pociąg.</div></details><details class="faq-item"><summary class="faq-q">Jakie konkretne liczby, terminy lub dane podają źródła?</summary><div class="faq-a">Do zdarzenia doszło w niedzielę, 6 grudnia 2026 r., w miejscowości Zwierzyn w powiecie strzelecko-drezdeneckim.</div></details><details class="faq-item"><summary class="faq-q">Kogo dotyczy i w jakim obszarze wywołuje skutki?</summary><div class="faq-a">Dotyczy grupy: Kierowcy i pasażerowie (obszar: Sprawy lokalne i samorząd). Status: Potwierdzone (2 źródła).</div></details></section>
+          <section class="faq-box" aria-label="Pytania i odpowiedzi"><details class="faq-item" open><summary class="faq-q">Co wiadomo w sprawie: Policjanci uratowali życie mężczyzny w Zwierzynie. Chwilę później?</summary><div class="faq-a">Zaledwie kilkadziesiąt sekund po przeniesieniu go w bezpieczne miejsce przez torowisko przejechał pociąg.</div></details><details class="faq-item"><summary class="faq-q">Jakie konkretne liczby, terminy lub dane podają źródła?</summary><div class="faq-a">Do zdarzenia doszło w niedzielę, 6 grudnia 2026 r., w miejscowości Zwierzyn w powiecie strzelecko-drezdeneckim.</div></details><details class="faq-item"><summary class="faq-q">Kogo dotyczy i w jakim obszarze wywołuje skutki?</summary><div class="faq-a">Dotyczy grupy: Kierowcy i pasażerowie (obszar: Sprawy lokalne i samorząd). Status: Potwierdzone (3 źródła).</div></details></section>
 
-          
+          <div class="callout callout-success"><strong>Zweryfikowane uzupełnienia czytelników (1):</strong><div>• Dopisano źródło: NewsLubuski.pl (aktualizacja wieloźródłowa) (<a href="https://newslubuski.pl/interwencje/130556-policja-uratowala-mezczyzne-na-torach-zwierzyn-pociag.html" target="_blank" rel="noopener noreferrer">link</a>)</div></div>
 
           <div class="article-footer">
             <div class="permalink-wrap">
@@ -371,11 +391,11 @@
         <aside class="article-aside">
           <div class="aside-card">
             <div class="aside-title">Zgodność danych</div>
-            <div class="big-meter meter ok">92%<small>2 źródła</small></div>
-            <div class="meter-bar wide"><span class="meter-fill" style="width:92%"></span></div>
+            <div class="big-meter meter ok">96%<small>3 źródła</small></div>
+            <div class="meter-bar wide"><span class="meter-fill" style="width:96%"></span></div>
           </div>
-          <div class="aside-card"><div class="aside-title">W tym artykule</div><ul class="aside-list"><li><button class="toc-btn" onclick="document.getElementById('sec_1357202286_0').scrollIntoView({behavior:'smooth'})"><span>Ustalenia wspólne (2 redakcje)</span><span>↓</span></button></li><li><button class="toc-btn" onclick="document.getElementById('sec_1357202286_1').scrollIntoView({behavior:'smooth'})"><span>Dodatkowe szczegóły i kontekst ze źródeł</span><span>↓</span></button></li></ul></div>
-          <div class="aside-card"><div class="aside-title">Źródła do przeczytania</div><ul class="aside-list"><li><a href="https://poscigi.pl/policjanci-uratowali-mezczyzne-na-torach-zwierzyn/" target="_blank" rel="noopener noreferrer"><span>Pościgi.pl</span><span>↗</span></a></li><li><a href="https://gorzowianin.com/wiadomosc/30592-zwierzyn-policjanci-sciagneli-mezczyzne-z-torow.html" target="_blank" rel="noopener noreferrer"><span>Gorzowianin.com</span><span>↗</span></a></li></ul></div>
+          <div class="aside-card"><div class="aside-title">W tym artykule</div><ul class="aside-list"><li><button class="toc-btn" onclick="document.getElementById('sec_1357202286_0').scrollIntoView({behavior:'smooth'})"><span>Ustalenia wspólne (3 redakcje)</span><span>↓</span></button></li><li><button class="toc-btn" onclick="document.getElementById('sec_1357202286_1').scrollIntoView({behavior:'smooth'})"><span>Dodatkowe szczegóły i kontekst ze źródeł</span><span>↓</span></button></li></ul></div>
+          <div class="aside-card"><div class="aside-title">Źródła do przeczytania</div><ul class="aside-list"><li><a href="https://poscigi.pl/policjanci-uratowali-mezczyzne-na-torach-zwierzyn/" target="_blank" rel="noopener noreferrer"><span>Pościgi.pl</span><span>↗</span></a></li><li><a href="https://gorzowianin.com/wiadomosc/30592-zwierzyn-policjanci-sciagneli-mezczyzne-z-torow.html" target="_blank" rel="noopener noreferrer"><span>Gorzowianin.com</span><span>↗</span></a></li><li><a href="https://newslubuski.pl/interwencje/130556-policja-uratowala-mezczyzne-na-torach-zwierzyn-pociag.html" target="_blank" rel="noopener noreferrer"><span>NewsLubuski.pl</span><span>↗</span></a></li></ul></div>
         </aside>
       </div>
       
