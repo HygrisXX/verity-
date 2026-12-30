@@ -1,5 +1,5 @@
 {
-  "updated_iso": "2026-12-30T11:38:59+00:00",
+  "updated_iso": "2026-12-30T19:14:21+00:00",
   "currencies": {
     "effective_date": "2026-12-30",
     "table_no": "252/A/NBP/2026",
@@ -141,10 +141,10 @@
       "name": "WIG20",
       "market": "GPW",
       "unit": "pkt",
-      "price": 4227.66,
-      "change_pct": -0.16,
+      "price": 4223.68,
+      "change_pct": -0.26,
       "history": [
-        4227.66
+        4223.68
       ]
     },
     {
@@ -152,16 +152,16 @@
       "name": "S&P 500",
       "market": "USA",
       "unit": "pkt",
-      "price": 7393.4,
-      "change_pct": -0.34,
+      "price": 7315.59,
+      "change_pct": -1.05,
       "history": [
-        7301.33,
         7349.16,
         7318.07,
         7378.44,
         7430.93,
         7418.97,
-        7393.4
+        7393.4,
+        7315.59
       ]
     },
     {
@@ -169,16 +169,16 @@
       "name": "NASDAQ",
       "market": "USA",
       "unit": "pkt",
-      "price": 24936.33,
-      "change_pct": -0.61,
+      "price": 24636.47,
+      "change_pct": -1.2,
       "history": [
-        24888.18,
         25017.28,
         24745.98,
         25028.96,
         25187.15,
         25090.63,
-        24936.33
+        24936.33,
+        24636.46
       ]
     },
     {
@@ -186,8 +186,8 @@
       "name": "DAX",
       "market": "DE",
       "unit": "pkt",
-      "price": 26569.18,
-      "change_pct": 0.29,
+      "price": 26585.06,
+      "change_pct": 0.35,
       "history": [
         25464.88,
         25786.97,
@@ -195,7 +195,7 @@
         26305.62,
         26454.58,
         26493.64,
-        26569.18
+        26585.06
       ]
     },
     {
@@ -203,8 +203,8 @@
       "name": "FTSE 100",
       "market": "UK",
       "unit": "pkt",
-      "price": 10958.94,
-      "change_pct": 0.12,
+      "price": 10948.63,
+      "change_pct": 0.03,
       "history": [
         10684.8,
         10753.5,
@@ -212,7 +212,7 @@
         10907.4,
         10938.0,
         10945.5,
-        10958.94
+        10948.63
       ]
     },
     {
@@ -220,8 +220,8 @@
       "name": "OBX Oslo",
       "market": "NO",
       "unit": "pkt",
-      "price": 2095.3,
-      "change_pct": -0.2,
+      "price": 2096.92,
+      "change_pct": -0.13,
       "history": [
         2011.52,
         2030.4,
@@ -229,7 +229,7 @@
         2065.97,
         2077.07,
         2099.59,
-        2095.3
+        2096.92
       ]
     }
   ],
@@ -239,8 +239,8 @@
       "name": "PKO BP",
       "market": "GPW",
       "unit": "PLN",
-      "price": 108.32,
-      "change_pct": -0.48,
+      "price": 108.3,
+      "change_pct": -0.5,
       "history": [
         103.76,
         103.74,
@@ -248,7 +248,7 @@
         104.7,
         106.64,
         108.84,
-        108.32
+        108.3
       ]
     },
     {
@@ -256,8 +256,8 @@
       "name": "Orlen",
       "market": "GPW",
       "unit": "PLN",
-      "price": 132.62,
-      "change_pct": -0.15,
+      "price": 131.42,
+      "change_pct": -1.05,
       "history": [
         123.64,
         123.78,
@@ -265,7 +265,7 @@
         124.62,
         128.38,
         132.82,
-        132.62
+        131.42
       ]
     },
     {
@@ -273,8 +273,8 @@
       "name": "PZU",
       "market": "GPW",
       "unit": "PLN",
-      "price": 69.16,
-      "change_pct": -6.13,
+      "price": 68.8,
+      "change_pct": -6.62,
       "history": [
         73.68,
         73.68,
@@ -282,7 +282,7 @@
         73.68,
         73.68,
         73.68,
-        69.16
+        68.8
       ]
     },
     {
@@ -290,8 +290,8 @@
       "name": "CD Projekt",
       "market": "GPW",
       "unit": "PLN",
-      "price": 305.0,
-      "change_pct": -0.72,
+      "price": 304.8,
+      "change_pct": -0.78,
       "history": [
         296.8,
         311.5,
@@ -299,7 +299,7 @@
         308.9,
         306.9,
         307.2,
-        305.0
+        304.8
       ]
     },
     {
@@ -307,8 +307,8 @@
       "name": "KGHM",
       "market": "GPW",
       "unit": "PLN",
-      "price": 240.75,
-      "change_pct": -0.37,
+      "price": 241.1,
+      "change_pct": -0.23,
       "history": [
         232.95,
         240.0,
@@ -316,7 +316,7 @@
         236.0,
         238.0,
         241.65,
-        240.75
+        241.1
       ]
     },
     {
@@ -324,8 +324,8 @@
       "name": "Allegro",
       "market": "GPW",
       "unit": "PLN",
-      "price": 75.08,
-      "change_pct": 0.81,
+      "price": 75.65,
+      "change_pct": 1.57,
       "history": [
         72.66,
         73.4,
@@ -333,7 +333,7 @@
         75.5,
         74.89,
         74.48,
-        75.08
+        75.65
       ]
     }
   ],
@@ -343,8 +343,8 @@
       "name": "Złoto",
       "market": "COMEX",
       "unit": "USD/oz",
-      "price": 3551.7,
-      "change_pct": -0.35,
+      "price": 3528.6,
+      "change_pct": -1.0,
       "history": [
         3635.9,
         3607.3,
@@ -352,7 +352,7 @@
         3646.7,
         3603.1,
         3564.2,
-        3551.7
+        3528.6
       ]
     },
     {
@@ -360,8 +360,8 @@
       "name": "Ropa Brent",
       "market": "ICE",
       "unit": "USD/bbl",
-      "price": 85.23,
-      "change_pct": -4.63,
+      "price": 84.98,
+      "change_pct": -4.91,
       "history": [
         90.61,
         93.9,
@@ -369,7 +369,7 @@
         90.8,
         90.15,
         89.37,
-        85.23
+        84.98
       ]
     },
     {
@@ -377,8 +377,8 @@
       "name": "Srebro",
       "market": "COMEX",
       "unit": "USD/oz",
-      "price": 41.02,
-      "change_pct": -0.26,
+      "price": 40.48,
+      "change_pct": -1.57,
       "history": [
         41.92,
         40.98,
@@ -386,7 +386,7 @@
         42.42,
         41.55,
         41.13,
-        41.03
+        40.49
       ]
     }
   ],
@@ -394,16 +394,16 @@
     {
       "symbol": "BTC",
       "name": "Bitcoin",
-      "price_usd": 48858.0,
-      "price_pln": 204451.0,
-      "change_pct": 1.18
+      "price_usd": 48266.0,
+      "price_pln": 202282.0,
+      "change_pct": 0.74
     },
     {
       "symbol": "ETH",
       "name": "Ethereum",
-      "price_usd": 1585.2,
-      "price_pln": 6633.39,
-      "change_pct": 2.38
+      "price_usd": 1556.65,
+      "price_pln": 6523.86,
+      "change_pct": 1.66
     }
   ],
   "weather": {
@@ -415,14 +415,14 @@
         "group": "pl",
         "lat": 52.23,
         "lon": 21.01,
-        "temp_c": 6.9,
+        "temp_c": 6.8,
         "wind_kmh": 7.2,
-        "pressure_hpa": 1010.7,
-        "humidity_pct": 74,
+        "pressure_hpa": 1009.7,
+        "humidity_pct": 76,
         "precip_mm": 1.7,
         "condition_key": "rain",
         "condition": "Opady deszczu",
-        "measured_at": "2026-12-30 11:00",
+        "measured_at": "2026-12-30 18:00",
         "source": "IMGW-PIB"
       },
       {
@@ -431,14 +431,14 @@
         "group": "pl",
         "lat": 50.06,
         "lon": 19.94,
-        "temp_c": 7.7,
-        "wind_kmh": 32.4,
-        "pressure_hpa": 1014.9,
-        "humidity_pct": 60,
+        "temp_c": 3.6,
+        "wind_kmh": 7.2,
+        "pressure_hpa": 1013.1,
+        "humidity_pct": 76,
         "precip_mm": 0.3,
         "condition_key": "rain",
         "condition": "Opady deszczu",
-        "measured_at": "2026-12-30 11:00",
+        "measured_at": "2026-12-30 18:00",
         "source": "IMGW-PIB"
       },
       {
@@ -447,14 +447,14 @@
         "group": "pl",
         "lat": 51.11,
         "lon": 17.04,
-        "temp_c": 8.3,
-        "wind_kmh": 21.6,
-        "pressure_hpa": 1011.7,
-        "humidity_pct": 72,
+        "temp_c": 6.5,
+        "wind_kmh": 18.0,
+        "pressure_hpa": 1008.1,
+        "humidity_pct": 77,
         "precip_mm": 0.0,
         "condition_key": "partly",
         "condition": "Zachmurzenie umiarkowane",
-        "measured_at": "2026-12-30 11:00",
+        "measured_at": "2026-12-30 18:00",
         "source": "IMGW-PIB"
       },
       {
@@ -463,14 +463,14 @@
         "group": "pl",
         "lat": 52.41,
         "lon": 16.93,
-        "temp_c": 7.3,
+        "temp_c": 7.0,
         "wind_kmh": 14.4,
-        "pressure_hpa": 1007.9,
-        "humidity_pct": 86,
+        "pressure_hpa": 1005.5,
+        "humidity_pct": 81,
         "precip_mm": 0.0,
         "condition_key": "partly",
         "condition": "Zachmurzenie umiarkowane",
-        "measured_at": "2026-12-30 11:00",
+        "measured_at": "2026-12-30 18:00",
         "source": "IMGW-PIB"
       },
       {
@@ -479,14 +479,14 @@
         "group": "pl",
         "lat": 54.35,
         "lon": 18.65,
-        "temp_c": 5.9,
+        "temp_c": 7.6,
         "wind_kmh": 18.0,
-        "pressure_hpa": 1003.7,
-        "humidity_pct": 91,
+        "pressure_hpa": 1002.7,
+        "humidity_pct": 90,
         "precip_mm": 1.3,
         "condition_key": "rain",
         "condition": "Opady deszczu",
-        "measured_at": "2026-12-30 11:00",
+        "measured_at": "2026-12-30 18:00",
         "source": "IMGW-PIB"
       },
       {
@@ -495,14 +495,14 @@
         "group": "pl",
         "lat": 51.76,
         "lon": 19.46,
-        "temp_c": 5.9,
-        "wind_kmh": 14.4,
-        "pressure_hpa": 1011.4,
-        "humidity_pct": 85,
+        "temp_c": 6.1,
+        "wind_kmh": 10.8,
+        "pressure_hpa": 1009.3,
+        "humidity_pct": 78,
         "precip_mm": 0.1,
         "condition_key": "partly",
         "condition": "Zachmurzenie umiarkowane",
-        "measured_at": "2026-12-30 11:00",
+        "measured_at": "2026-12-30 18:00",
         "source": "IMGW-PIB"
       },
       {
@@ -511,14 +511,14 @@
         "group": "pl",
         "lat": 50.26,
         "lon": 19.03,
-        "temp_c": 7.0,
-        "wind_kmh": 25.2,
-        "pressure_hpa": 1015.1,
-        "humidity_pct": 68,
+        "temp_c": 5.2,
+        "wind_kmh": 10.8,
+        "pressure_hpa": 1012.4,
+        "humidity_pct": 72,
         "precip_mm": 0.1,
-        "condition_key": "sun",
-        "condition": "Pogodnie",
-        "measured_at": "2026-12-30 11:00",
+        "condition_key": "partly",
+        "condition": "Zachmurzenie umiarkowane",
+        "measured_at": "2026-12-30 18:00",
         "source": "IMGW-PIB"
       },
       {
@@ -527,14 +527,14 @@
         "group": "pl",
         "lat": 53.43,
         "lon": 14.55,
-        "temp_c": 8.7,
+        "temp_c": 8.1,
         "wind_kmh": 18.0,
-        "pressure_hpa": 1004.3,
-        "humidity_pct": 86,
+        "pressure_hpa": 1001.7,
+        "humidity_pct": 87,
         "precip_mm": 0.4,
         "condition_key": "rain",
         "condition": "Opady deszczu",
-        "measured_at": "2026-12-30 11:00",
+        "measured_at": "2026-12-30 18:00",
         "source": "IMGW-PIB"
       },
       {
@@ -543,14 +543,14 @@
         "group": "pl",
         "lat": 51.25,
         "lon": 22.57,
-        "temp_c": 5.3,
+        "temp_c": 4.5,
         "wind_kmh": 14.4,
-        "pressure_hpa": 1013.8,
-        "humidity_pct": 83,
+        "pressure_hpa": 1013.1,
+        "humidity_pct": 79,
         "precip_mm": 0.6,
         "condition_key": "rain",
         "condition": "Opady deszczu",
-        "measured_at": "2026-12-30 11:00",
+        "measured_at": "2026-12-30 18:00",
         "source": "IMGW-PIB"
       },
       {
@@ -559,14 +559,14 @@
         "group": "pl",
         "lat": 53.13,
         "lon": 23.16,
-        "temp_c": 5.6,
+        "temp_c": 5.4,
         "wind_kmh": 10.8,
-        "pressure_hpa": 1009.9,
-        "humidity_pct": 85,
+        "pressure_hpa": 1009.4,
+        "humidity_pct": 94,
         "precip_mm": 2.1,
         "condition_key": "rain",
         "condition": "Opady deszczu",
-        "measured_at": "2026-12-30 11:00",
+        "measured_at": "2026-12-30 18:00",
         "source": "IMGW-PIB"
       },
       {
@@ -575,14 +575,14 @@
         "group": "pl",
         "lat": 50.04,
         "lon": 22.0,
-        "temp_c": 6.3,
-        "wind_kmh": 18.0,
-        "pressure_hpa": 1015.7,
-        "humidity_pct": 70,
+        "temp_c": 4.2,
+        "wind_kmh": 14.4,
+        "pressure_hpa": 1014.9,
+        "humidity_pct": 83,
         "precip_mm": 0.0,
-        "condition_key": "sun",
-        "condition": "Pogodnie",
-        "measured_at": "2026-12-30 11:00",
+        "condition_key": "partly",
+        "condition": "Zachmurzenie umiarkowane",
+        "measured_at": "2026-12-30 18:00",
         "source": "IMGW-PIB"
       },
       {
@@ -591,14 +591,14 @@
         "group": "pl",
         "lat": 50.87,
         "lon": 20.63,
-        "temp_c": 6.1,
-        "wind_kmh": 14.4,
-        "pressure_hpa": 1014.3,
-        "humidity_pct": 77,
+        "temp_c": 2.0,
+        "wind_kmh": 7.2,
+        "pressure_hpa": 1013.2,
+        "humidity_pct": 90,
         "precip_mm": 1.2,
         "condition_key": "rain",
         "condition": "Opady deszczu",
-        "measured_at": "2026-12-30 11:00",
+        "measured_at": "2026-12-30 18:00",
         "source": "IMGW-PIB"
       },
       {
@@ -607,14 +607,14 @@
         "group": "pl",
         "lat": 53.78,
         "lon": 20.49,
-        "temp_c": 5.2,
-        "wind_kmh": 14.4,
-        "pressure_hpa": 1006.3,
-        "humidity_pct": 91,
+        "temp_c": 6.2,
+        "wind_kmh": 10.8,
+        "pressure_hpa": 1005.8,
+        "humidity_pct": 97,
         "precip_mm": 3.4,
         "condition_key": "rain",
         "condition": "Opady deszczu",
-        "measured_at": "2026-12-30 11:00",
+        "measured_at": "2026-12-30 18:00",
         "source": "IMGW-PIB"
       },
       {
@@ -623,14 +623,14 @@
         "group": "pl",
         "lat": 50.67,
         "lon": 17.92,
-        "temp_c": 6.5,
-        "wind_kmh": 7.2,
-        "pressure_hpa": 1013.6,
-        "humidity_pct": 75,
+        "temp_c": 6.1,
+        "wind_kmh": 18.0,
+        "pressure_hpa": 1010.0,
+        "humidity_pct": 70,
         "precip_mm": 0.2,
         "condition_key": "rain",
         "condition": "Opady deszczu",
-        "measured_at": "2026-12-30 11:00",
+        "measured_at": "2026-12-30 18:00",
         "source": "IMGW-PIB"
       },
       {
@@ -639,14 +639,14 @@
         "group": "pl",
         "lat": 53.01,
         "lon": 18.6,
-        "temp_c": 5.9,
+        "temp_c": 7.5,
         "wind_kmh": 14.4,
-        "pressure_hpa": 1007.4,
-        "humidity_pct": 92,
+        "pressure_hpa": 1005.8,
+        "humidity_pct": 80,
         "precip_mm": 0.1,
-        "condition_key": "cloud",
-        "condition": "Pochmurno / mgła",
-        "measured_at": "2026-12-30 11:00",
+        "condition_key": "partly",
+        "condition": "Zachmurzenie umiarkowane",
+        "measured_at": "2026-12-30 18:00",
         "source": "IMGW-PIB"
       },
       {
@@ -655,14 +655,14 @@
         "group": "pl",
         "lat": 51.94,
         "lon": 15.51,
-        "temp_c": 8.0,
-        "wind_kmh": 18.0,
-        "pressure_hpa": 1009.1,
-        "humidity_pct": 75,
+        "temp_c": 6.7,
+        "wind_kmh": 10.8,
+        "pressure_hpa": 1005.6,
+        "humidity_pct": 78,
         "precip_mm": 0.1,
         "condition_key": "partly",
         "condition": "Zachmurzenie umiarkowane",
-        "measured_at": "2026-12-30 11:00",
+        "measured_at": "2026-12-30 18:00",
         "source": "IMGW-PIB"
       },
       {
@@ -671,10 +671,10 @@
         "group": "east",
         "lat": 54.69,
         "lon": 25.28,
-        "temp_c": 5.2,
-        "wind_kmh": 16.9,
+        "temp_c": 5.1,
+        "wind_kmh": 17.3,
         "pressure_hpa": 995.7,
-        "humidity_pct": 86,
+        "humidity_pct": 92,
         "precip_mm": 0.0,
         "condition_key": "cloud",
         "condition": "Pochmurno",
@@ -686,10 +686,10 @@
         "group": "east",
         "lat": 53.67,
         "lon": 23.83,
-        "temp_c": 5.5,
-        "wind_kmh": 16.2,
-        "pressure_hpa": 997.7,
-        "humidity_pct": 83,
+        "temp_c": 6.0,
+        "wind_kmh": 15.1,
+        "pressure_hpa": 997.3,
+        "humidity_pct": 91,
         "precip_mm": 0.0,
         "condition_key": "cloud",
         "condition": "Pochmurno",
@@ -701,10 +701,10 @@
         "group": "east",
         "lat": 52.1,
         "lon": 23.7,
-        "temp_c": 5.8,
+        "temp_c": 4.9,
         "wind_kmh": 14.0,
-        "pressure_hpa": 995.0,
-        "humidity_pct": 86,
+        "pressure_hpa": 994.5,
+        "humidity_pct": 93,
         "precip_mm": 0.0,
         "condition_key": "cloud",
         "condition": "Pochmurno",
@@ -716,13 +716,13 @@
         "group": "east",
         "lat": 52.11,
         "lon": 26.1,
-        "temp_c": 5.0,
-        "wind_kmh": 11.9,
-        "pressure_hpa": 995.6,
-        "humidity_pct": 87,
+        "temp_c": 3.9,
+        "wind_kmh": 13.7,
+        "pressure_hpa": 995.7,
+        "humidity_pct": 95,
         "precip_mm": 0.0,
-        "condition_key": "cloud",
-        "condition": "Pochmurno",
+        "condition_key": "partly",
+        "condition": "Częściowe zachmurzenie",
         "source": "Open-Meteo (CC BY 4.0)"
       },
       {
@@ -731,10 +731,10 @@
         "group": "east",
         "lat": 50.75,
         "lon": 25.33,
-        "temp_c": 5.7,
+        "temp_c": 4.5,
         "wind_kmh": 13.0,
-        "pressure_hpa": 992.7,
-        "humidity_pct": 83,
+        "pressure_hpa": 992.5,
+        "humidity_pct": 87,
         "precip_mm": 0.0,
         "condition_key": "cloud",
         "condition": "Pochmurno",
@@ -746,13 +746,13 @@
         "group": "east",
         "lat": 49.84,
         "lon": 24.03,
-        "temp_c": 5.5,
-        "wind_kmh": 12.6,
-        "pressure_hpa": 981.8,
-        "humidity_pct": 77,
+        "temp_c": 3.0,
+        "wind_kmh": 15.1,
+        "pressure_hpa": 980.9,
+        "humidity_pct": 82,
         "precip_mm": 0.0,
-        "condition_key": "cloud",
-        "condition": "Pochmurno",
+        "condition_key": "sun",
+        "condition": "Bezchmurnie",
         "source": "Open-Meteo (CC BY 4.0)"
       },
       {
@@ -761,13 +761,13 @@
         "group": "east",
         "lat": 49.55,
         "lon": 25.59,
-        "temp_c": 5.0,
-        "wind_kmh": 8.1,
-        "pressure_hpa": 978.1,
-        "humidity_pct": 80,
+        "temp_c": 2.5,
+        "wind_kmh": 4.3,
+        "pressure_hpa": 977.4,
+        "humidity_pct": 83,
         "precip_mm": 0.0,
-        "condition_key": "cloud",
-        "condition": "Pochmurno",
+        "condition_key": "partly",
+        "condition": "Częściowe zachmurzenie",
         "source": "Open-Meteo (CC BY 4.0)"
       },
       {
@@ -776,10 +776,10 @@
         "group": "east",
         "lat": 50.25,
         "lon": 28.66,
-        "temp_c": 5.0,
-        "wind_kmh": 9.3,
-        "pressure_hpa": 989.4,
-        "humidity_pct": 86,
+        "temp_c": 2.5,
+        "wind_kmh": 6.7,
+        "pressure_hpa": 990.2,
+        "humidity_pct": 89,
         "precip_mm": 0.0,
         "condition_key": "partly",
         "condition": "Częściowe zachmurzenie",
@@ -791,13 +791,13 @@
         "group": "world",
         "lat": 59.91,
         "lon": 10.75,
-        "temp_c": -1.6,
-        "wind_kmh": 7.6,
-        "pressure_hpa": 992.9,
-        "humidity_pct": 81,
-        "precip_mm": 0.0,
-        "condition_key": "sun",
-        "condition": "Bezchmurnie",
+        "temp_c": -0.6,
+        "wind_kmh": 11.2,
+        "pressure_hpa": 990.0,
+        "humidity_pct": 89,
+        "precip_mm": 0.1,
+        "condition_key": "snow",
+        "condition": "Opady śniegu",
         "source": "Open-Meteo (CC BY 4.0)"
       }
     ]
